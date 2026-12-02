@@ -31,7 +31,7 @@ export default function WorkspaceLayout({ children }: { children: React.ReactNod
           <span className="text-[13px] text-muted-foreground">
             {me.organization.replace(" (synthetic)", "")}
           </span>
-          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold-soft px-2.5 py-0.5 text-2xs font-medium text-gold-ink">
+          <span className="ml-auto inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
             <span className="size-1.5 rounded-full bg-gold" />
             Synthetic demo data
           </span>
