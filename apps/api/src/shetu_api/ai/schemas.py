@@ -65,6 +65,9 @@ class ReturnExplanation(BaseModel):
 
 class HandoverAnswer(BaseModel):
     # Every field is required: with defaults, some models omit the answer and the citations.
-    answerable: bool
-    answer: str
-    cited: list[str]
+    answerable: bool = Field(description="true if the passages answer the question, else false")
+    answer: str = Field(
+        description="The answer itself, as one to three full sentences for the colleague. "
+        "Empty only when answerable is false."
+    )
+    cited: list[str] = Field(description='References of the passages used, for example ["P1"]')

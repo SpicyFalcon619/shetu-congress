@@ -358,7 +358,10 @@ def ask_handover(
         "nothing relevant in the handover"
         if not found
         else "the model found no answer in the passages"
-        if not answer or not answer.answerable or not answer.answer.strip()
+        if not answer
+        or not answer.answerable
+        or len(answer.answer.strip()) < 12
+        or answer.answer.strip().lower() in {"true", "false", "yes", "no", "none", "null"}
         else "the answer cited no retrieved passage"
         if not cited
         else None
