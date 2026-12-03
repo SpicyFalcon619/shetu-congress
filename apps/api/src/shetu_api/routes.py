@@ -369,6 +369,7 @@ def ask_handover(
         )
         session.commit()
         return HandoverReply(answered=False, answer=REFUSAL, sources=[])
+    assert answer is not None  # reason is None only when an answer exists
     services.audit(
         session,
         me,
