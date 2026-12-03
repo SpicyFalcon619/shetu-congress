@@ -66,9 +66,8 @@ export function AccountSwitcher() {
                     key={p.id}
                     value={`${p.name} ${ROLE_LABEL[p.role]} ${p.job_title}`}
                     onSelect={() => {
-                      choose(p.id);
                       setOpen(false);
-                      router.push("/");
+                      void choose(p.id).then(() => router.push("/"));
                     }}
                     className="gap-2.5"
                   >
@@ -86,9 +85,8 @@ export function AccountSwitcher() {
             <CommandGroup>
               <CommandItem
                 onSelect={() => {
-                  choose(null);
                   setOpen(false);
-                  router.push("/sign-in");
+                  void choose(null).then(() => router.push("/sign-in"));
                 }}
               >
                 <LogOut className="size-4" />

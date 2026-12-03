@@ -3,9 +3,12 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from "react";
 
-import { api, type Person, setApiPersona, unwrap } from "@/lib/api/client";
+import { api, type Person, setApiToken, unwrap } from "@/lib/api/client";
 
-const KEY = "shetu.persona";
+const KEY = "shetu.session";
+
+// What is stored: the signed session token. The persona id is its first segment.
+const idOf = (token: string | null) => (token ? token.split(".")[0] : null);
 
 // The chosen persona lives in localStorage (a per-browser convenience) with an in-memory
 // fallback for browsers that block storage. useSyncExternalStore keeps React in sync with it.
@@ -40,20 +43,21 @@ type PersonaState = {
   people: Person[];
   me: Person | null;
   ready: boolean;
-  choose: (id: string | null) => void;
+  choose: (id: string | null) => Promise<void>;
 };
 
 const PersonaContext = createContext<PersonaState | null>(null);
 
 export function PersonaProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
-  const id = useSyncExternalStore(subscribe, read, () => null);
+  const token = useSyncExternalStore(subscribe, read, () => null);
+  const id = idOf(token);
   const ready = useSyncExternalStore(
     subscribe,
     () => true,
     () => false,
   );
-  setApiPersona(id);
+  setApiToken(token);
 
   const { data: people = [] } = useQuery({
     queryKey: ["personas"],
@@ -61,9 +65,14 @@ export function PersonaProvider({ children }: { children: React.ReactNode }) {
   });
 
   const choose = useCallback(
-    (next: string | null) => {
-      setApiPersona(next);
-      write(next);
+    async (next: string | null) => {
+      let nextToken: string | null = null;
+      if (next) {
+        const session = await unwrap(api.POST("/api/v1/session", { body: { person_id: next } }));
+        nextToken = session.token;
+      }
+      setApiToken(nextToken);
+      write(nextToken);
       queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== "personas" });
     },
     [queryClient],

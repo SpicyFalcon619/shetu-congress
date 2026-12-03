@@ -15,15 +15,29 @@ export type ReturnExplanation = Schemas["ReturnExplanation"];
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-let personaId: string | null = null;
-export function setApiPersona(id: string | null) {
-  personaId = id;
+// The signed session token from POST /api/v1/session. The API verifies it on every request.
+let sessionToken: string | null = null;
+export function setApiToken(token: string | null) {
+  sessionToken = token;
 }
 
 const persona: Middleware = {
   onRequest({ request }) {
-    if (personaId) request.headers.set("X-Shetu-Persona", personaId);
+    if (sessionToken) request.headers.set("Authorization", `Bearer ${sessionToken}`);
     return request;
+  },
+  onResponse({ response }) {
+    // An expired or invalid session: forget it and go back to sign-in once.
+    if (response.status === 401 && sessionToken && typeof window !== "undefined") {
+      sessionToken = null;
+      try {
+        window.localStorage.removeItem("shetu.session");
+      } catch {
+        /* storage blocked */
+      }
+      window.location.assign("/sign-in");
+    }
+    return response;
   },
 };
 

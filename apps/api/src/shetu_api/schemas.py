@@ -161,3 +161,12 @@ class ReturnDecision(BaseModel):
 
 
 __all__ = ["ReturnExplanation"]
+
+
+class SessionIn(BaseModel):
+    person_id: str
+
+
+class SessionOut(BaseModel):
+    token: str
+    person: PersonOut

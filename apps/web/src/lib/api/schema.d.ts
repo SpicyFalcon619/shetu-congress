@@ -41,6 +41,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sign In
+         * @description Sign in as a demo persona. Returns a signed token to send as `Authorization: Bearer`.
+         */
+        post: operations["sign_in_api_v1_session_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/leaves": {
         parameters: {
             query?: never;
@@ -651,6 +671,17 @@ export interface components {
          * @enum {string}
          */
         Role: "employee" | "manager" | "cover" | "hr";
+        /** SessionIn */
+        SessionIn: {
+            /** Person Id */
+            person_id: string;
+        };
+        /** SessionOut */
+        SessionOut: {
+            /** Token */
+            token: string;
+            person: components["schemas"]["PersonOut"];
+        };
         /**
          * Speaker
          * @enum {string}
@@ -724,11 +755,44 @@ export interface operations {
             };
         };
     };
+    sign_in_api_v1_session_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_leaves_api_v1_leaves_get: {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -759,7 +823,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -792,7 +856,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -825,7 +889,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -858,7 +922,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -895,7 +959,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 duty_id: string;
@@ -928,7 +992,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 duty_id: string;
@@ -965,7 +1029,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -998,7 +1062,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -1036,7 +1100,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 assignment_id: string;
@@ -1073,7 +1137,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -1115,7 +1179,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -1148,7 +1212,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -1185,7 +1249,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 change_id: string;
@@ -1222,7 +1286,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -1255,7 +1319,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -1288,7 +1352,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;
@@ -1321,7 +1385,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 item_id: string;
@@ -1358,7 +1422,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-shetu-persona"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 leave_id: string;

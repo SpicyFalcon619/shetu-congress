@@ -23,8 +23,7 @@ export default function SignInPage() {
   const { people, choose } = usePersona();
   const router = useRouter();
   const enter = (id: string) => {
-    choose(id);
-    router.push("/");
+    void choose(id).then(() => router.push("/"));
   };
   const suggested = SUGGESTED.map((id) => people.find((p) => p.id === id)).filter(
     (p): p is NonNullable<typeof p> => Boolean(p),

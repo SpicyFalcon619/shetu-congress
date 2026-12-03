@@ -29,4 +29,6 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
 
 
 def as_(persona: str) -> dict[str, str]:
-    return {"X-Shetu-Persona": persona}
+    from shetu_api.auth import issue_token
+
+    return {"Authorization": f"Bearer {issue_token(persona)}"}

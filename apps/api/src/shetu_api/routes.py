@@ -10,7 +10,7 @@ from shetu_api import services
 from shetu_api.ai import tasks
 from shetu_api.ai.gateway import AIError, Gateway, get_gateway
 from shetu_api.ai.schemas import ReturnExplanation
-from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, require
+from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, issue_token, require
 from shetu_api.models import AuditEvent, ChangeRequest, Duty, Leave, Person, ReturnItem, Role
 from shetu_api.schemas import (
     AssignmentPatch,
@@ -27,6 +27,8 @@ from shetu_api.schemas import (
     PersonOut,
     ReturnDecision,
     ReturnView,
+    SessionIn,
+    SessionOut,
 )
 from shetu_api.seed import fast_forward_to_return
 
@@ -65,6 +67,15 @@ def personas(session: SessionDep) -> list[Person]:
     return list(
         session.scalars(select(Person).order_by(Person.organization, Person.role, Person.name))
     )
+
+
+@router.post("/session", response_model=SessionOut, tags=["People"])
+def sign_in(body: SessionIn, session: SessionDep) -> SessionOut:
+    """Sign in as a demo persona. Returns a signed token to send as `Authorization: Bearer`."""
+    person = session.get(Person, body.person_id)
+    if person is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown account.")
+    return SessionOut(token=issue_token(person.id), person=PersonOut.model_validate(person))
 
 
 @router.get("/leaves", response_model=list[LeaveSummary], tags=["Leaves"])

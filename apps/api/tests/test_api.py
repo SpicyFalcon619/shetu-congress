@@ -116,3 +116,15 @@ def test_health_page_for_browsers(client: TestClient) -> None:
 def test_api_reference_page(client: TestClient) -> None:
     r = client.get("/docs")
     assert r.status_code == 200 and "Shetu API reference" in r.text
+
+
+def test_session_token_is_required_and_verified(client):
+    assert client.get("/api/v1/leaves").status_code == 401
+    assert client.get("/api/v1/leaves", headers={"X-Shetu-Persona": "rafiq"}).status_code == 401
+    forged = {"Authorization": "Bearer rafiq.9999999999.forged-signature"}
+    assert client.get("/api/v1/leaves", headers=forged).status_code == 401
+    r = client.post("/api/v1/session", json={"person_id": "rafiq"})
+    assert r.status_code == 200 and r.json()["person"]["id"] == "rafiq"
+    ok = {"Authorization": f"Bearer {r.json()['token']}"}
+    assert client.get("/api/v1/leaves", headers=ok).status_code == 200
+    assert client.post("/api/v1/session", json={"person_id": "nobody"}).status_code == 404
