@@ -18,7 +18,10 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
     for cached in (config.get_settings, db.get_engine, db.get_sessionmaker, gateway.get_gateway):
         cached.cache_clear()
 
+    from shetu_api import quota
     from shetu_api.main import create_app
+
+    quota.reset()
 
     with TestClient(create_app()) as c:
         yield c

@@ -11,6 +11,7 @@ from shetu_api.ai import tasks
 from shetu_api.ai.gateway import AIError, Gateway, get_gateway
 from shetu_api.ai.schemas import ReturnExplanation
 from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, issue_token, require
+from shetu_api.quota import check_ai_quota
 from shetu_api.models import AuditEvent, ChangeRequest, Duty, Leave, Person, ReturnItem, Role
 from shetu_api.schemas import (
     AssignmentPatch,
@@ -111,6 +112,7 @@ def audit_log(leave_id: str, session: SessionDep, me: Me) -> list[AuditEvent]:
 def interview_start(leave_id: str, session: SessionDep, me: Me, gw: GatewayDep) -> LeaveDetail:
     leave = _leave(session, leave_id)
     _employee(leave, me)
+    check_ai_quota(me.id)
     _ai(services.start_interview, session, gw, leave)
     return services.leave_detail(session, leave)
 
@@ -121,6 +123,7 @@ def interview_reply(
 ) -> LeaveDetail:
     leave = _leave(session, leave_id)
     _employee(leave, me)
+    check_ai_quota(me.id)
     _ai(services.reply_interview, session, gw, leave, body.text)
     return services.leave_detail(session, leave)
 
@@ -158,6 +161,7 @@ def delete_duty(duty_id: str, session: SessionDep, me: Me) -> LeaveDetail:
 def cover_propose(leave_id: str, session: SessionDep, me: Me, gw: GatewayDep) -> LeaveDetail:
     leave = _leave(session, leave_id)
     _manager(leave, me)
+    check_ai_quota(me.id)
     _ai(services.propose_cover, session, gw, leave, me)
     return services.leave_detail(session, leave)
 
@@ -232,6 +236,7 @@ def post_change(
         me.id == leave.manager_id or is_cover_on(session, leave, me),
         "Only the manager or a covering colleague can report a change.",
     )
+    check_ai_quota(me.id)
     change: ChangeRequest = _ai(services.report_change, session, gw, leave, body.text, me)
     return change
 
@@ -274,6 +279,7 @@ def explain_return(leave_id: str, session: SessionDep, me: Me, gw: GatewayDep) -
     leave = _leave(session, leave_id)
     _employee(leave, me)
     people = services.names(session, leave)
+    check_ai_quota(me.id)
     result: ReturnExplanation = _ai(
         tasks.explain_return,
         gw,

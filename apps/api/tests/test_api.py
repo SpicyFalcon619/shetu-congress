@@ -128,3 +128,14 @@ def test_session_token_is_required_and_verified(client):
     ok = {"Authorization": f"Bearer {r.json()['token']}"}
     assert client.get("/api/v1/leaves", headers=ok).status_code == 200
     assert client.post("/api/v1/session", json={"person_id": "nobody"}).status_code == 404
+
+
+def test_ai_calls_are_rate_limited_per_person(client, monkeypatch):
+    from shetu_api import quota
+
+    monkeypatch.setattr(quota, "PER_PERSON", 1)
+    leave = client.get("/api/v1/leaves", headers=as_("nusrat")).json()[0]["id"]
+    first = client.post(f"/api/v1/leaves/{leave}/interview/start", headers=as_("nusrat"))
+    second = client.post(f"/api/v1/leaves/{leave}/interview/start", headers=as_("nusrat"))
+    assert first.status_code != 429
+    assert second.status_code == 429
