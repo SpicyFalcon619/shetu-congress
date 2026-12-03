@@ -365,7 +365,14 @@ def ask_handover(
     )
     if reason:
         services.audit(
-            session, me, "handover_question_escalated", leave, question=body.question, reason=reason
+            session,
+            me,
+            "handover_question_escalated",
+            leave,
+            question=body.question,
+            reason=reason,
+            retrieved=[p.label for p in found],
+            model_reply=answer.model_dump() if answer else None,
         )
         session.commit()
         return HandoverReply(answered=False, answer=REFUSAL, sources=[])
