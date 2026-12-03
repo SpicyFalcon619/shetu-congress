@@ -1,5 +1,6 @@
 """HTTP routes, version 1. Permissions are checked here on every call (rule R9)."""
 
+import hmac
 import re
 from collections.abc import Callable
 from typing import Annotated
@@ -12,6 +13,7 @@ from shetu_api.ai import tasks
 from shetu_api.ai.gateway import AIError, Gateway, get_gateway
 from shetu_api.ai.schemas import ReturnExplanation
 from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, issue_token, require
+from shetu_api.config import get_settings
 from shetu_api.models import AuditEvent, ChangeRequest, Duty, Leave, Person, ReturnItem, Role
 from shetu_api.quota import check_ai_quota
 from shetu_api.retrieval import search
@@ -77,10 +79,11 @@ def personas(session: SessionDep) -> list[Person]:
 
 @router.post("/session", response_model=SessionOut, tags=["People"])
 def sign_in(body: SessionIn, session: SessionDep) -> SessionOut:
-    """Sign in as a demo persona. Returns a signed token to send as `Authorization: Bearer`."""
-    person = session.get(Person, body.person_id)
-    if person is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown account.")
+    """Sign in with a username and password. Returns a signed token for `Authorization: Bearer`."""
+    person = session.get(Person, body.username.strip().lower())
+    password_ok = hmac.compare_digest(body.password.encode(), get_settings().demo_password.encode())
+    if person is None or not password_ok:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong username or password.")
     return SessionOut(token=issue_token(person.id), person=PersonOut.model_validate(person))
 
 

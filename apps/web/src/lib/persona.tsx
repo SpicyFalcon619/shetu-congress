@@ -43,7 +43,7 @@ type PersonaState = {
   people: Person[];
   me: Person | null;
   ready: boolean;
-  choose: (id: string | null) => Promise<void>;
+  choose: (username: string | null, password?: string) => Promise<void>;
 };
 
 const PersonaContext = createContext<PersonaState | null>(null);
@@ -64,11 +64,14 @@ export function PersonaProvider({ children }: { children: React.ReactNode }) {
     queryFn: () => unwrap(api.GET("/api/v1/personas")),
   });
 
+  // Sign in with a username and password, or sign out with null.
   const choose = useCallback(
-    async (next: string | null) => {
+    async (username: string | null, password?: string) => {
       let nextToken: string | null = null;
-      if (next) {
-        const session = await unwrap(api.POST("/api/v1/session", { body: { person_id: next } }));
+      if (username) {
+        const session = await unwrap(
+          api.POST("/api/v1/session", { body: { username, password: password ?? "" } }),
+        );
         nextToken = session.token;
       }
       setApiToken(nextToken);

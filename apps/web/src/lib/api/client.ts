@@ -35,6 +35,8 @@ const persona: Middleware = {
       } catch {
         /* storage blocked */
       }
+      // A full page load on purpose: this runs outside React, so the router is not available.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.assign("/sign-in");
     }
     return response;

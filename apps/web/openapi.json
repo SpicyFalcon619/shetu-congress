@@ -60,7 +60,7 @@
      "People"
     ],
     "summary": "Sign In",
-    "description": "Sign in as a demo persona. Returns a signed token to send as `Authorization: Bearer`.",
+    "description": "Sign in with a username and password. Returns a signed token for `Authorization: Bearer`.",
     "operationId": "sign_in_api_v1_session_post",
     "requestBody": {
      "content": {
@@ -2236,14 +2236,23 @@
    },
    "SessionIn": {
     "properties": {
-     "person_id": {
+     "username": {
       "type": "string",
-      "title": "Person Id"
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Username"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Password"
      }
     },
     "type": "object",
     "required": [
-     "person_id"
+     "username",
+     "password"
     ],
     "title": "SessionIn"
    },

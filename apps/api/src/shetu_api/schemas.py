@@ -164,7 +164,8 @@ __all__ = ["ReturnExplanation"]
 
 
 class SessionIn(BaseModel):
-    person_id: str
+    username: str = Field(min_length=1, max_length=64)
+    password: str = Field(min_length=1, max_length=128)
 
 
 class SessionOut(BaseModel):

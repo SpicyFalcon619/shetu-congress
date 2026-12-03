@@ -1,11 +1,12 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 
 import { orgsOf, sortPeople } from "@/components/account-switcher";
 import { ArchLogo } from "@/components/arch-logo";
-import { Avatar } from "@/components/shared";
+import { Avatar, Button, ErrorNote } from "@/components/shared";
 import {
   Command,
   CommandEmpty,
@@ -18,12 +19,39 @@ import { ROLE_LABEL } from "@/lib/labels";
 import { usePersona } from "@/lib/persona";
 
 const SUGGESTED = ["rafiq", "nusrat", "farzana"];
+const DEMO_PASSWORD = "shetu-demo-2026";
 
 export default function SignInPage() {
+  return (
+    <Suspense>
+      <SignIn />
+    </Suspense>
+  );
+}
+
+function SignIn() {
   const { people, choose } = usePersona();
   const router = useRouter();
-  const enter = (id: string) => {
-    void choose(id).then(() => router.push("/"));
+  const params = useSearchParams();
+  const [username, setUsername] = useState(params.get("user") ?? "");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const signIn = (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    choose(username.trim(), password)
+      .then(() => router.push("/"))
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err.message : "Wrong username or password.");
+        setBusy(false);
+      });
+  };
+  const fill = (id: string) => {
+    setUsername(id);
+    setPassword(DEMO_PASSWORD);
+    setError(null);
   };
   const suggested = SUGGESTED.map((id) => people.find((p) => p.id === id)).filter(
     (p): p is NonNullable<typeof p> => Boolean(p),
@@ -63,11 +91,46 @@ export default function SignInPage() {
             <ArchLogo className="h-6 w-auto" />
             <span className="text-lg font-semibold">Shetu</span>
           </div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em]">Sign in to the demo workspace</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em]">Sign in to Shetu</h1>
           <p className="mt-1.5 text-[13px] text-muted-foreground">
-            Choose a demo account. Each one sees only what their role allows, and every permission is checked
-            on the server.
+            Each account sees only what its role allows, and every permission is checked on the server.
           </p>
+
+          <form className="mt-5 grid gap-3" onSubmit={signIn}>
+            <label className="grid gap-1.5 text-xs font-semibold text-ink-2">
+              Username
+              <input
+                name="username"
+                autoComplete="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="h-10 rounded-lg border border-line-strong bg-panel px-3 text-[14px] font-normal text-foreground outline-none focus:border-crimson"
+              />
+            </label>
+            <label className="grid gap-1.5 text-xs font-semibold text-ink-2">
+              Password
+              <input
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="h-10 rounded-lg border border-line-strong bg-panel px-3 text-[14px] font-normal text-foreground outline-none focus:border-crimson"
+              />
+            </label>
+            <Button type="submit" busy={busy} disabled={!username.trim() || !password}>
+              Sign in
+            </Button>
+            <ErrorNote message={error ?? undefined} />
+          </form>
+
+          <div className="mt-6 rounded-xl border bg-card px-4 py-3">
+            <p className="text-[13px] font-semibold">Demo accounts for judges</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Pick one to fill the form. Every demo account uses the password{" "}
+              <span className="font-semibold whitespace-nowrap text-foreground">{DEMO_PASSWORD}</span>.
+            </p>
+          </div>
 
           {suggested.length > 0 && (
             <div className="mt-5 grid gap-2">
@@ -75,7 +138,7 @@ export default function SignInPage() {
                 <button
                   key={p.id}
                   type="button"
-                  onClick={() => enter(p.id)}
+                  onClick={() => fill(p.id)}
                   className="group flex items-center gap-3 rounded-xl border bg-card px-4 py-3 text-left shadow-[0_1px_2px_rgba(34,32,35,0.04)] transition-colors hover:border-crimson/40 hover:bg-blush/30"
                 >
                   <Avatar name={p.name} />
@@ -93,7 +156,7 @@ export default function SignInPage() {
 
           <div className="mt-4 flex items-center gap-3 text-2xs font-medium text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
-            or any other account
+            or find another account
             <span className="h-px flex-1 bg-border" />
           </div>
 
@@ -107,7 +170,7 @@ export default function SignInPage() {
                     <CommandItem
                       key={p.id}
                       value={`${p.name} ${ROLE_LABEL[p.role]} ${p.job_title} ${org}`}
-                      onSelect={() => enter(p.id)}
+                      onSelect={() => fill(p.id)}
                       className="gap-2.5"
                     >
                       <Avatar name={p.name} size="sm" />

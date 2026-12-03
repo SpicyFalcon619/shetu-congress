@@ -67,7 +67,7 @@ export function AccountSwitcher() {
                     value={`${p.name} ${ROLE_LABEL[p.role]} ${p.job_title}`}
                     onSelect={() => {
                       setOpen(false);
-                      void choose(p.id).then(() => router.push("/"));
+                      void choose(null).then(() => router.push(`/sign-in?user=${p.id}`));
                     }}
                     className="gap-2.5"
                   >

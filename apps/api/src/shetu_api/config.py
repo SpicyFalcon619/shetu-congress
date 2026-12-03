@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     # so tokens survive restarts without another variable to configure.
     session_secret: str | None = None
     session_hours: int = 12
+    # One shared password for the synthetic demo accounts, shown on the sign-in page for judges.
+    # A real deployment signs people in through the organization's identity provider instead.
+    demo_password: str = "shetu-demo-2026"
 
     # AI provider. "replay" serves recorded replies and never calls a network model.
     # "groq" and "local" both use the OpenAI-compatible chat API; "local" means a model running on

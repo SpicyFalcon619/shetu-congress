@@ -123,11 +123,14 @@ def test_session_token_is_required_and_verified(client):
     assert client.get("/api/v1/leaves", headers={"X-Shetu-Persona": "rafiq"}).status_code == 401
     forged = {"Authorization": "Bearer rafiq.9999999999.forged-signature"}
     assert client.get("/api/v1/leaves", headers=forged).status_code == 401
-    r = client.post("/api/v1/session", json={"person_id": "rafiq"})
+    wrong = client.post("/api/v1/session", json={"username": "rafiq", "password": "guess"})
+    assert wrong.status_code == 401
+    r = client.post("/api/v1/session", json={"username": "Rafiq", "password": "shetu-demo-2026"})
     assert r.status_code == 200 and r.json()["person"]["id"] == "rafiq"
     ok = {"Authorization": f"Bearer {r.json()['token']}"}
     assert client.get("/api/v1/leaves", headers=ok).status_code == 200
-    assert client.post("/api/v1/session", json={"person_id": "nobody"}).status_code == 404
+    unknown = {"username": "nobody", "password": "shetu-demo-2026"}
+    assert client.post("/api/v1/session", json=unknown).status_code == 401
 
 
 def test_ai_calls_are_rate_limited_per_person(client, monkeypatch):

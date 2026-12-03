@@ -52,7 +52,7 @@ export interface paths {
         put?: never;
         /**
          * Sign In
-         * @description Sign in as a demo persona. Returns a signed token to send as `Authorization: Bearer`.
+         * @description Sign in with a username and password. Returns a signed token for `Authorization: Bearer`.
          */
         post: operations["sign_in_api_v1_session_post"];
         delete?: never;
@@ -711,8 +711,10 @@ export interface components {
         Role: "employee" | "manager" | "cover" | "hr";
         /** SessionIn */
         SessionIn: {
-            /** Person Id */
-            person_id: string;
+            /** Username */
+            username: string;
+            /** Password */
+            password: string;
         };
         /** SessionOut */
         SessionOut: {
