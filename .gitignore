@@ -27,3 +27,5 @@ next-env.d.ts
 .idea/
 .DS_Store
 Thumbs.db
+
+apps/api/e2e.db

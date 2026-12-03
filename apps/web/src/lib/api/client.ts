@@ -69,8 +69,9 @@ export async function unwrap<T>(
   promise: Promise<{ data?: T; error?: unknown; response: Response }>,
 ): Promise<T> {
   const { data, error, response } = await promise;
-  if (error !== undefined || data === undefined) {
+  // 204 No Content is a success with no body (for example, resetting the demo).
+  if (error !== undefined || !response.ok || (data === undefined && response.status !== 204)) {
     throw new Error(errorMessage(error) || `Request failed (${response.status}).`);
   }
-  return data;
+  return data as T;
 }

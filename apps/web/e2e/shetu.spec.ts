@@ -1,0 +1,115 @@
+import { expect, type Page, request, test } from "@playwright/test";
+
+const API = "http://localhost:8011";
+const PASSWORD = "shetu-demo-2026";
+
+// Every test starts from the same synthetic data: HR resets the demo through the API.
+test.beforeEach(async () => {
+  const api = await request.newContext({ baseURL: API });
+  const session = await api.post("/api/v1/session", { data: { username: "farzana", password: PASSWORD } });
+  const { token } = await session.json();
+  const reset = await api.post("/api/v1/demo/reset", { headers: { Authorization: `Bearer ${token}` } });
+  expect(reset.status()).toBe(204);
+  await api.dispose();
+});
+
+async function signIn(page: Page, username: string) {
+  await page.goto(`/sign-in?user=${username}`);
+  await page.getByLabel("Password").fill(PASSWORD);
+  await page.getByRole("button", { name: /sign in/i }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith("/sign-in"));
+}
+
+test("sign-in rejects a wrong password and accepts the demo password", async ({ page }) => {
+  await page.goto("/sign-in?user=rafiq");
+  await page.getByLabel("Password").fill("not-the-password");
+  await page.getByRole("button", { name: /sign in/i }).click();
+  await expect(page.getByText("Wrong username or password.")).toBeVisible();
+
+  await signIn(page, "rafiq");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Rafiq");
+});
+
+test("signed-out visitors are sent to sign-in", async ({ page }) => {
+  await page.goto("/leaves");
+  await expect(page).toHaveURL(/\/sign-in/);
+});
+
+test("the employee starts the interview and Shetu asks the first question", async ({ page }) => {
+  await signIn(page, "nusrat");
+  await page.goto("/leaves/leave-nusrat");
+  await page.getByRole("button", { name: "Start the interview" }).click();
+  await expect(page.getByLabel(/your answer/i)).toBeVisible();
+});
+
+test("a manager starts a new leave without giving a reason", async ({ page }) => {
+  await signIn(page, "rafiq");
+  await page.getByRole("link", { name: "Start a new leave" }).first().click();
+  await expect(page.getByText("Shetu never asks why someone is away.")).toBeVisible();
+  await page.getByRole("combobox", { name: "Who is going on leave" }).click();
+  await page.getByRole("option", { name: /Karim Hossain/ }).click();
+  await page.getByRole("button", { name: "Start the leave" }).click();
+  await expect(page).toHaveURL(/\/leaves\/(?!new)/);
+  await expect(page.getByRole("heading", { name: "Karim Hossain" })).toBeVisible();
+
+  // A second open leave for the same person is refused.
+  await page.goto("/leaves/new");
+  await page.getByRole("combobox", { name: "Who is going on leave" }).click();
+  await page.getByRole("option", { name: /Karim Hossain/ }).click();
+  await page.getByRole("button", { name: "Start the leave" }).click();
+  await expect(page.getByText(/already has a leave/)).toBeVisible();
+});
+
+test("signing authority (R10) blocks approval and 'Why?' shows the evidence", async ({ page }) => {
+  await signIn(page, "rafiq");
+  await page.goto("/leaves/leave-mahmud");
+  await page.getByText("Cover plan", { exact: true }).first().click();
+  await expect(
+    page.getByText("Everyone holding a signing duty is allowed to sign that amount."),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Why?" }).nth(1).click();
+  await expect(page.getByText("2 of 4 spare h/wk")).toBeVisible();
+
+  await page.getByRole("button", { name: "Change" }).first().click();
+  await page.getByLabel("Signing amount in taka").fill("80000");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText(/Sumaiya Akter can sign up to Tk 50,000/).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /Approve plan/ })).toBeDisabled();
+});
+
+test("a cover colleague opens their signed link with no account and asks the handover", async ({
+  page,
+  browser,
+}) => {
+  await signIn(page, "rafiq");
+  await page.goto("/leaves/leave-farhana");
+  await page.getByText("Cover plan", { exact: true }).first().click();
+  await page.getByRole("button", { name: /Karim Hossain/ }).click();
+  await expect(page.getByText(/Dear Karim/)).toBeVisible();
+  const href = await page.getByRole("link", { name: /Open Karim/ }).getAttribute("href");
+  expect(href).toMatch(/^\/cover\//);
+
+  const fresh = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const phone = await fresh.newPage();
+  await phone.goto(href!);
+  await expect(phone.getByRole("heading", { name: /covering for Farhana/ })).toBeVisible();
+  await expect(phone.getByText("Bank reconciliation, operating account")).toBeVisible();
+  await expect(phone.getByText("Monthly payroll run")).toHaveCount(0); // Nabila's duty, not Karim's
+  await phone.getByLabel("Your question").fill("Reconciliation kobe korte hoy?");
+  await phone.getByRole("button", { name: "Ask" }).click();
+  await expect(phone.getByText(/Role Map · Bank reconciliation/)).toBeVisible();
+
+  await phone.goto("/cover/forged.link.1.x");
+  await expect(phone.getByText("This link is no longer active")).toBeVisible();
+  await fresh.close();
+});
+
+test("HR sees every leave and can reset the demo", async ({ page }) => {
+  await signIn(page, "farzana");
+  await page.goto("/leaves");
+  await expect(page.getByRole("cell", { name: /Nusrat Jahan/ }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Reset demo data" }).click();
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Reset demo data" })).toBeVisible();
+});
