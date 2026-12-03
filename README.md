@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="apps/web/src/app/icon.svg" alt="Shetu mark: a white arch bridge on crimson" width="72">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/shetu-logo-dark.svg">
+    <img src="apps/web/public/shetu-logo.svg" alt="Shetu logo: a crimson arch bridge" width="160">
+  </picture>
 </p>
 
 <h1 align="center">Shetu <sub>সেতু</sub></h1>
