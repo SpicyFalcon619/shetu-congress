@@ -64,6 +64,7 @@ class ReturnExplanation(BaseModel):
 
 
 class HandoverAnswer(BaseModel):
+    # Every field is required: with defaults, some models omit the answer and the citations.
     answerable: bool
-    answer: str = ""
-    cited: list[str] = []
+    answer: str
+    cited: list[str]
