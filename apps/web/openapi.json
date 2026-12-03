@@ -147,6 +147,107 @@
       }
      }
     }
+   },
+   "post": {
+    "tags": [
+     "Leaves"
+    ],
+    "summary": "Create Leave",
+    "description": "A manager starts a leave for someone in their organization. No reason is asked or stored.",
+    "operationId": "create_leave_api_v1_leaves_post",
+    "parameters": [
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LeaveIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LeaveDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/demo/reset": {
+   "post": {
+    "tags": [
+     "Demo"
+    ],
+    "summary": "Demo Reset",
+    "description": "HR only: delete every leave and restore the synthetic demo data.",
+    "operationId": "demo_reset_api_v1_demo_reset_post",
+    "parameters": [
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
    }
   },
   "/api/v1/leaves/{leave_id}": {
@@ -2001,6 +2102,40 @@
      "interview_done"
     ],
     "title": "LeaveDetail"
+   },
+   "LeaveIn": {
+    "properties": {
+     "employee_id": {
+      "type": "string",
+      "maxLength": 32,
+      "minLength": 1,
+      "title": "Employee Id"
+     },
+     "starts_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Starts On"
+     },
+     "ends_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Ends On"
+     },
+     "job_description": {
+      "type": "string",
+      "maxLength": 4000,
+      "title": "Job Description",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "employee_id",
+     "starts_on",
+     "ends_on"
+    ],
+    "title": "LeaveIn",
+    "description": "A new leave, started by the manager. The reason for the leave is never asked for."
    },
    "LeaveStatus": {
     "type": "string",

@@ -217,3 +217,46 @@ def test_retrieval_ranks_the_matching_duty_first():
     hits = search(leave, "payroll kobe?")
     assert hits and "payroll" in hits[0].text.lower()
     assert search(leave, "guest wifi password") == []
+
+
+def test_manager_starts_a_new_leave_and_hr_resets_the_demo(client):
+    from datetime import date, timedelta
+
+    start = date.today() + timedelta(days=30)
+    body = {
+        "employee_id": "karim",
+        "starts_on": start.isoformat(),
+        "ends_on": (start + timedelta(weeks=12)).isoformat(),
+        "job_description": "Accounts Officer\n- Reconcile bank accounts monthly.",
+    }
+    r = client.post("/api/v1/leaves", json=body, headers=as_("rafiq"))
+    assert r.status_code == 201, r.text
+    leave = r.json()
+    assert leave["employee"]["id"] == "karim" and leave["manager"]["id"] == "rafiq"
+    assert leave["status"] == "planning" and leave["duties"] == []
+    assert any(p["id"] == "sumaiya" for p in leave["team"])
+    # Karim sees his own leave; the log records who started it, with no reason.
+    ids = [lv["id"] for lv in client.get("/api/v1/leaves", headers=as_("karim")).json()]
+    assert leave["id"] in ids
+    log = client.get(f"/api/v1/leaves/{leave['id']}/audit", headers=as_("rafiq")).json()
+    assert log[0]["action"] == "leave_created" and "reason" not in log[0]["detail"]
+
+    # One open leave per person, only managers, only their own organization, sensible dates.
+    assert client.post("/api/v1/leaves", json=body, headers=as_("rafiq")).status_code == 409
+    nusrat = body | {"employee_id": "nusrat"}
+    assert client.post("/api/v1/leaves", json=nusrat, headers=as_("rafiq")).status_code == 409
+    sumaiya = body | {"employee_id": "sumaiya"}
+    assert client.post("/api/v1/leaves", json=sumaiya, headers=as_("karim")).status_code == 403
+    assert client.post("/api/v1/leaves", json=sumaiya, headers=as_("selina")).status_code == 422
+    hr = body | {"employee_id": "farzana"}
+    assert client.post("/api/v1/leaves", json=hr, headers=as_("rafiq")).status_code == 422
+    past = sumaiya | {"starts_on": (date.today() - timedelta(days=1)).isoformat()}
+    assert client.post("/api/v1/leaves", json=past, headers=as_("rafiq")).status_code == 422
+    short = sumaiya | {"ends_on": (start + timedelta(days=3)).isoformat()}
+    assert client.post("/api/v1/leaves", json=short, headers=as_("rafiq")).status_code == 422
+
+    # Reset: HR only; the new leave is gone and the demo leaves are back.
+    assert client.post("/api/v1/demo/reset", headers=as_("rafiq")).status_code == 403
+    assert client.post("/api/v1/demo/reset", headers=as_("farzana")).status_code == 204
+    after = [lv["id"] for lv in client.get("/api/v1/leaves", headers=as_("farzana")).json()]
+    assert leave["id"] not in after and "leave-nusrat" in after

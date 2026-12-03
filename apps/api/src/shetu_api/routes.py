@@ -8,13 +8,22 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 
-from shetu_api import services
+from shetu_api import quota, services
 from shetu_api.ai import tasks
 from shetu_api.ai.gateway import AIError, Gateway, get_gateway
 from shetu_api.ai.schemas import ReturnExplanation
 from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, issue_token, require
 from shetu_api.config import get_settings
-from shetu_api.models import AuditEvent, ChangeRequest, Duty, Leave, Person, ReturnItem, Role
+from shetu_api.models import (
+    AuditEvent,
+    ChangeRequest,
+    Duty,
+    Leave,
+    LeaveStatus,
+    Person,
+    ReturnItem,
+    Role,
+)
 from shetu_api.quota import check_ai_quota
 from shetu_api.retrieval import search
 from shetu_api.schemas import (
@@ -30,6 +39,7 @@ from shetu_api.schemas import (
     HandoverReply,
     InterviewReply,
     LeaveDetail,
+    LeaveIn,
     LeaveSummary,
     PersonOut,
     ReturnDecision,
@@ -38,7 +48,7 @@ from shetu_api.schemas import (
     SessionOut,
     SourceOut,
 )
-from shetu_api.seed import fast_forward_to_return
+from shetu_api.seed import fast_forward_to_return, reset
 
 router = APIRouter(prefix="/api/v1")
 GatewayDep = Annotated[Gateway, Depends(get_gateway)]
@@ -91,6 +101,66 @@ def sign_in(body: SessionIn, session: SessionDep) -> SessionOut:
 def list_leaves(session: SessionDep, me: Me) -> list[Leave]:
     leaves = session.scalars(select(Leave).order_by(Leave.starts_on)).all()
     return [lv for lv in leaves if can_view(session, lv, me)]
+
+
+@router.post(
+    "/leaves", response_model=LeaveDetail, status_code=status.HTTP_201_CREATED, tags=["Leaves"]
+)
+def create_leave(body: LeaveIn, session: SessionDep, me: Me) -> LeaveDetail:
+    """A manager starts a leave for someone in their organization. No reason is asked or stored."""
+    require(me.role == Role.MANAGER, "Only a manager can start a leave.")
+    employee = session.get(Person, body.employee_id)
+    if employee is None or employee.organization != me.organization or employee.id == me.id:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Choose someone in your team.")
+    if employee.role in (Role.MANAGER, Role.HR):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Choose someone in your team.")
+    today = services.today()
+    if body.starts_on < today:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "The leave cannot start in the past."
+        )
+    days = (body.ends_on - body.starts_on).days + 1
+    if days < 7 or days > 730:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "A leave must last between 1 week and 2 years."
+        )
+    open_leave = session.scalar(
+        select(Leave.id).where(Leave.employee_id == employee.id, Leave.status != LeaveStatus.CLOSED)
+    )
+    if open_leave is not None:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, f"{employee.name} already has a leave that is not closed."
+        )
+    leave = Leave(
+        employee_id=employee.id,
+        manager_id=me.id,
+        starts_on=body.starts_on,
+        ends_on=body.ends_on,
+        job_description=body.job_description.strip(),
+    )
+    session.add(leave)
+    session.flush()
+    services.audit(
+        session,
+        me,
+        "leave_created",
+        leave,
+        starts_on=body.starts_on.isoformat(),
+        ends_on=body.ends_on.isoformat(),
+        weeks=round(days / 7),
+    )
+    session.commit()
+    session.refresh(leave)
+    return services.leave_detail(session, leave)
+
+
+@router.post("/demo/reset", status_code=status.HTTP_204_NO_CONTENT, tags=["Demo"])
+def demo_reset(session: SessionDep, me: Me) -> None:
+    """HR only: delete every leave and restore the synthetic demo data."""
+    require(me.role == Role.HR, "Only HR can reset the demo.")
+    reset(session)
+    session.commit()
+    quota.reset()
 
 
 @router.get("/leaves/{leave_id}", response_model=LeaveDetail, tags=["Leaves"])

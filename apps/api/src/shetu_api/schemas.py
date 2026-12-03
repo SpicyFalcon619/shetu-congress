@@ -188,3 +188,12 @@ class HandoverReply(BaseModel):
     answered: bool
     answer: str
     sources: list[SourceOut]
+
+
+class LeaveIn(BaseModel):
+    """A new leave, started by the manager. The reason for the leave is never asked for."""
+
+    employee_id: str = Field(min_length=1, max_length=32)
+    starts_on: date
+    ends_on: date
+    job_description: str = Field(default="", max_length=4000)

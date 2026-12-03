@@ -7,6 +7,7 @@ import Link from "next/link";
 import { LeaveCalendar } from "@/components/leave-calendar";
 import { LeavesTable } from "@/components/leaves-table";
 import { Empty, PageHeader, Panel, PanelHeader } from "@/components/shared";
+import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABEL } from "@/lib/labels";
 import { tasksFor, useWorkspace } from "@/lib/overview";
@@ -55,6 +56,13 @@ export default function Overview() {
       <PageHeader
         title={`${greeting()}, ${me.name.replace(/^Dr\.\s*/, "").split(" ")[0]}`}
         description={`${ROLE_LABEL[me.role]} · ${me.job_title}`}
+        actions={
+          me.role === "manager" ? (
+            <Link href="/leaves/new" className={buttonVariants({ size: "lg" })}>
+              Start a new leave
+            </Link>
+          ) : undefined
+        }
       />
 
       {isOperator && (

@@ -1,10 +1,13 @@
 "use client";
 
 import clsx from "clsx";
+import Link from "next/link";
 import { useState } from "react";
 
 import { LeavesTable } from "@/components/leaves-table";
+import { ResetDemo } from "@/components/reset-demo";
 import { Empty, PageHeader, Panel } from "@/components/shared";
+import { buttonVariants } from "@/components/ui/button";
 import { STATUS_LABEL } from "@/lib/labels";
 import { useWorkspace } from "@/lib/overview";
 import { usePersona } from "@/lib/persona";
@@ -22,7 +25,19 @@ export default function LeavesPage() {
   const shown = rows.filter((r) => filter === "all" || r.leave.status === filter);
   return (
     <div className="grid gap-5 [&>*]:min-w-0">
-      <PageHeader title="Leaves" description="Every planned leave you manage, take or cover." />
+      <PageHeader
+        title="Leaves"
+        description="Every planned leave you manage, take or cover."
+        actions={
+          me.role === "manager" ? (
+            <Link href="/leaves/new" className={buttonVariants({ size: "lg" })}>
+              Start a new leave
+            </Link>
+          ) : me.role === "hr" ? (
+            <ResetDemo />
+          ) : undefined
+        }
+      />
       <Panel>
         <div
           role="tablist"

@@ -6,9 +6,10 @@ Two cases run on the same engine: Nusrat (maternity leave, about 6 months) and A
 
 from datetime import date, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from shetu_api.db import Base
 from shetu_api.models import (
     Availability,
     Leave,
@@ -178,6 +179,15 @@ def seed(session: Session) -> bool:
     seed_history(session)
     session.commit()
     return True
+
+
+def reset(session: Session) -> None:
+    """Delete every row and seed the demo again. Used before a live demo."""
+    for table in reversed(Base.metadata.sorted_tables):
+        session.execute(delete(table))
+    session.flush()
+    session.expunge_all()
+    seed(session)
 
 
 def fast_forward_to_return(session: Session, leave: Leave) -> None:

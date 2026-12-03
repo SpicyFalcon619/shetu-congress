@@ -71,7 +71,31 @@ export interface paths {
         /** List Leaves */
         get: operations["list_leaves_api_v1_leaves_get"];
         put?: never;
-        post?: never;
+        /**
+         * Create Leave
+         * @description A manager starts a leave for someone in their organization. No reason is asked or stored.
+         */
+        post: operations["create_leave_api_v1_leaves_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/demo/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Demo Reset
+         * @description HR only: delete every leave and restore the synthetic demo data.
+         */
+        post: operations["demo_reset_api_v1_demo_reset_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -620,6 +644,29 @@ export interface components {
             interview_done: boolean;
         };
         /**
+         * LeaveIn
+         * @description A new leave, started by the manager. The reason for the leave is never asked for.
+         */
+        LeaveIn: {
+            /** Employee Id */
+            employee_id: string;
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             */
+            ends_on: string;
+            /**
+             * Job Description
+             * @default
+             */
+            job_description: string;
+        };
+        /**
          * LeaveStatus
          * @enum {string}
          */
@@ -858,6 +905,70 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["LeaveSummary"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_leave_api_v1_leaves_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    demo_reset_api_v1_demo_reset_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
