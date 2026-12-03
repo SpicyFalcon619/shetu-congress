@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Shetu <sub>সেতু</sub></h1>
+<h1 align="center">Shetu (সেতু)</h1>
 
 <p align="center">
   <b>Map the job. Hold the role. Guard the return.</b><br>
