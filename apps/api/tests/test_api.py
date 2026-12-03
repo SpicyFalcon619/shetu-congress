@@ -260,3 +260,43 @@ def test_manager_starts_a_new_leave_and_hr_resets_the_demo(client):
     assert client.post("/api/v1/demo/reset", headers=as_("farzana")).status_code == 204
     after = [lv["id"] for lv in client.get("/api/v1/leaves", headers=as_("farzana")).json()]
     assert leave["id"] not in after and "leave-nusrat" in after
+
+
+def test_signing_authority_rule_and_why_evidence(client):
+    # Mahmud's seeded plan: PO approvals under Tk 50,000 go to Sumaiya, who can sign Tk 50,000.
+    leave = client.get("/api/v1/leaves/leave-mahmud", headers=as_("rafiq")).json()
+    r10 = next(f for f in leave["findings"] if f["rule"] == "R10")
+    assert r10["ok"]
+    po = next(d for d in leave["duties"] if d["signing_needed"])
+    fit = next(f for f in leave["fit"] if f["duty_id"] == po["id"])
+    assert fit["person_id"] == "sumaiya" and fit["signing_limit"] == 50_000
+    assert fit["spare_hours"] == 4 and fit["hours_this_leave"] == 2
+
+    # Raise the amount above Sumaiya's limit: R10 fails and approval locks.
+    patch = {"signing_needed": 80_000}
+    assert (
+        client.patch(f"/api/v1/duties/{po['id']}", json=patch, headers=as_("sumaiya")).status_code
+        == 403
+    )
+    after = client.patch(f"/api/v1/duties/{po['id']}", json=patch, headers=as_("rafiq")).json()
+    r10 = next(f for f in after["findings"] if f["rule"] == "R10")
+    assert not r10["ok"] and "Sumaiya Akter can sign up to Tk 50,000" in r10["message"]
+    assert after["can_approve"] is False
+    # The manager may set only the signing amount; the Role Map itself stays the employee's.
+    title = {"title": "Something else"}
+    assert (
+        client.patch(f"/api/v1/duties/{po['id']}", json=title, headers=as_("rafiq")).status_code
+        == 403
+    )
+    cleared = client.patch(
+        f"/api/v1/duties/{po['id']}", json={"signing_needed": 0}, headers=as_("rafiq")
+    )
+    assert (
+        next(d for d in cleared.json()["duties"] if d["id"] == po["id"])["signing_needed"] is None
+    )
+
+
+def test_why_evidence_lists_similar_past_cover(client):
+    leave = client.get("/api/v1/leaves/leave-farhana", headers=as_("rafiq")).json()
+    assert leave["fit"] and all("covered_before" in f for f in leave["fit"])
+    assert all("score" not in f for f in leave["fit"])

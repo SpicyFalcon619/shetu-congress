@@ -1,5 +1,6 @@
 """Use cases. Each function loads data, calls the AI where needed, runs the rules and saves."""
 
+import re
 from datetime import date, timedelta
 from typing import Any
 
@@ -30,6 +31,7 @@ from shetu_api.models import (
 )
 from shetu_api.schemas import (
     FindingOut,
+    FitOut,
     LeaveDetail,
     PersonOut,
     ReturnItemOut,
@@ -62,7 +64,15 @@ def window(leave: Leave) -> rules.LeaveWindow:
 
 def duty_facts(leave: Leave) -> list[rules.DutyFact]:
     return [
-        rules.DutyFact(d.id, d.title, d.hours_per_week, d.evidence.value, d.confirmed, d.quote)
+        rules.DutyFact(
+            d.id,
+            d.title,
+            d.hours_per_week,
+            d.evidence.value,
+            d.confirmed,
+            d.quote,
+            d.signing_needed,
+        )
         for d in leave.duties
     ]
 
@@ -114,7 +124,61 @@ def plan_findings(session: Session, leave: Leave) -> list[rules.Finding]:
         availability_facts(leave),
         today(),
         names(session, leave),
+        {p.id: p.signing_limit for p in team(session, leave)},
     )
+
+
+_STOP = {"with", "from", "every", "monthly", "weekly", "yearly", "daily", "under", "about"}
+
+
+def _words(text: str) -> set[str]:
+    words = re.findall(r"[a-z]+", text.lower())
+    return {w.removesuffix("s") for w in words if len(w) > 3 and w not in _STOP}
+
+
+def fit_evidence(session: Session, leave: Leave) -> list[FitOut]:
+    """For every assigned duty: matching skills, load, signing limit and similar past cover."""
+    people = {p.id: p for p in team(session, leave)}
+    spare = {a.person_id: a.hours_per_week for a in leave.availability}
+    planned = {d.id for d in rules.duties_in_plan(duty_facts(leave))}
+    load: dict[str, float] = {}
+    for d in leave.duties:
+        for a in d.assignments:
+            if a.cover_person_id and d.id in planned:
+                load[a.cover_person_id] = load.get(a.cover_person_id, 0) + d.hours_per_week
+    past = session.execute(
+        select(Assignment.cover_person_id, Duty.title, Person.name)
+        .join(Duty, Assignment.duty_id == Duty.id)
+        .join(Leave, Duty.leave_id == Leave.id)
+        .join(Person, Leave.employee_id == Person.id)
+        .where(Leave.id != leave.id, Assignment.cover_person_id.in_(people))
+    ).all()
+    out = []
+    for d in leave.duties:
+        duty_words = _words(f"{d.title} {d.detail}")
+        for a in d.assignments:
+            person = people.get(a.cover_person_id or "")
+            if person is None:
+                continue
+            out.append(
+                FitOut(
+                    duty_id=d.id,
+                    person_id=person.id,
+                    skills_matched=[s for s in person.skills if _words(s) & duty_words],
+                    hours_this_leave=load.get(person.id, 0),
+                    spare_hours=spare.get(person.id),
+                    signing_needed=d.signing_needed,
+                    signing_limit=person.signing_limit,
+                    covered_before=sorted(
+                        {
+                            f"{title} (for {name.split()[0]})"
+                            for pid, title, name in past
+                            if pid == person.id and _words(title) & duty_words
+                        }
+                    ),
+                )
+            )
+    return out
 
 
 def leave_detail(session: Session, leave: Leave) -> LeaveDetail:
@@ -145,6 +209,7 @@ def leave_detail(session: Session, leave: Leave) -> LeaveDetail:
             "findings": findings_out(found),
             "can_approve": bool(leave.duties) and all(f.ok for f in found),
             "interview_done": asked >= MAX_QUESTIONS,
+            "fit": fit_evidence(session, leave),
         }
     )
 
@@ -221,6 +286,7 @@ def refresh_duties(session: Session, gw: Gateway, leave: Leave) -> None:
                 source=source,
                 confirmed=False,
                 flag=flag,
+                signing_needed=e.signs_up_to_bdt or None,
             )
         )
         position += 1
@@ -244,7 +310,13 @@ def propose_cover(session: Session, gw: Gateway, leave: Leave, actor: Person) ->
         gw,
         employee={"id": leave.employee_id, "name": leave.employee.name},
         duties=[
-            {"ref": r, "title": d.title, "detail": d.detail, "hours_per_week": d.hours_per_week}
+            {
+                "ref": r,
+                "title": d.title,
+                "detail": d.detail,
+                "hours_per_week": d.hours_per_week,
+                "needs_signing_up_to_bdt": d.signing_needed,
+            }
             for r, d in refs.items()
         ],
         candidates=[
@@ -254,6 +326,7 @@ def propose_cover(session: Session, gw: Gateway, leave: Leave, actor: Person) ->
                 "job_title": p.job_title,
                 "skills": p.skills,
                 "spare_hours_per_week": avail.get(p.id),
+                "signing_limit_bdt": p.signing_limit,
             }
             for p in people
         ],

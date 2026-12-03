@@ -30,6 +30,7 @@ class PersonOut(ORM):
     organization: str
     role: Role
     skills: list[str]
+    signing_limit: int
 
 
 class DutyOut(ORM):
@@ -43,6 +44,7 @@ class DutyOut(ORM):
     source: DutySource
     confirmed: bool
     flag: str | None
+    signing_needed: int | None
 
 
 class AssignmentOut(ORM):
@@ -83,6 +85,19 @@ class LeaveSummary(ORM):
     status: LeaveStatus
 
 
+class FitOut(BaseModel):
+    """Evidence behind one cover choice. Facts only: no score, no ranking."""
+
+    duty_id: str
+    person_id: str
+    skills_matched: list[str]
+    hours_this_leave: float
+    spare_hours: float | None
+    signing_needed: int | None
+    signing_limit: int
+    covered_before: list[str]
+
+
 class LeaveDetail(LeaveSummary):
     job_description: str
     duties: list[DutyOut]
@@ -93,6 +108,7 @@ class LeaveDetail(LeaveSummary):
     findings: list[FindingOut]
     can_approve: bool
     interview_done: bool
+    fit: list[FitOut]
 
 
 class ChangeOut(ORM):
@@ -138,6 +154,9 @@ class DutyPatch(BaseModel):
     title: str | None = Field(default=None, max_length=200)
     hours_per_week: float | None = Field(default=None, ge=0, le=40)
     confirmed: bool | None = None
+    signing_needed: int | None = Field(
+        default=None, ge=0, le=1_000_000_000, description="Tk; 0 clears it."
+    )
 
 
 class AvailabilityIn(BaseModel):

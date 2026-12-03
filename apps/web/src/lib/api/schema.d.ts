@@ -526,6 +526,8 @@ export interface components {
             confirmed: boolean;
             /** Flag */
             flag: string | null;
+            /** Signing Needed */
+            signing_needed: number | null;
         };
         /** DutyPatch */
         DutyPatch: {
@@ -535,6 +537,11 @@ export interface components {
             hours_per_week?: number | null;
             /** Confirmed */
             confirmed?: boolean | null;
+            /**
+             * Signing Needed
+             * @description Tk; 0 clears it.
+             */
+            signing_needed?: number | null;
         };
         /**
          * DutySource
@@ -556,6 +563,28 @@ export interface components {
             message: string;
             /** Refs */
             refs: string[];
+        };
+        /**
+         * FitOut
+         * @description Evidence behind one cover choice. Facts only: no score, no ranking.
+         */
+        FitOut: {
+            /** Duty Id */
+            duty_id: string;
+            /** Person Id */
+            person_id: string;
+            /** Skills Matched */
+            skills_matched: string[];
+            /** Hours This Leave */
+            hours_this_leave: number;
+            /** Spare Hours */
+            spare_hours: number | null;
+            /** Signing Needed */
+            signing_needed: number | null;
+            /** Signing Limit */
+            signing_limit: number;
+            /** Covered Before */
+            covered_before: string[];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -642,6 +671,8 @@ export interface components {
             can_approve: boolean;
             /** Interview Done */
             interview_done: boolean;
+            /** Fit */
+            fit: components["schemas"]["FitOut"][];
         };
         /**
          * LeaveIn
@@ -706,6 +737,8 @@ export interface components {
             role: components["schemas"]["Role"];
             /** Skills */
             skills: string[];
+            /** Signing Limit */
+            signing_limit: number;
         };
         /** ReturnDecision */
         ReturnDecision: {

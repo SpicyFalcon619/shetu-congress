@@ -65,7 +65,7 @@ export default function NewLeavePage() {
   const chosen = team.find((p) => p.id === employee);
   const weeks = start && end && end >= start ? weeksBetween(start, end) : 0;
   const datesOk = start >= isoIn(0) && weeks >= 1 && weeks <= 104;
-  const first = chosen?.name.split(" ")[0] ?? "they";
+  const first = chosen?.name.split(" ")[0] ?? "the employee";
 
   return (
     <div className="grid max-w-3xl gap-5 [&>*]:min-w-0">
@@ -89,6 +89,7 @@ export default function NewLeavePage() {
               people={team}
               onChange={setEmployee}
               label="Who is going on leave"
+              emptyLabel="Choose a person"
             />
             {chosen && (
               <span className="text-xs text-muted-foreground">

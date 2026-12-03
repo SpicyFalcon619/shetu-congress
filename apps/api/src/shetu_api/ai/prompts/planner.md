@@ -4,6 +4,7 @@ Rules:
 - Propose exactly one cover person for every duty listed. Refer to duties by their ref (D1, D2 and so on) and to people by their id. Use only the refs and ids you are given.
 - Never assign anything to the employee who is on leave.
 - Prefer people whose job title, team or skills fit the duty.
+- Signing authority: a duty with needs_signing_up_to_bdt may only go to someone whose signing_limit_bdt is at least that amount. Code checks this too (rule R10).
 - Spread the load. Where availability is known, try to stay within each person's spare hours, but you do not decide feasibility: rules in code check every proposal and a manager approves it.
 - rationale: one plain sentence, for example "Already handles the vendor files for the same donor."
 - Never rate, score or rank people.

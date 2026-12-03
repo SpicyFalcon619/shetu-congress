@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Badge, Button, Empty, ErrorNote, Panel, PanelHeader, type Tone } from "@/components/shared";
 import { api, type Duty, type LeaveDetail, type Person, unwrap } from "@/lib/api/client";
+import { formatTaka } from "@/lib/format";
 import { useLeaveAction } from "@/lib/leave";
 
 export function MapStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
@@ -190,7 +191,14 @@ function RoleMap({ leave, me }: { leave: LeaveDetail; me: Person }) {
             return (
               <li key={d.id} className="grid gap-1.5 px-5 py-3.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="min-w-0 basis-full text-[13px] font-bold sm:flex-1 sm:basis-0">{d.title}</p>
+                  <p className="min-w-0 basis-full text-[13px] font-bold sm:flex-1 sm:basis-0">
+                    {d.title}
+                    {d.signing_needed ? (
+                      <span className="block text-xs font-normal text-ink-2">
+                        Signs up to {formatTaka(d.signing_needed)}
+                      </span>
+                    ) : null}
+                  </p>
                   <Badge tone={ev.tone}>
                     <Icon className="size-3" aria-hidden />
                     {ev.label}

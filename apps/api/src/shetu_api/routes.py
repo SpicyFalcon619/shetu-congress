@@ -211,9 +211,15 @@ def patch_duty(duty_id: str, body: DutyPatch, session: SessionDep, me: Me) -> Le
     duty = session.get(Duty, duty_id)
     if duty is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Duty not found.")
-    _employee(duty.leave, me)
-    for field, value in body.model_dump(exclude_none=True).items():
+    changes = body.model_dump(exclude_none=True)
+    # The Role Map is the employee's. The manager may only set how much a duty needs signed.
+    manager_only_signing = me.id == duty.leave.manager_id and set(changes) == {"signing_needed"}
+    if not manager_only_signing:
+        _employee(duty.leave, me)
+    for field, value in changes.items():
         setattr(duty, field, value)
+    if body.signing_needed == 0:
+        duty.signing_needed = None
     if body.title is not None:
         duty.quote, duty.flag = duty.quote, None
     session.commit()

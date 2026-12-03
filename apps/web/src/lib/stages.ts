@@ -14,7 +14,7 @@ export type Stage = {
 
 export const STAGE_ORDER: StageId[] = ["map", "cover", "during", "return"];
 
-const COVER_RULES = new Set(["R3", "R4", "R5", "R6", "R7"]);
+const COVER_RULES = new Set(["R3", "R4", "R5", "R6", "R7", "R10"]);
 
 export function computeStages(leave: LeaveDetail, changes: ChangeRequest[] = [], ret?: ReturnView): Stage[] {
   const r2 = leave.findings.find((f) => f.rule === "R2");

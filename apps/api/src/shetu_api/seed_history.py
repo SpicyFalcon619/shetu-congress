@@ -98,6 +98,7 @@ class D:
     quote: str | None
     cover: str
     evidence: Evidence = Evidence.SAID
+    signing: int | None = None
 
 
 def _leave(
@@ -156,6 +157,7 @@ def _leave(
             if d.evidence != Evidence.DOCUMENTED
             else DutySource.JOB_DESCRIPTION,
             confirmed=True,
+            signing_needed=d.signing,
         )
         session.add(duty)
         session.flush()
@@ -319,6 +321,7 @@ def seed_history(session: Session) -> None:
                 "weekly",
                 "50 hajar er niche PO ami approve kori",
                 "sumaiya",
+                signing=50_000,
             ),
             D("Annual vendor list renewal", 1, "yearly", None, "arman", Evidence.DOCUMENTED),
         ],

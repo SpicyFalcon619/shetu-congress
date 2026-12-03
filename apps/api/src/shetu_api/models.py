@@ -86,6 +86,8 @@ class Person(Base):
     organization: Mapped[str] = mapped_column(String(160))
     role: Mapped[Role] = mapped_column(_enum(Role))
     skills: Mapped[list[str]] = mapped_column(JSON, default=list)
+    # Highest amount (Tk) this person may approve or sign. 0 means they cannot sign.
+    signing_limit: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
 
 class Leave(Base):
@@ -135,6 +137,8 @@ class Duty(Base):
     source: Mapped[DutySource] = mapped_column(_enum(DutySource))
     confirmed: Mapped[bool] = mapped_column(default=False)
     flag: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    # Amount (Tk) whoever holds this duty must be allowed to sign. None means no signing.
+    signing_needed: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     leave: Mapped[Leave] = relationship(back_populates="duties")
     assignments: Mapped[list["Assignment"]] = relationship(

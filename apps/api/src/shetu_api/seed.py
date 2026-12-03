@@ -101,9 +101,21 @@ PEOPLE = [
     ),
 ]
 
+# Highest amount (Tk) each person may approve or sign. Anyone not listed cannot sign (rule R10).
+SIGNING_LIMITS = {
+    "rafiq": 1_000_000,
+    "nusrat": 200_000,
+    "arman": 300_000,
+    "karim": 100_000,
+    "imran": 100_000,
+    "farhana": 100_000,
+    "sumaiya": 50_000,
+    "mahmud": 50_000,
+}
+
 NUSRAT_JD = """Senior Executive, Finance and Grants
 - Prepare monthly financial statements for the programme budget.
-- Process vendor payments and maintain payment records.
+- Approve vendor payments up to Tk 2,00,000 and maintain payment records.
 - Prepare quarterly donor financial reports.
 - Monitor budget against actuals and flag variances to the Head of Finance.
 - Support annual external audit."""
@@ -177,6 +189,10 @@ def seed(session: Session) -> bool:
         )
     )
     seed_history(session)
+    for pid, limit in SIGNING_LIMITS.items():
+        person = session.get(Person, pid)
+        if person is not None:
+            person.signing_limit = limit
     session.commit()
     return True
 

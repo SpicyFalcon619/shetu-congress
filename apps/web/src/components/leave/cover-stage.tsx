@@ -1,12 +1,12 @@
 "use client";
 
 import clsx from "clsx";
-import { RefreshCw, Wand2 } from "lucide-react";
+import { ChevronDown, RefreshCw, Wand2 } from "lucide-react";
 import { useState } from "react";
 
 import { Avatar, Badge, Button, Empty, ErrorNote, Panel, PanelHeader } from "@/components/shared";
 import { api, type LeaveDetail, type Person, unwrap } from "@/lib/api/client";
-import { weeksBetween } from "@/lib/format";
+import { formatTaka, weeksBetween } from "@/lib/format";
 import { useLeaveAction } from "@/lib/leave";
 
 import { PersonSelect } from "@/components/person-select";
@@ -14,7 +14,7 @@ import { PersonSelect } from "@/components/person-select";
 import { RulesInspector } from "./rules-inspector";
 
 const HOURS = [0, 2, 4, 6, 8];
-const COVER_RULES = ["R2", "R3", "R4", "R5", "R6", "R7"];
+const COVER_RULES = ["R2", "R3", "R4", "R5", "R6", "R7", "R10"];
 
 export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
   const isManager = me.id === leave.manager.id;
@@ -43,6 +43,17 @@ export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
       }),
     ),
   );
+
+  const setSigning = useLeaveAction(leave.id, me.id, (v: { duty: string; amount: number }) =>
+    unwrap(
+      api.PATCH("/api/v1/duties/{duty_id}", {
+        params: { path: { duty_id: v.duty } },
+        body: { signing_needed: v.amount },
+      }),
+    ),
+  );
+  const [why, setWhy] = useState<string | null>(null);
+  const fit = new Map(leave.fit.map((f) => [f.duty_id, f]));
 
   const people = new Map(leave.team.map((p) => [p.id, p]));
   const avail = new Map(leave.availability.map((a) => [a.person_id, a.hours_per_week]));
@@ -120,9 +131,21 @@ export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
                       a.cover_person_id !== null &&
                       avail.has(a.cover_person_id) &&
                       (load.get(a.cover_person_id) ?? 0) > (avail.get(a.cover_person_id) ?? 0);
+                    const f = fit.get(a.duty_id);
+                    const cannotSign = f?.signing_needed != null && f.signing_limit < f.signing_needed;
                     return (
                       <tr key={a.id} className={clsx("align-top", !a.cover_person_id && "bg-blush/50")}>
-                        <td className="px-5 py-3 font-semibold">{duty?.title}</td>
+                        <td className="px-5 py-3">
+                          <span className="font-semibold">{duty?.title}</span>
+                          {duty && (
+                            <SigningAmount
+                              amount={duty.signing_needed}
+                              editable={isManager && leave.status === "planning"}
+                              busy={setSigning.isPending}
+                              onSave={(amount) => setSigning.mutate({ duty: duty.id, amount })}
+                            />
+                          )}
+                        </td>
                         <td className="px-3 py-3 text-right">{duty?.hours_per_week}</td>
                         <td className="px-3 py-2.5">
                           {isManager ? (
@@ -130,7 +153,7 @@ export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
                               label={`Cover for ${duty?.title}`}
                               value={a.cover_person_id}
                               people={leave.team}
-                              invalid={!a.cover_person_id || over}
+                              invalid={!a.cover_person_id || over || cannotSign}
                               hours={hoursMap}
                               onChange={(person) => reassign.mutate({ id: a.id, person })}
                             />
@@ -142,6 +165,23 @@ export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
                         </td>
                         <td className="px-5 py-3 text-xs leading-relaxed text-muted-foreground">
                           {a.rationale}
+                          {f && (
+                            <button
+                              type="button"
+                              aria-expanded={why === a.id}
+                              onClick={() => setWhy(why === a.id ? null : a.id)}
+                              className="mt-1 flex items-center gap-1 font-semibold text-crimson hover:underline"
+                            >
+                              Why?
+                              <ChevronDown
+                                className={clsx("size-3 transition-transform", why === a.id && "rotate-180")}
+                                aria-hidden
+                              />
+                            </button>
+                          )}
+                          {f && why === a.id && (
+                            <FitEvidence fit={f} name={people.get(f.person_id)?.name ?? f.person_id} />
+                          )}
                         </td>
                       </tr>
                     );
@@ -280,5 +320,116 @@ export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
         )}
       </div>
     </div>
+  );
+}
+
+type Fit = LeaveDetail["fit"][number];
+
+/** The facts behind one cover choice. Facts only: Shetu never scores or ranks people. */
+function FitEvidence({ fit, name }: { fit: Fit; name: string }) {
+  const first = name.replace(/^Dr\.\s*/, "").split(" ")[0];
+  const over = fit.spare_hours != null && fit.hours_this_leave > fit.spare_hours;
+  const cannotSign = fit.signing_needed != null && fit.signing_limit < fit.signing_needed;
+  const rows: { label: string; value: string; bad?: boolean }[] = [
+    {
+      label: "Skills",
+      value: fit.skills_matched.length ? fit.skills_matched.join(", ") : "No listed skill matches this duty",
+    },
+    {
+      label: "Load",
+      value:
+        fit.spare_hours == null
+          ? `${fit.hours_this_leave} h/wk in this plan; spare hours not asked yet`
+          : `${fit.hours_this_leave} of ${fit.spare_hours} spare h/wk`,
+      bad: over,
+    },
+    {
+      label: "Covered before",
+      value: fit.covered_before.length ? fit.covered_before.join("; ") : "Nothing similar on record",
+    },
+  ];
+  if (fit.signing_needed != null) {
+    rows.splice(2, 0, {
+      label: "Signing",
+      value: fit.signing_limit
+        ? `${first} can sign up to ${formatTaka(fit.signing_limit)}; this needs ${formatTaka(fit.signing_needed)}`
+        : `${first} cannot sign; this needs ${formatTaka(fit.signing_needed)}`,
+      bad: cannotSign,
+    });
+  }
+  return (
+    <dl className="mt-2 grid gap-1.5 border-l-2 border-line pl-3">
+      {rows.map((r) => (
+        <div key={r.label} className="grid gap-0.5">
+          <dt className="font-semibold text-ink-2">{r.label}</dt>
+          <dd className={clsx(r.bad && "font-medium text-crimson-ink")}>{r.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** How much a duty needs signed. The manager can set it while planning; 0 clears it. */
+function SigningAmount({
+  amount,
+  editable,
+  busy,
+  onSave,
+}: {
+  amount: number | null;
+  editable: boolean;
+  busy: boolean;
+  onSave: (amount: number) => void;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(amount ? String(amount) : "");
+  if (editing) {
+    return (
+      <form
+        className="mt-1.5 flex items-center gap-1.5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave(Number(value) || 0);
+          setEditing(false);
+        }}
+      >
+        <label className="sr-only" htmlFor="signing">
+          Signing amount in taka
+        </label>
+        <span className="text-xs text-muted-foreground">Tk</span>
+        <input
+          id="signing"
+          inputMode="numeric"
+          value={value}
+          onChange={(e) => setValue(e.target.value.replace(/\D/g, ""))}
+          placeholder="0 = none"
+          className="h-7 w-28 rounded-md border border-line-strong bg-panel px-2 text-xs outline-none focus:border-crimson"
+        />
+        <Button size="sm" type="submit" busy={busy}>
+          Save
+        </Button>
+        <Button size="sm" variant="ghost" type="button" onClick={() => setEditing(false)}>
+          Cancel
+        </Button>
+      </form>
+    );
+  }
+  if (!amount && !editable) return null;
+  return (
+    <span className="mt-0.5 block text-xs text-ink-2">
+      {amount ? `Signs up to ${formatTaka(amount)}` : null}
+      {editable && (
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          className={clsx(
+            "font-medium text-muted-foreground underline-offset-2 hover:text-crimson hover:underline",
+            amount && "ml-2",
+          )}
+        >
+          {amount ? "Change" : "Needs a signature?"}
+        </button>
+      )}
+    </span>
   );
 }

@@ -49,6 +49,7 @@ Two roles, coordinated by code rather than an agent framework:
 | R7 | Availability older than 30 days is asked again | `check_stale` |
 | R8 | Nothing stays with cover for good without the employee's agreement | `check_return` |
 | R9 | Only the manager approves; every approval is logged | `routes.py`, `auth.py` |
+| R10 | A signing duty goes only to someone allowed to sign that amount | `check_signing` |
 
 ## Authentication
 

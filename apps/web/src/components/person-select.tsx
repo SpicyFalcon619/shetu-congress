@@ -17,6 +17,7 @@ export function PersonSelect({
   label,
   invalid,
   hours,
+  emptyLabel = "No owner",
 }: {
   value: string | null;
   people: Person[];
@@ -24,6 +25,7 @@ export function PersonSelect({
   label: string;
   invalid?: boolean;
   hours?: Map<string, { used: number; cap?: number }>;
+  emptyLabel?: string;
 }) {
   return (
     <Select value={value ?? NONE} onValueChange={(v) => onChange(v === NONE ? null : v)}>
@@ -35,11 +37,11 @@ export function PersonSelect({
           invalid && "border-crimson text-crimson-ink ring-1 ring-crimson/20",
         )}
       >
-        <SelectValue placeholder="No owner" />
+        <SelectValue placeholder={emptyLabel} />
       </SelectTrigger>
       <SelectContent align="start" className="min-w-60">
         <SelectItem value={NONE} className="text-muted-foreground">
-          No owner
+          {emptyLabel}
         </SelectItem>
         {people.map((p) => {
           const h = hours?.get(p.id);

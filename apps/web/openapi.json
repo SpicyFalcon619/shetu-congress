@@ -1751,6 +1751,17 @@
        }
       ],
       "title": "Flag"
+     },
+     "signing_needed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Signing Needed"
      }
     },
     "type": "object",
@@ -1764,7 +1775,8 @@
      "quote",
      "source",
      "confirmed",
-     "flag"
+     "flag",
+     "signing_needed"
     ],
     "title": "DutyOut"
    },
@@ -1805,6 +1817,20 @@
        }
       ],
       "title": "Confirmed"
+     },
+     "signing_needed": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 1000000000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Signing Needed",
+      "description": "Tk; 0 clears it."
      }
     },
     "type": "object",
@@ -1858,6 +1884,75 @@
      "refs"
     ],
     "title": "FindingOut"
+   },
+   "FitOut": {
+    "properties": {
+     "duty_id": {
+      "type": "string",
+      "title": "Duty Id"
+     },
+     "person_id": {
+      "type": "string",
+      "title": "Person Id"
+     },
+     "skills_matched": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Skills Matched"
+     },
+     "hours_this_leave": {
+      "type": "number",
+      "title": "Hours This Leave"
+     },
+     "spare_hours": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Spare Hours"
+     },
+     "signing_needed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Signing Needed"
+     },
+     "signing_limit": {
+      "type": "integer",
+      "title": "Signing Limit"
+     },
+     "covered_before": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Covered Before"
+     }
+    },
+    "type": "object",
+    "required": [
+     "duty_id",
+     "person_id",
+     "skills_matched",
+     "hours_this_leave",
+     "spare_hours",
+     "signing_needed",
+     "signing_limit",
+     "covered_before"
+    ],
+    "title": "FitOut",
+    "description": "Evidence behind one cover choice. Facts only: no score, no ranking."
    },
    "HTTPValidationError": {
     "properties": {
@@ -2080,6 +2175,13 @@
      "interview_done": {
       "type": "boolean",
       "title": "Interview Done"
+     },
+     "fit": {
+      "items": {
+       "$ref": "#/components/schemas/FitOut"
+      },
+      "type": "array",
+      "title": "Fit"
      }
     },
     "type": "object",
@@ -2099,7 +2201,8 @@
      "team",
      "findings",
      "can_approve",
-     "interview_done"
+     "interview_done",
+     "fit"
     ],
     "title": "LeaveDetail"
    },
@@ -2220,6 +2323,10 @@
       },
       "type": "array",
       "title": "Skills"
+     },
+     "signing_limit": {
+      "type": "integer",
+      "title": "Signing Limit"
      }
     },
     "type": "object",
@@ -2230,7 +2337,8 @@
      "team",
      "organization",
      "role",
-     "skills"
+     "skills",
+     "signing_limit"
     ],
     "title": "PersonOut"
    },

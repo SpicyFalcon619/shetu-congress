@@ -206,5 +206,27 @@ def test_evaluate_plan_runs_every_plan_rule() -> None:
     found = rules.evaluate_plan(
         LEAVE, [duty("d1")], [assign("d1", "karim")], [AvailabilityFact("karim", 6, START)], START
     )
-    assert [f.rule.value for f in found] == ["R2", "R3", "R4", "R5", "R6", "R7"]
+    assert [f.rule.value for f in found] == ["R2", "R3", "R4", "R5", "R6", "R7", "R10"]
     assert all(f.ok for f in found)
+
+
+def test_r10_signing_duty_needs_someone_allowed_to_sign_that_amount() -> None:
+    pay = DutyFact("pay", "Vendor payment approvals", 2, "said", True, "x", signing_needed=200_000)
+    limits = {"karim": 100_000, "arman": 300_000}
+    names = {"karim": "Karim", "tanvir": "Tanvir"}
+    low = rules.check_signing([pay], [assign("pay", "karim")], limits, names)
+    assert not low.ok and low.refs == ("pay",)
+    assert "Tk 2,00,000" in low.message and "Karim can sign up to Tk 1,00,000" in low.message
+    none = rules.check_signing([pay], [assign("pay", "tanvir")], limits, names)
+    assert not none.ok and "Tanvir cannot sign" in none.message
+    assert rules.check_signing([pay], [assign("pay", "arman")], limits).ok
+    # Duties without a signing amount, and unassigned duties, are left to other rules.
+    assert rules.check_signing([duty("d1")], [assign("d1", "tanvir")], limits).ok
+    assert rules.check_signing([pay], [assign("pay", None)], limits).ok
+
+
+def test_taka_uses_lakh_grouping() -> None:
+    assert rules.taka(500) == "Tk 500"
+    assert rules.taka(50_000) == "Tk 50,000"
+    assert rules.taka(200_000) == "Tk 2,00,000"
+    assert rules.taka(10_000_000) == "Tk 1,00,00,000"

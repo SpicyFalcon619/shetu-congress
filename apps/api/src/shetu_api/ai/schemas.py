@@ -34,6 +34,11 @@ class ExtractedDuty(BaseModel):
         default=None,
         description="Exact words from the employee for 'said'; null otherwise.",
     )
+    signs_up_to_bdt: int | None = Field(
+        default=None,
+        description="Only if a source states an approval or signing amount for this duty, in "
+        "taka as a whole number (2 lakh = 200000). Null otherwise; never guess.",
+    )
 
 
 class ExtractedDuties(BaseModel):

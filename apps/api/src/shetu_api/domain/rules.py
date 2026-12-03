@@ -21,6 +21,7 @@ class Rule(StrEnum):
     R6_ASSIGNMENT_ENDS = "R6"
     R7_STALE_FACT = "R7"
     R8_RETURN_GUARD = "R8"
+    R10_SIGNING = "R10"
 
 
 @dataclass(frozen=True)
@@ -51,6 +52,7 @@ class DutyFact:
     evidence: str  # "said" | "documented" | "suggested"
     confirmed: bool
     quote: str | None = None
+    signing_needed: int | None = None
 
 
 @dataclass(frozen=True)
@@ -335,6 +337,54 @@ def check_return(items: Sequence[ReturnFact]) -> Finding:
 # --- Plan evaluation -----------------------------------------------------------------------------
 
 
+# --- R10 -----------------------------------------------------------------------------------------
+
+
+def taka(amount: int) -> str:
+    """Tk 2,00,000 style (South Asian grouping)."""
+    digits = str(amount)
+    if len(digits) <= 3:
+        return f"Tk {digits}"
+    head, tail = digits[:-3], digits[-3:]
+    groups: list[str] = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        groups.insert(0, head)
+    return f"Tk {','.join(groups)},{tail}"
+
+
+def check_signing(
+    duties: Sequence[DutyFact],
+    assignments: Sequence[AssignmentFact],
+    limits: dict[str, int],
+    names: dict[str, str] | None = None,
+) -> Finding:
+    """R10: a duty that needs a signature goes only to someone allowed to sign that amount."""
+    names = names or {}
+    needs = {d.id: (d.title, d.signing_needed) for d in duties_in_plan(duties) if d.signing_needed}
+    problems, refs = [], []
+    for a in assignments:
+        if a.duty_id not in needs or a.person_id is None:
+            continue
+        title, needed = needs[a.duty_id]
+        assert needed is not None
+        limit = limits.get(a.person_id, 0)
+        if limit < needed:
+            who = names.get(a.person_id, a.person_id)
+            can = f"can sign up to {taka(limit)}" if limit else "cannot sign"
+            problems.append(f"{title} needs {taka(needed)}; {who} {can}")
+            refs.append(a.duty_id)
+    if not problems:
+        return Finding(
+            Rule.R10_SIGNING,
+            True,
+            "Everyone holding a signing duty is allowed to sign that amount.",
+        )
+    return Finding(Rule.R10_SIGNING, False, "; ".join(problems) + ".", tuple(refs))
+
+
 def evaluate_plan(
     leave: LeaveWindow,
     duties: Sequence[DutyFact],
@@ -342,6 +392,7 @@ def evaluate_plan(
     availability: Sequence[AvailabilityFact],
     today: date,
     names: dict[str, str] | None = None,
+    signing_limits: dict[str, int] | None = None,
 ) -> list[Finding]:
     """All checks a cover plan must pass before a manager can approve it."""
     return [
@@ -351,4 +402,5 @@ def evaluate_plan(
         check_no_work_to_absent(leave, assignments),
         check_assignments_end(leave, assignments),
         check_stale(availability, today, names=names),
+        check_signing(duties, assignments, signing_limits or {}, names),
     ]
