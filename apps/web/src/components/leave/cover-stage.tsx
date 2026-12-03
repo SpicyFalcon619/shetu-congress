@@ -11,6 +11,7 @@ import { useLeaveAction } from "@/lib/leave";
 
 import { PersonSelect } from "@/components/person-select";
 
+import { Outbox } from "./outbox";
 import { RulesInspector } from "./rules-inspector";
 
 const HOURS = [0, 2, 4, 6, 8];
@@ -242,6 +243,8 @@ export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
             </ul>
           </Panel>
         )}
+
+        {(isManager || me.role === "hr") && <Outbox leave={leave} personaId={me.id} />}
       </div>
 
       <div className="grid content-start gap-5">

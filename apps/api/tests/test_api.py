@@ -300,3 +300,52 @@ def test_why_evidence_lists_similar_past_cover(client):
     leave = client.get("/api/v1/leaves/leave-farhana", headers=as_("rafiq")).json()
     assert leave["fit"] and all("covered_before" in f for f in leave["fit"])
     assert all("score" not in f for f in leave["fit"])
+
+
+def test_cover_colleagues_get_signed_links_and_an_outbox_message(client):
+    # Farhana is on leave now; her plan is approved. Rafiq sees one message per cover colleague.
+    assert (
+        client.get("/api/v1/leaves/leave-farhana/outbox", headers=as_("farhana")).status_code == 403
+    )
+    box = client.get("/api/v1/leaves/leave-farhana/outbox", headers=as_("rafiq")).json()
+    to = {m["person_id"] for m in box}
+    assert to == {"nabila", "karim", "arman"} and "farhana" not in to  # nothing to her (R5)
+    karim = next(m for m in box if m["person_id"] == "karim")
+    assert "Bank reconciliation" in karim["body"] and karim["link"].startswith("/cover/")
+    assert (
+        client.get("/api/v1/leaves/leave-farhana/outbox", headers=as_("farzana")).status_code == 200
+    )
+
+    # The link works with no account, and shows only Karim's own duties.
+    token = karim["link"].removeprefix("/cover/")
+    brief = client.get(f"/api/v1/cover/{token}").json()
+    assert brief["person_name"] == "Karim Hossain" and brief["employee_name"] == "Farhana Islam"
+    assert [d["title"] for d in brief["duties"]] == ["Bank reconciliation, operating account"]
+    reply = client.post(
+        f"/api/v1/cover/{token}/ask", json={"question": "Reconciliation kobe korte hoy?"}
+    )
+    assert reply.status_code == 200
+
+    # A changed or forged link opens nothing.
+    leave_id, person, expires, sig = token.split(".")
+    for bad in (
+        f"{leave_id}.nabila.{expires}.{sig}",
+        f"{leave_id}.{person}.{int(expires) + 1}.{sig}",
+        "leave-nusrat.karim.9999999999.x",
+        "nonsense",
+    ):
+        assert client.get(f"/api/v1/cover/{bad}").status_code == 404
+    # A plan still waiting for approval sends nothing.
+    assert client.get("/api/v1/leaves/leave-mahmud/outbox", headers=as_("rafiq")).json() == []
+
+
+def test_cover_link_expires_after_hand_back(client):
+    import time
+
+    from shetu_api.auth import _sign
+    from shetu_api.cover_links import _payload, verify_cover_token
+
+    past = int(time.time()) - 60
+    token = f"leave-farhana.karim.{past}.{_sign(_payload('leave-farhana', 'karim', past))}"
+    assert verify_cover_token(token, time.time()) is None
+    assert client.get(f"/api/v1/cover/{token}").status_code == 404

@@ -2,11 +2,13 @@
 
 import hmac
 import re
+import time
 from collections.abc import Callable
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from shetu_api import quota, services
 from shetu_api.ai import tasks
@@ -14,6 +16,7 @@ from shetu_api.ai.gateway import AIError, Gateway, get_gateway
 from shetu_api.ai.schemas import ReturnExplanation
 from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, issue_token, require
 from shetu_api.config import get_settings
+from shetu_api.cover_links import brief, held_duties, outbox, verify_cover_token
 from shetu_api.models import (
     AuditEvent,
     ChangeRequest,
@@ -33,6 +36,7 @@ from shetu_api.schemas import (
     ChangeDecision,
     ChangeIn,
     ChangeOut,
+    CoverBrief,
     DutyPatch,
     FindingOut,
     HandoverQuestion,
@@ -41,6 +45,7 @@ from shetu_api.schemas import (
     LeaveDetail,
     LeaveIn,
     LeaveSummary,
+    OutboxMessage,
     PersonOut,
     ReturnDecision,
     ReturnView,
@@ -419,14 +424,20 @@ def ask_handover(
     """
     leave = _leave(session, leave_id)
     require(can_view(session, leave, me), "You are not part of this leave.")
-    found = search(leave, body.question)
+    return _answer(session, gw, leave, me, body.question)
+
+
+def _answer(
+    session: Session, gw: Gateway, leave: Leave, me: Person, question: str
+) -> HandoverReply:
+    found = search(leave, question)
     answer = None
     if found:
         check_ai_quota(me.id)
         answer = _ai(
             tasks.answer_handover,
             gw,
-            question=body.question,
+            question=question,
             passages=[(p.ref, p.label, p.text) for p in found],
         )
     by_ref = {p.ref: p for p in found}
@@ -451,7 +462,7 @@ def ask_handover(
             me,
             "handover_question_escalated",
             leave,
-            question=body.question,
+            question=question,
             reason=reason,
             retrieved=[p.label for p in found],
             model_reply=answer.model_dump() if answer else None,
@@ -464,7 +475,7 @@ def ask_handover(
         me,
         "handover_question_answered",
         leave,
-        question=body.question,
+        question=question,
         cited=[p.ref for p in cited],
     )
     session.commit()
@@ -473,3 +484,42 @@ def ask_handover(
         answer=answer.answer.strip(),
         sources=[SourceOut(ref=p.ref, kind=p.kind, label=p.label, text=p.text) for p in cited],
     )
+
+
+# --- cover colleagues: signed links, no account ----------------------------------------------------
+
+
+def _cover(session: SessionDep, token: str) -> tuple[Leave, Person]:
+    found = verify_cover_token(token, time.time())
+    leave = session.get(Leave, found[0]) if found else None
+    person = session.get(Person, found[1]) if found else None
+    if leave is None or person is None or not held_duties(leave, person.id):
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND,
+            "This link is no longer active. The cover may have ended or changed.",
+        )
+    return leave, person
+
+
+@router.get("/leaves/{leave_id}/outbox", response_model=list[OutboxMessage], tags=["Cover plan"])
+def leave_outbox(leave_id: str, session: SessionDep, me: Me) -> list[OutboxMessage]:
+    """The messages Shetu would email each cover colleague once the plan is approved."""
+    leave = _leave(session, leave_id)
+    require(me.id == leave.manager_id or me.role == Role.HR, "Only the manager or HR can see this.")
+    return outbox(session, leave)
+
+
+@router.get("/cover/{token}", response_model=CoverBrief, tags=["Cover link"])
+def cover_brief(token: str, session: SessionDep) -> CoverBrief:
+    """A cover colleague's own duties, through a signed link. No account needed."""
+    leave, person = _cover(session, token)
+    return brief(leave, person)
+
+
+@router.post("/cover/{token}/ask", response_model=HandoverReply, tags=["Cover link"])
+def cover_ask(
+    token: str, body: HandoverQuestion, session: SessionDep, gw: GatewayDep
+) -> HandoverReply:
+    """Ask the handover from a cover link. Refused questions go to the manager, never to the employee."""
+    leave, person = _cover(session, token)
+    return _answer(session, gw, leave, person, body.question)

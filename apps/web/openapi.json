@@ -1470,6 +1470,165 @@
      }
     }
    }
+  },
+  "/api/v1/leaves/{leave_id}/outbox": {
+   "get": {
+    "tags": [
+     "Cover plan"
+    ],
+    "summary": "Leave Outbox",
+    "description": "The messages Shetu would email each cover colleague once the plan is approved.",
+    "operationId": "leave_outbox_api_v1_leaves__leave_id__outbox_get",
+    "parameters": [
+     {
+      "name": "leave_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Leave Id"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/OutboxMessage"
+         },
+         "title": "Response Leave Outbox Api V1 Leaves  Leave Id  Outbox Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cover/{token}": {
+   "get": {
+    "tags": [
+     "Cover link"
+    ],
+    "summary": "Cover Brief",
+    "description": "A cover colleague's own duties, through a signed link. No account needed.",
+    "operationId": "cover_brief_api_v1_cover__token__get",
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CoverBrief"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cover/{token}/ask": {
+   "post": {
+    "tags": [
+     "Cover link"
+    ],
+    "summary": "Cover Ask",
+    "description": "Ask the handover from a cover link. Refused questions go to the manager, never to the employee.",
+    "operationId": "cover_ask_api_v1_cover__token__ask_post",
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HandoverQuestion"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HandoverReply"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -1697,6 +1856,139 @@
      "rejected"
     ],
     "title": "ChangeStatus"
+   },
+   "CoverBrief": {
+    "properties": {
+     "person_name": {
+      "type": "string",
+      "title": "Person Name"
+     },
+     "person_title": {
+      "type": "string",
+      "title": "Person Title"
+     },
+     "organization": {
+      "type": "string",
+      "title": "Organization"
+     },
+     "employee_name": {
+      "type": "string",
+      "title": "Employee Name"
+     },
+     "manager_name": {
+      "type": "string",
+      "title": "Manager Name"
+     },
+     "starts_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Starts On"
+     },
+     "ends_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Ends On"
+     },
+     "hand_back_by": {
+      "type": "string",
+      "format": "date",
+      "title": "Hand Back By"
+     },
+     "status": {
+      "$ref": "#/components/schemas/LeaveStatus"
+     },
+     "duties": {
+      "items": {
+       "$ref": "#/components/schemas/CoverDutyOut"
+      },
+      "type": "array",
+      "title": "Duties"
+     },
+     "hours_per_week": {
+      "type": "number",
+      "title": "Hours Per Week"
+     }
+    },
+    "type": "object",
+    "required": [
+     "person_name",
+     "person_title",
+     "organization",
+     "employee_name",
+     "manager_name",
+     "starts_on",
+     "ends_on",
+     "hand_back_by",
+     "status",
+     "duties",
+     "hours_per_week"
+    ],
+    "title": "CoverBrief",
+    "description": "What a cover colleague sees through their signed link. No account needed."
+   },
+   "CoverDutyOut": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "detail": {
+      "type": "string",
+      "title": "Detail"
+     },
+     "frequency": {
+      "type": "string",
+      "title": "Frequency"
+     },
+     "hours_per_week": {
+      "type": "number",
+      "title": "Hours Per Week"
+     },
+     "signing_needed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Signing Needed"
+     },
+     "quote": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quote"
+     },
+     "starts_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Starts On"
+     },
+     "ends_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Ends On"
+     }
+    },
+    "type": "object",
+    "required": [
+     "title",
+     "detail",
+     "frequency",
+     "hours_per_week",
+     "signing_needed",
+     "quote",
+     "starts_on",
+     "ends_on"
+    ],
+    "title": "CoverDutyOut"
    },
    "DutyOut": {
     "properties": {
@@ -2291,6 +2583,45 @@
      "status"
     ],
     "title": "LeaveSummary"
+   },
+   "OutboxMessage": {
+    "properties": {
+     "person_id": {
+      "type": "string",
+      "title": "Person Id"
+     },
+     "to_name": {
+      "type": "string",
+      "title": "To Name"
+     },
+     "to_title": {
+      "type": "string",
+      "title": "To Title"
+     },
+     "subject": {
+      "type": "string",
+      "title": "Subject"
+     },
+     "body": {
+      "type": "string",
+      "title": "Body"
+     },
+     "link": {
+      "type": "string",
+      "title": "Link"
+     }
+    },
+    "type": "object",
+    "required": [
+     "person_id",
+     "to_name",
+     "to_title",
+     "subject",
+     "body",
+     "link"
+    ],
+    "title": "OutboxMessage",
+    "description": "A message Shetu would email. The demo shows it instead of sending it."
    },
    "PersonOut": {
     "properties": {

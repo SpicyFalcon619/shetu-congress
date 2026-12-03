@@ -403,6 +403,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/leaves/{leave_id}/outbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Leave Outbox
+         * @description The messages Shetu would email each cover colleague once the plan is approved.
+         */
+        get: operations["leave_outbox_api_v1_leaves__leave_id__outbox_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cover/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cover Brief
+         * @description A cover colleague's own duties, through a signed link. No account needed.
+         */
+        get: operations["cover_brief_api_v1_cover__token__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cover/{token}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cover Ask
+         * @description Ask the handover from a cover link. Refused questions go to the manager, never to the employee.
+         */
+        post: operations["cover_ask_api_v1_cover__token__ask_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -506,6 +566,67 @@ export interface components {
          * @enum {string}
          */
         ChangeStatus: "proposed" | "approved" | "rejected";
+        /**
+         * CoverBrief
+         * @description What a cover colleague sees through their signed link. No account needed.
+         */
+        CoverBrief: {
+            /** Person Name */
+            person_name: string;
+            /** Person Title */
+            person_title: string;
+            /** Organization */
+            organization: string;
+            /** Employee Name */
+            employee_name: string;
+            /** Manager Name */
+            manager_name: string;
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             */
+            ends_on: string;
+            /**
+             * Hand Back By
+             * Format: date
+             */
+            hand_back_by: string;
+            status: components["schemas"]["LeaveStatus"];
+            /** Duties */
+            duties: components["schemas"]["CoverDutyOut"][];
+            /** Hours Per Week */
+            hours_per_week: number;
+        };
+        /** CoverDutyOut */
+        CoverDutyOut: {
+            /** Title */
+            title: string;
+            /** Detail */
+            detail: string;
+            /** Frequency */
+            frequency: string;
+            /** Hours Per Week */
+            hours_per_week: number;
+            /** Signing Needed */
+            signing_needed: number | null;
+            /** Quote */
+            quote: string | null;
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             */
+            ends_on: string;
+        };
         /** DutyOut */
         DutyOut: {
             /** Id */
@@ -721,6 +842,24 @@ export interface components {
             /** Handback Days */
             handback_days: number;
             status: components["schemas"]["LeaveStatus"];
+        };
+        /**
+         * OutboxMessage
+         * @description A message Shetu would email. The demo shows it instead of sending it.
+         */
+        OutboxMessage: {
+            /** Person Id */
+            person_id: string;
+            /** To Name */
+            to_name: string;
+            /** To Title */
+            to_title: string;
+            /** Subject */
+            subject: string;
+            /** Body */
+            body: string;
+            /** Link */
+            link: string;
         };
         /** PersonOut */
         PersonOut: {
@@ -1663,6 +1802,105 @@ export interface operations {
             };
             path: {
                 leave_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HandoverQuestion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HandoverReply"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    leave_outbox_api_v1_leaves__leave_id__outbox_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                leave_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutboxMessage"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cover_brief_api_v1_cover__token__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoverBrief"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cover_ask_api_v1_cover__token__ask_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
             };
             cookie?: never;
         };

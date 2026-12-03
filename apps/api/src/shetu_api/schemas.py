@@ -216,3 +216,41 @@ class LeaveIn(BaseModel):
     starts_on: date
     ends_on: date
     job_description: str = Field(default="", max_length=4000)
+
+
+class CoverDutyOut(BaseModel):
+    title: str
+    detail: str
+    frequency: str
+    hours_per_week: float
+    signing_needed: int | None
+    quote: str | None
+    starts_on: date
+    ends_on: date
+
+
+class CoverBrief(BaseModel):
+    """What a cover colleague sees through their signed link. No account needed."""
+
+    person_name: str
+    person_title: str
+    organization: str
+    employee_name: str
+    manager_name: str
+    starts_on: date
+    ends_on: date
+    hand_back_by: date
+    status: LeaveStatus
+    duties: list[CoverDutyOut]
+    hours_per_week: float
+
+
+class OutboxMessage(BaseModel):
+    """A message Shetu would email. The demo shows it instead of sending it."""
+
+    person_id: str
+    to_name: str
+    to_title: str
+    subject: str
+    body: str
+    link: str

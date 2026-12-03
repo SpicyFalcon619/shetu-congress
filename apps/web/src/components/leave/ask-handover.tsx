@@ -5,7 +5,7 @@ import { Quote } from "lucide-react";
 import { useState } from "react";
 
 import { Button, ErrorNote, Panel, PanelHeader } from "@/components/shared";
-import { api, type LeaveDetail, unwrap } from "@/lib/api/client";
+import { api, type LeaveDetail, type Schemas, unwrap } from "@/lib/api/client";
 
 const KIND_LABEL: Record<string, string> = {
   duty: "Role Map",
@@ -15,17 +15,32 @@ const KIND_LABEL: Record<string, string> = {
 
 /** Ask the handover: retrieval over this leave's own sources, answered with citations or refused. */
 export function AskHandover({ leave }: { leave: LeaveDetail }) {
+  return (
+    <AskPanel
+      employeeName={leave.employee.name}
+      ask={(q) =>
+        unwrap(
+          api.POST("/api/v1/leaves/{leave_id}/ask", {
+            params: { path: { leave_id: leave.id } },
+            body: { question: q },
+          }),
+        )
+      }
+    />
+  );
+}
+
+/** The panel itself; `ask` decides which endpoint answers (signed-in or a cover link). */
+export function AskPanel({
+  employeeName,
+  ask: askFn,
+}: {
+  employeeName: string;
+  ask: (question: string) => Promise<Schemas["HandoverReply"]>;
+}) {
   const [question, setQuestion] = useState("");
-  const first = leave.employee.name.split(" ")[0];
-  const ask = useMutation({
-    mutationFn: (q: string) =>
-      unwrap(
-        api.POST("/api/v1/leaves/{leave_id}/ask", {
-          params: { path: { leave_id: leave.id } },
-          body: { question: q },
-        }),
-      ),
-  });
+  const first = employeeName.split(" ")[0];
+  const ask = useMutation({ mutationFn: askFn });
   const reply = ask.data;
 
   return (
