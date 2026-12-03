@@ -11,8 +11,8 @@ from shetu_api.ai import tasks
 from shetu_api.ai.gateway import AIError, Gateway, get_gateway
 from shetu_api.ai.schemas import ReturnExplanation
 from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, issue_token, require
-from shetu_api.quota import check_ai_quota
 from shetu_api.models import AuditEvent, ChangeRequest, Duty, Leave, Person, ReturnItem, Role
+from shetu_api.quota import check_ai_quota
 from shetu_api.schemas import (
     AssignmentPatch,
     AuditOut,
