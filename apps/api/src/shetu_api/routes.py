@@ -13,6 +13,7 @@ from shetu_api.ai.schemas import ReturnExplanation
 from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, issue_token, require
 from shetu_api.models import AuditEvent, ChangeRequest, Duty, Leave, Person, ReturnItem, Role
 from shetu_api.quota import check_ai_quota
+from shetu_api.retrieval import search
 from shetu_api.schemas import (
     AssignmentPatch,
     AuditOut,
@@ -22,6 +23,8 @@ from shetu_api.schemas import (
     ChangeOut,
     DutyPatch,
     FindingOut,
+    HandoverQuestion,
+    HandoverReply,
     InterviewReply,
     LeaveDetail,
     LeaveSummary,
@@ -30,6 +33,7 @@ from shetu_api.schemas import (
     ReturnView,
     SessionIn,
     SessionOut,
+    SourceOut,
 )
 from shetu_api.seed import fast_forward_to_return
 
@@ -315,3 +319,53 @@ def close(leave_id: str, session: SessionDep, me: Me) -> LeaveDetail:
             status.HTTP_409_CONFLICT, services.findings_out([finding])[0].model_dump()
         )
     return services.leave_detail(session, leave)
+
+
+REFUSAL = (
+    "This is not in the handover. Your question has been passed to the manager; "
+    "the person on leave will not be contacted."
+)
+
+
+@router.post("/leaves/{leave_id}/ask", response_model=HandoverReply, tags=["During leave"])
+def ask_handover(
+    leave_id: str, body: HandoverQuestion, session: SessionDep, me: Me, gw: GatewayDep
+) -> HandoverReply:
+    """Ask the handover: retrieval over this leave's own sources, then an answer that cites them.
+
+    Retrieval is plain code (BM25). The model only writes the answer, and only from the retrieved
+    passages; an answer without a valid citation is refused. A refused question goes to the
+    manager through the audit log, never to the person on leave (rule R5).
+    """
+    leave = _leave(session, leave_id)
+    require(can_view(session, leave, me), "You are not part of this leave.")
+    found = search(leave, body.question)
+    answer = None
+    if found:
+        check_ai_quota(me.id)
+        answer = _ai(
+            tasks.answer_handover,
+            gw,
+            question=body.question,
+            passages=[(p.ref, p.label, p.text) for p in found],
+        )
+    by_ref = {p.ref: p for p in found}
+    cited = [by_ref[r] for r in (answer.cited if answer else []) if r in by_ref]
+    if not answer or not answer.answerable or not answer.answer.strip() or not cited:
+        services.audit(session, me, "handover_question_escalated", leave, question=body.question)
+        session.commit()
+        return HandoverReply(answered=False, answer=REFUSAL, sources=[])
+    services.audit(
+        session,
+        me,
+        "handover_question_answered",
+        leave,
+        question=body.question,
+        cited=[p.ref for p in cited],
+    )
+    session.commit()
+    return HandoverReply(
+        answered=True,
+        answer=answer.answer.strip(),
+        sources=[SourceOut(ref=p.ref, kind=p.kind, label=p.label, text=p.text) for p in cited],
+    )

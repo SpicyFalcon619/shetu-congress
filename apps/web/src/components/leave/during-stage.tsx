@@ -8,6 +8,8 @@ import { Avatar, Badge, Button, Empty, ErrorNote, Panel, PanelHeader } from "@/c
 import { api, type ChangeRequest, type LeaveDetail, type Person, unwrap } from "@/lib/api/client";
 import { useLeaveAction } from "@/lib/leave";
 
+import { AskHandover } from "./ask-handover";
+
 const KIND: Record<string, string> = {
   cover_unavailable: "Cover unavailable",
   duty_changed: "Duty changed",
@@ -141,45 +143,50 @@ export function DuringStage({
         )}
       </Panel>
 
-      <Panel className="self-start">
-        <PanelHeader
-          title="Report a change"
-          description="One sentence in Bangla, English or Banglish. Shetu reads it and the rules re-check the plan."
-        />
-        <div className="p-4">
-          {leave.status === "planning" ? (
-            <p className="text-[13px] text-muted-foreground">Changes open once the cover plan is approved.</p>
-          ) : canReport ? (
-            <form
-              className="grid gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (text.trim().length >= 3) report.mutate(text.trim());
-              }}
-            >
-              <label htmlFor="change" className="text-xs font-semibold text-ink-2">
-                What changed?
-              </label>
-              <textarea
-                id="change"
-                rows={3}
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                placeholder="e.g. Ami ar donor reconciliation korte parbo na from next week"
-                className="resize-none rounded-lg border border-line-strong bg-panel px-3 py-2 text-[13px] outline-none placeholder:text-muted-foreground focus:border-crimson"
-              />
-              <Button type="submit" busy={report.isPending} disabled={text.trim().length < 3}>
-                Report change
-              </Button>
-            </form>
-          ) : (
-            <p className="text-[13px] text-muted-foreground">
-              Only the manager or a covering colleague can report a change.
-            </p>
-          )}
-          <ErrorNote message={(report.error ?? decide.error)?.message} />
-        </div>
-      </Panel>
+      <div className="grid content-start gap-5">
+        <Panel>
+          <PanelHeader
+            title="Report a change"
+            description="One sentence in Bangla, English or Banglish. Shetu reads it and the rules re-check the plan."
+          />
+          <div className="p-4">
+            {leave.status === "planning" ? (
+              <p className="text-[13px] text-muted-foreground">
+                Changes open once the cover plan is approved.
+              </p>
+            ) : canReport ? (
+              <form
+                className="grid gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (text.trim().length >= 3) report.mutate(text.trim());
+                }}
+              >
+                <label htmlFor="change" className="text-xs font-semibold text-ink-2">
+                  What changed?
+                </label>
+                <textarea
+                  id="change"
+                  rows={3}
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  placeholder="e.g. Ami ar donor reconciliation korte parbo na from next week"
+                  className="resize-none rounded-lg border border-line-strong bg-panel px-3 py-2 text-[13px] outline-none placeholder:text-muted-foreground focus:border-crimson"
+                />
+                <Button type="submit" busy={report.isPending} disabled={text.trim().length < 3}>
+                  Report change
+                </Button>
+              </form>
+            ) : (
+              <p className="text-[13px] text-muted-foreground">
+                Only the manager or a covering colleague can report a change.
+              </p>
+            )}
+            <ErrorNote message={(report.error ?? decide.error)?.message} />
+          </div>
+        </Panel>
+        {leave.status !== "planning" && <AskHandover leave={leave} />}
+      </div>
     </div>
   );
 }

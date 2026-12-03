@@ -170,3 +170,20 @@ class SessionIn(BaseModel):
 class SessionOut(BaseModel):
     token: str
     person: PersonOut
+
+
+class HandoverQuestion(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+
+
+class SourceOut(BaseModel):
+    ref: str
+    kind: str
+    label: str
+    text: str
+
+
+class HandoverReply(BaseModel):
+    answered: bool
+    answer: str
+    sources: list[SourceOut]

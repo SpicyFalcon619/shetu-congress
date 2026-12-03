@@ -1300,6 +1300,75 @@
      }
     }
    }
+  },
+  "/api/v1/leaves/{leave_id}/ask": {
+   "post": {
+    "tags": [
+     "During leave"
+    ],
+    "summary": "Ask Handover",
+    "description": "Ask the handover: retrieval over this leave's own sources, then an answer that cites them.\n\nRetrieval is plain code (BM25). The model only writes the answer, and only from the retrieved\npassages; an answer without a valid citation is refused. A refused question goes to the\nmanager through the audit log, never to the person on leave (rule R5).",
+    "operationId": "ask_handover_api_v1_leaves__leave_id__ask_post",
+    "parameters": [
+     {
+      "name": "leave_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Leave Id"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HandoverQuestion"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HandoverReply"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -1701,6 +1770,47 @@
     },
     "type": "object",
     "title": "HTTPValidationError"
+   },
+   "HandoverQuestion": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Question"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "title": "HandoverQuestion"
+   },
+   "HandoverReply": {
+    "properties": {
+     "answered": {
+      "type": "boolean",
+      "title": "Answered"
+     },
+     "answer": {
+      "type": "string",
+      "title": "Answer"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceOut"
+      },
+      "type": "array",
+      "title": "Sources"
+     }
+    },
+    "type": "object",
+    "required": [
+     "answered",
+     "answer",
+     "sources"
+    ],
+    "title": "HandoverReply"
    },
    "Health": {
     "properties": {
@@ -2153,6 +2263,34 @@
      "person"
     ],
     "title": "SessionOut"
+   },
+   "SourceOut": {
+    "properties": {
+     "ref": {
+      "type": "string",
+      "title": "Ref"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ref",
+     "kind",
+     "label",
+     "text"
+    ],
+    "title": "SourceOut"
    },
    "Speaker": {
     "type": "string",

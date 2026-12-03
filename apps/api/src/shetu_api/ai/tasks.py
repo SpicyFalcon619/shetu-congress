@@ -1,4 +1,4 @@
-"""The five AI tasks. Each builds a prompt from plain data and returns a validated object.
+"""The six AI tasks. Each builds a prompt from plain data and returns a validated object.
 
 Two roles: the interviewer (next_question, extract_duties) and the planner (propose_cover,
 parse_change, explain_return).
@@ -14,6 +14,7 @@ from shetu_api.ai.gateway import Gateway
 from shetu_api.ai.schemas import (
     CoverProposal,
     ExtractedDuties,
+    HandoverAnswer,
     NextQuestion,
     ParsedChange,
     ReturnExplanation,
@@ -101,4 +102,15 @@ def explain_return(
         system=prompt("return_explainer"),
         prompt=body,
         schema=ReturnExplanation,
+    )
+
+
+def answer_handover(
+    gw: Gateway, *, question: str, passages: list[tuple[str, str, str]]
+) -> HandoverAnswer:
+    """passages: (ref, label, text). The planner role answers only from them."""
+    listed = "\n".join(f"[{ref}] {label}: {text}" for ref, label, text in passages)
+    body = f"PASSAGES:\n{listed}\n\nQUESTION:\n{question}"
+    return gw.run(
+        task="answer_handover", system=prompt("handover"), prompt=body, schema=HandoverAnswer
     )

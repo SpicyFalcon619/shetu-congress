@@ -355,6 +355,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/leaves/{leave_id}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Handover
+         * @description Ask the handover: retrieval over this leave's own sources, then an answer that cites them.
+         *
+         *     Retrieval is plain code (BM25). The model only writes the answer, and only from the retrieved
+         *     passages; an answer without a valid citation is refused. A refused question goes to the
+         *     manager through the audit log, never to the person on leave (rule R5).
+         */
+        post: operations["ask_handover_api_v1_leaves__leave_id__ask_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -513,6 +537,20 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HandoverQuestion */
+        HandoverQuestion: {
+            /** Question */
+            question: string;
+        };
+        /** HandoverReply */
+        HandoverReply: {
+            /** Answered */
+            answered: boolean;
+            /** Answer */
+            answer: string;
+            /** Sources */
+            sources: components["schemas"]["SourceOut"][];
         };
         /** Health */
         Health: {
@@ -681,6 +719,17 @@ export interface components {
             /** Token */
             token: string;
             person: components["schemas"]["PersonOut"];
+        };
+        /** SourceOut */
+        SourceOut: {
+            /** Ref */
+            ref: string;
+            /** Kind */
+            kind: string;
+            /** Label */
+            label: string;
+            /** Text */
+            text: string;
         };
         /**
          * Speaker
@@ -1447,6 +1496,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FindingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_handover_api_v1_leaves__leave_id__ask_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                leave_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HandoverQuestion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HandoverReply"];
                 };
             };
             /** @description Validation Error */

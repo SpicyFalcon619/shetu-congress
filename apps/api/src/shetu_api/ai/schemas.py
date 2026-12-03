@@ -61,3 +61,9 @@ class ParsedChange(BaseModel):
 class ReturnExplanation(BaseModel):
     summary_en: str
     summary_bn: str
+
+
+class HandoverAnswer(BaseModel):
+    answerable: bool
+    answer: str = ""
+    cited: list[str] = []

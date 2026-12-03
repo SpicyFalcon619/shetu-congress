@@ -139,3 +139,78 @@ def test_ai_calls_are_rate_limited_per_person(client, monkeypatch):
     second = client.post(f"/api/v1/leaves/{leave}/interview/start", headers=as_("nusrat"))
     assert first.status_code != 429
     assert second.status_code == 429
+
+
+FARHANA = "/api/v1/leaves/leave-farhana"
+
+
+def test_ask_the_handover_answers_with_sources(client):
+    r = client.post(
+        f"{FARHANA}/ask", json={"question": "Payroll kobe run korte hoy?"}, headers=as_("nabila")
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["answered"] is True
+    assert body["sources"] and "payroll" in body["sources"][0]["text"].lower()
+
+
+def test_ask_the_handover_refuses_and_escalates_when_not_in_handover(client):
+    r = client.post(
+        f"{FARHANA}/ask",
+        json={"question": "What is the wifi password for the guest network?"},
+        headers=as_("nabila"),
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["answered"] is False and body["sources"] == []
+    assert "will not be contacted" in body["answer"]
+    log = client.get(f"{FARHANA}/audit", headers=as_("rafiq")).json()
+    assert any(e["action"] == "handover_question_escalated" for e in log)
+
+
+def test_ask_the_handover_rejects_answers_citing_unknown_passages(client, monkeypatch):
+    from shetu_api.ai import tasks
+    from shetu_api.ai.schemas import HandoverAnswer
+
+    monkeypatch.setattr(
+        tasks,
+        "answer_handover",
+        lambda *a, **k: HandoverAnswer(answerable=True, answer="Invented.", cited=["P99"]),
+    )
+    r = client.post(
+        f"{FARHANA}/ask", json={"question": "Payroll kobe run korte hoy?"}, headers=as_("nabila")
+    )
+    assert r.json()["answered"] is False
+
+
+def test_retrieval_ranks_the_matching_duty_first():
+    from types import SimpleNamespace
+
+    from shetu_api.models import Evidence, Speaker
+    from shetu_api.retrieval import search
+
+    def duty(pos, title, quote):
+        return SimpleNamespace(
+            position=pos,
+            title=title,
+            frequency="monthly",
+            hours_per_week=2.0,
+            detail="",
+            quote=quote,
+            confirmed=True,
+            evidence=Evidence.SAID,
+        )
+
+    leave = SimpleNamespace(
+        duties=[
+            duty(0, "Donor report", "donor report pathai"),
+            duty(1, "Monthly payroll run", "payroll run kori"),
+        ],
+        turns=[
+            SimpleNamespace(seq=1, speaker=Speaker.EMPLOYEE, text="25 tarikh e payroll run kori")
+        ],
+        job_description="Prepare financial statements",
+    )
+    hits = search(leave, "payroll kobe?")
+    assert hits and "payroll" in hits[0].text.lower()
+    assert search(leave, "guest wifi password") == []
