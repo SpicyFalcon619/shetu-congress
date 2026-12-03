@@ -1,5 +1,6 @@
 """HTTP routes, version 1. Permissions are checked here on every call (rule R9)."""
 
+import re
 from collections.abc import Callable
 from typing import Annotated
 
@@ -350,9 +351,22 @@ def ask_handover(
             passages=[(p.ref, p.label, p.text) for p in found],
         )
     by_ref = {p.ref: p for p in found}
-    cited = [by_ref[r] for r in (answer.cited if answer else []) if r in by_ref]
-    if not answer or not answer.answerable or not answer.answer.strip() or not cited:
-        services.audit(session, me, "handover_question_escalated", leave, question=body.question)
+    # Models write citations as "P1", "[P1]" or "p1"; keep only references that were retrieved.
+    refs = [m.upper() for c in (answer.cited if answer else []) for m in re.findall(r"[Pp]\d+", c)]
+    cited = [by_ref[r] for r in dict.fromkeys(refs) if r in by_ref]
+    reason = (
+        "nothing relevant in the handover"
+        if not found
+        else "the model found no answer in the passages"
+        if not answer or not answer.answerable or not answer.answer.strip()
+        else "the answer cited no retrieved passage"
+        if not cited
+        else None
+    )
+    if reason:
+        services.audit(
+            session, me, "handover_question_escalated", leave, question=body.question, reason=reason
+        )
         session.commit()
         return HandoverReply(answered=False, answer=REFUSAL, sources=[])
     services.audit(
