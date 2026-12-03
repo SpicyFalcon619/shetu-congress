@@ -1334,6 +1334,193 @@
     }
    }
   },
+  "/api/v1/leaves/{leave_id}/return/needs": {
+   "put": {
+    "tags": [
+     "Return"
+    ],
+    "summary": "Put Return Needs",
+    "description": "The employee says what they can take on at first (hours, how many weeks, travel).",
+    "operationId": "put_return_needs_api_v1_leaves__leave_id__return_needs_put",
+    "parameters": [
+     {
+      "name": "leave_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Leave Id"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReturnNeedsIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReturnView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/leaves/{leave_id}/return/phase": {
+   "post": {
+    "tags": [
+     "Return"
+    ],
+    "summary": "Accept Phasing",
+    "description": "The employee accepts the suggested phased return; the manager approves it next.",
+    "operationId": "accept_phasing_api_v1_leaves__leave_id__return_phase_post",
+    "parameters": [
+     {
+      "name": "leave_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Leave Id"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReturnView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/leaves/{leave_id}/return/phase/approve": {
+   "post": {
+    "tags": [
+     "Return"
+    ],
+    "summary": "Approve Phasing",
+    "description": "The manager approves the phased return (rule R9). R11 must already pass.",
+    "operationId": "approve_phasing_api_v1_leaves__leave_id__return_phase_approve_post",
+    "parameters": [
+     {
+      "name": "leave_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Leave Id"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReturnView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/leaves/{leave_id}/close": {
    "post": {
     "tags": [
@@ -2673,6 +2860,34 @@
     ],
     "title": "PersonOut"
    },
+   "PhaseSuggestionOut": {
+    "properties": {
+     "item_id": {
+      "type": "string",
+      "title": "Item Id"
+     },
+     "duty_title": {
+      "type": "string",
+      "title": "Duty Title"
+     },
+     "holder_id": {
+      "type": "string",
+      "title": "Holder Id"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "item_id",
+     "duty_title",
+     "holder_id",
+     "reason"
+    ],
+    "title": "PhaseSuggestionOut"
+   },
    "ReturnDecision": {
     "properties": {
      "decision": {
@@ -2750,6 +2965,18 @@
        }
       ],
       "title": "Employee Agreed"
+     },
+     "phase_until": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phase Until"
      }
     },
     "type": "object",
@@ -2760,9 +2987,42 @@
      "outcome",
      "holder_id",
      "note",
-     "employee_agreed"
+     "employee_agreed",
+     "phase_until"
     ],
     "title": "ReturnItemOut"
+   },
+   "ReturnNeedsIn": {
+    "properties": {
+     "hours_per_week": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 60.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hours Per Week"
+     },
+     "phase_weeks": {
+      "type": "integer",
+      "maximum": 12.0,
+      "minimum": 0.0,
+      "title": "Phase Weeks",
+      "default": 0
+     },
+     "no_travel": {
+      "type": "boolean",
+      "title": "No Travel",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "ReturnNeedsIn",
+    "description": "What the employee can take on at first. Optional, and never asks why."
    },
    "ReturnOutcome": {
     "type": "string",
@@ -2788,13 +3048,46 @@
      "can_close": {
       "type": "boolean",
       "title": "Can Close"
+     },
+     "needs": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ReturnNeedsIn"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "first_weeks_hours": {
+      "type": "number",
+      "title": "First Weeks Hours"
+     },
+     "fit": {
+      "$ref": "#/components/schemas/FindingOut"
+     },
+     "suggestions": {
+      "items": {
+       "$ref": "#/components/schemas/PhaseSuggestionOut"
+      },
+      "type": "array",
+      "title": "Suggestions"
+     },
+     "phase_approved": {
+      "type": "boolean",
+      "title": "Phase Approved"
      }
     },
     "type": "object",
     "required": [
      "items",
      "finding",
-     "can_close"
+     "can_close",
+     "needs",
+     "first_weeks_hours",
+     "fit",
+     "suggestions",
+     "phase_approved"
     ],
     "title": "ReturnView"
    },

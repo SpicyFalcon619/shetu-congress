@@ -128,12 +128,33 @@ class ReturnItemOut(BaseModel):
     holder_id: str | None
     note: str
     employee_agreed: bool | None
+    phase_until: date | None
+
+
+class ReturnNeedsIn(BaseModel):
+    """What the employee can take on at first. Optional, and never asks why."""
+
+    hours_per_week: float | None = Field(default=None, ge=0, le=60)
+    phase_weeks: int = Field(default=0, ge=0, le=12)
+    no_travel: bool = False
+
+
+class PhaseSuggestionOut(BaseModel):
+    item_id: str
+    duty_title: str
+    holder_id: str
+    reason: str
 
 
 class ReturnView(BaseModel):
     items: list[ReturnItemOut]
     finding: FindingOut
     can_close: bool
+    needs: ReturnNeedsIn | None
+    first_weeks_hours: float
+    fit: FindingOut
+    suggestions: list[PhaseSuggestionOut]
+    phase_approved: bool
 
 
 class AuditOut(ORM):

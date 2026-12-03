@@ -9,7 +9,7 @@ from enum import StrEnum
 from typing import Any
 from uuid import uuid4
 
-from sqlalchemy import JSON, Date, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Date, DateTime, Float, ForeignKey, Integer, String, Text, false
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -101,6 +101,11 @@ class Leave(Base):
     handback_days: Mapped[int] = mapped_column(Integer, default=14)
     status: Mapped[LeaveStatus] = mapped_column(_enum(LeaveStatus), default=LeaveStatus.PLANNING)
     job_description: Mapped[str] = mapped_column(Text, default="")
+    # Return needs, set by the employee at return (rule R11). No reason is asked or stored.
+    return_hours: Mapped[float | None] = mapped_column(Float, nullable=True)
+    return_phase_weeks: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    return_no_travel: Mapped[bool] = mapped_column(default=False, server_default=false())
+    return_phase_approved: Mapped[bool] = mapped_column(default=False, server_default=false())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
     employee: Mapped[Person] = relationship(foreign_keys=[employee_id])
@@ -212,6 +217,8 @@ class ReturnItem(Base):
     holder_id: Mapped[str | None] = mapped_column(ForeignKey("people.id"), nullable=True)
     note: Mapped[str] = mapped_column(Text, default="")
     employee_agreed: Mapped[bool | None] = mapped_column(nullable=True)
+    # Phased return: the duty stays with holder_id until this date, then comes back.
+    phase_until: Mapped[date | None] = mapped_column(Date, nullable=True)
 
     leave: Mapped[Leave] = relationship(back_populates="return_items")
     duty: Mapped[Duty] = relationship()

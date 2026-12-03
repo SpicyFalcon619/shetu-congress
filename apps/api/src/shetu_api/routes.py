@@ -48,6 +48,7 @@ from shetu_api.schemas import (
     OutboxMessage,
     PersonOut,
     ReturnDecision,
+    ReturnNeedsIn,
     ReturnView,
     SessionIn,
     SessionOut,
@@ -387,6 +388,48 @@ def return_decision(item_id: str, body: ReturnDecision, session: SessionDep, me:
     services.decide_return(session, item, body.decision, me)
     session.refresh(item.leave)
     return services.return_view(item.leave)
+
+
+def _returning(session: SessionDep, leave_id: str) -> Leave:
+    leave = _leave(session, leave_id)
+    if leave.status != LeaveStatus.RETURNING:
+        raise HTTPException(status.HTTP_409_CONFLICT, "This leave is not at the return stage.")
+    return leave
+
+
+@router.put("/leaves/{leave_id}/return/needs", response_model=ReturnView, tags=["Return"])
+def put_return_needs(leave_id: str, body: ReturnNeedsIn, session: SessionDep, me: Me) -> ReturnView:
+    """The employee says what they can take on at first (hours, how many weeks, travel)."""
+    leave = _returning(session, leave_id)
+    _employee(leave, me)
+    services.set_return_needs(session, leave, body, me)
+    session.refresh(leave)
+    return services.return_view(leave)
+
+
+@router.post("/leaves/{leave_id}/return/phase", response_model=ReturnView, tags=["Return"])
+def accept_phasing(leave_id: str, session: SessionDep, me: Me) -> ReturnView:
+    """The employee accepts the suggested phased return; the manager approves it next."""
+    leave = _returning(session, leave_id)
+    _employee(leave, me)
+    services.apply_phasing(session, leave, me)
+    session.refresh(leave)
+    return services.return_view(leave)
+
+
+@router.post("/leaves/{leave_id}/return/phase/approve", response_model=ReturnView, tags=["Return"])
+def approve_phasing(leave_id: str, session: SessionDep, me: Me) -> ReturnView:
+    """The manager approves the phased return (rule R9). R11 must already pass."""
+    leave = _returning(session, leave_id)
+    _manager(leave, me)
+    view = services.return_view(leave)
+    if not view.fit.ok:
+        raise HTTPException(status.HTTP_409_CONFLICT, view.fit.model_dump())
+    leave.return_phase_approved = True
+    services.audit(session, me, "return.phasing_approved", leave)
+    session.commit()
+    session.refresh(leave)
+    return services.return_view(leave)
 
 
 @router.post(

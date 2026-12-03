@@ -22,6 +22,7 @@ class Rule(StrEnum):
     R7_STALE_FACT = "R7"
     R8_RETURN_GUARD = "R8"
     R10_SIGNING = "R10"
+    R11_RETURN_FIT = "R11"
 
 
 @dataclass(frozen=True)
@@ -335,6 +336,105 @@ def check_return(items: Sequence[ReturnFact]) -> Finding:
 
 
 # --- Plan evaluation -----------------------------------------------------------------------------
+
+
+# --- R11 -----------------------------------------------------------------------------------------
+
+TRAVEL_WORDS = ("field", "visit", "travel", "site", "outstation", "tour")
+
+
+def needs_travel(title: str, detail: str = "") -> bool:
+    text = f"{title} {detail}".lower()
+    return any(re.search(r"\b" + w, text) for w in TRAVEL_WORDS)
+
+
+@dataclass(frozen=True)
+class ReturnNeeds:
+    hours_per_week: float | None  # what the employee can take on at first; None = no limit
+    phase_weeks: int  # how long the lighter start lasts
+    no_travel: bool
+
+
+@dataclass(frozen=True)
+class ReturningDuty:
+    item_id: str
+    title: str
+    hours_per_week: float
+    travel: bool
+    holder_id: str | None  # who covered it, and could keep it a little longer
+    phased: bool  # already set to come back later
+
+
+@dataclass(frozen=True)
+class PhaseSuggestion:
+    item_id: str
+    title: str
+    holder_id: str
+    reason: str
+
+
+def _first_weeks_load(duties: Sequence[ReturningDuty]) -> float:
+    return sum(d.hours_per_week for d in duties if not d.phased)
+
+
+def check_return_fit(needs: ReturnNeeds | None, duties: Sequence[ReturningDuty]) -> Finding:
+    """R11: what comes back on day one fits what the employee said they can take on at first."""
+    if needs is None or needs.phase_weeks == 0:
+        return Finding(Rule.R11_RETURN_FIT, True, "No return needs given; everything comes back.")
+    now = [d for d in duties if not d.phased]
+    problems, refs = [], []
+    load = _first_weeks_load(duties)
+    if needs.hours_per_week is not None and load > needs.hours_per_week:
+        problems.append(
+            f"{load:g} h/wk comes back at once; the first {needs.phase_weeks} weeks allow "
+            f"{needs.hours_per_week:g}"
+        )
+        refs += [d.item_id for d in now]
+    if needs.no_travel:
+        travel = [d for d in now if d.travel]
+        if travel:
+            problems.append("travel in the first weeks: " + ", ".join(d.title for d in travel))
+            refs += [d.item_id for d in travel]
+    if not problems:
+        return Finding(Rule.R11_RETURN_FIT, True, "What comes back first fits the return needs.")
+    return Finding(
+        Rule.R11_RETURN_FIT, False, "; ".join(problems) + ".", tuple(dict.fromkeys(refs))
+    )
+
+
+def suggest_phasing(needs: ReturnNeeds, duties: Sequence[ReturningDuty]) -> list[PhaseSuggestion]:
+    """Which duties to keep with their cover person a little longer so the first weeks fit.
+
+    Travel first (when travel is ruled out), then the heaviest duties, until the load fits.
+    Only duties with a known cover person can stay; the rest must come back.
+    """
+    weeks = needs.phase_weeks
+    out: list[PhaseSuggestion] = []
+    keep = [d for d in duties if not d.phased and d.holder_id]
+    if needs.no_travel:
+        for d in keep:
+            if d.travel:
+                assert d.holder_id is not None
+                out.append(PhaseSuggestion(d.item_id, d.title, d.holder_id, "involves travel"))
+    chosen = {s.item_id for s in out}
+    load = sum(d.hours_per_week for d in duties if not d.phased and d.item_id not in chosen)
+    cap = needs.hours_per_week
+    for d in sorted(keep, key=lambda x: -x.hours_per_week):
+        if cap is None or load <= cap:
+            break
+        if d.item_id in chosen:
+            continue
+        assert d.holder_id is not None
+        out.append(
+            PhaseSuggestion(
+                d.item_id,
+                d.title,
+                d.holder_id,
+                f"{d.hours_per_week:g} h/wk; back after {weeks} weeks",
+            )
+        )
+        load -= d.hours_per_week
+    return out
 
 
 # --- R10 -----------------------------------------------------------------------------------------

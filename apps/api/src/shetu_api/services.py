@@ -34,7 +34,9 @@ from shetu_api.schemas import (
     FitOut,
     LeaveDetail,
     PersonOut,
+    PhaseSuggestionOut,
     ReturnItemOut,
+    ReturnNeedsIn,
     ReturnView,
 )
 
@@ -447,6 +449,32 @@ def decide_change(session: Session, change: ChangeRequest, approve: bool, actor:
 # --- return --------------------------------------------------------------------------------------
 
 
+def return_needs(leave: Leave) -> rules.ReturnNeeds | None:
+    if leave.return_phase_weeks == 0:
+        return None
+    return rules.ReturnNeeds(leave.return_hours, leave.return_phase_weeks, leave.return_no_travel)
+
+
+def returning_duties(leave: Leave) -> list[rules.ReturningDuty]:
+    """Duties coming back to the employee (not those staying with a colleague for good)."""
+    out = []
+    for i in leave.return_items:
+        if i.outcome == ReturnOutcome.STAYS_WITH_COVER:
+            continue
+        holder = next((a.cover_person_id for a in i.duty.assignments if a.cover_person_id), None)
+        out.append(
+            rules.ReturningDuty(
+                i.id,
+                i.duty.title,
+                i.duty.hours_per_week,
+                rules.needs_travel(i.duty.title, i.duty.detail),
+                holder,
+                i.phase_until is not None,
+            )
+        )
+    return out
+
+
 def return_view(leave: Leave) -> ReturnView:
     items = [
         ReturnItemOut(
@@ -457,10 +485,11 @@ def return_view(leave: Leave) -> ReturnView:
             holder_id=i.holder_id,
             note=i.note,
             employee_agreed=i.employee_agreed,
+            phase_until=i.phase_until,
         )
         for i in leave.return_items
     ]
-    finding = rules.check_return(
+    guard = rules.check_return(
         [
             rules.ReturnFact(
                 i.duty_id,
@@ -471,7 +500,61 @@ def return_view(leave: Leave) -> ReturnView:
             for i in items
         ]
     )
-    return ReturnView(items=items, finding=findings_out([finding])[0], can_close=finding.ok)
+    needs = return_needs(leave)
+    duties = returning_duties(leave)
+    fit = rules.check_return_fit(needs, duties)
+    suggestions = rules.suggest_phasing(needs, duties) if needs and not fit.ok else []
+    phased = any(i.phase_until for i in items)
+    return ReturnView(
+        items=items,
+        finding=findings_out([guard])[0],
+        can_close=guard.ok and fit.ok and (not phased or leave.return_phase_approved),
+        needs=ReturnNeedsIn(
+            hours_per_week=needs.hours_per_week,
+            phase_weeks=needs.phase_weeks,
+            no_travel=needs.no_travel,
+        )
+        if needs
+        else None,
+        first_weeks_hours=sum(d.hours_per_week for d in duties if not d.phased),
+        fit=findings_out([fit])[0],
+        suggestions=[
+            PhaseSuggestionOut(
+                item_id=x.item_id, duty_title=x.title, holder_id=x.holder_id, reason=x.reason
+            )
+            for x in suggestions
+        ],
+        phase_approved=leave.return_phase_approved,
+    )
+
+
+def set_return_needs(session: Session, leave: Leave, needs: ReturnNeedsIn, actor: Person) -> None:
+    """The employee says what they can take on at first. Any earlier phasing starts over."""
+    leave.return_hours = needs.hours_per_week if needs.phase_weeks else None
+    leave.return_phase_weeks = needs.phase_weeks
+    leave.return_no_travel = needs.no_travel and needs.phase_weeks > 0
+    leave.return_phase_approved = False
+    for i in leave.return_items:
+        if i.phase_until is not None:
+            i.phase_until, i.holder_id = None, None
+    audit(session, actor, "return.needs_set", leave, weeks=needs.phase_weeks)
+    session.commit()
+
+
+def apply_phasing(session: Session, leave: Leave, actor: Person) -> int:
+    """The employee accepts Shetu's suggestion: those duties stay with cover a little longer."""
+    needs = return_needs(leave)
+    if needs is None:
+        return 0
+    until = leave.ends_on + timedelta(days=1 + 7 * needs.phase_weeks)
+    chosen = rules.suggest_phasing(needs, returning_duties(leave))
+    by_id = {i.id: i for i in leave.return_items}
+    for x in chosen:
+        by_id[x.item_id].phase_until, by_id[x.item_id].holder_id = until, x.holder_id
+    leave.return_phase_approved = False
+    audit(session, actor, "return.phasing_accepted", leave, duties=len(chosen))
+    session.commit()
+    return len(chosen)
 
 
 def comparison(leave: Leave, people: dict[str, str]) -> list[dict[str, Any]]:
@@ -509,6 +592,14 @@ def close_leave(session: Session, leave: Leave, actor: Person) -> rules.Finding:
             for i in leave.return_items
         ]
     )
+    if finding.ok:
+        fit = rules.check_return_fit(return_needs(leave), returning_duties(leave))
+        if not fit.ok:
+            return fit
+        if any(i.phase_until for i in leave.return_items) and not leave.return_phase_approved:
+            return rules.Finding(
+                rules.Rule.R11_RETURN_FIT, False, "The manager has not approved the phased return."
+            )
     if finding.ok:
         leave.status = LeaveStatus.CLOSED
         audit(session, actor, "leave.closed", leave)

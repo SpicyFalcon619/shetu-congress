@@ -362,6 +362,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/leaves/{leave_id}/return/needs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Return Needs
+         * @description The employee says what they can take on at first (hours, how many weeks, travel).
+         */
+        put: operations["put_return_needs_api_v1_leaves__leave_id__return_needs_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leaves/{leave_id}/return/phase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept Phasing
+         * @description The employee accepts the suggested phased return; the manager approves it next.
+         */
+        post: operations["accept_phasing_api_v1_leaves__leave_id__return_phase_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leaves/{leave_id}/return/phase/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve Phasing
+         * @description The manager approves the phased return (rule R9). R11 must already pass.
+         */
+        post: operations["approve_phasing_api_v1_leaves__leave_id__return_phase_approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/leaves/{leave_id}/close": {
         parameters: {
             query?: never;
@@ -879,6 +939,17 @@ export interface components {
             /** Signing Limit */
             signing_limit: number;
         };
+        /** PhaseSuggestionOut */
+        PhaseSuggestionOut: {
+            /** Item Id */
+            item_id: string;
+            /** Duty Title */
+            duty_title: string;
+            /** Holder Id */
+            holder_id: string;
+            /** Reason */
+            reason: string;
+        };
         /** ReturnDecision */
         ReturnDecision: {
             /**
@@ -909,6 +980,26 @@ export interface components {
             note: string;
             /** Employee Agreed */
             employee_agreed: boolean | null;
+            /** Phase Until */
+            phase_until: string | null;
+        };
+        /**
+         * ReturnNeedsIn
+         * @description What the employee can take on at first. Optional, and never asks why.
+         */
+        ReturnNeedsIn: {
+            /** Hours Per Week */
+            hours_per_week?: number | null;
+            /**
+             * Phase Weeks
+             * @default 0
+             */
+            phase_weeks: number;
+            /**
+             * No Travel
+             * @default false
+             */
+            no_travel: boolean;
         };
         /**
          * ReturnOutcome
@@ -922,6 +1013,14 @@ export interface components {
             finding: components["schemas"]["FindingOut"];
             /** Can Close */
             can_close: boolean;
+            needs: components["schemas"]["ReturnNeedsIn"] | null;
+            /** First Weeks Hours */
+            first_weeks_hours: number;
+            fit: components["schemas"]["FindingOut"];
+            /** Suggestions */
+            suggestions: components["schemas"]["PhaseSuggestionOut"][];
+            /** Phase Approved */
+            phase_approved: boolean;
         };
         /**
          * Role
@@ -1731,6 +1830,109 @@ export interface operations {
                 "application/json": components["schemas"]["ReturnDecision"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReturnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_return_needs_api_v1_leaves__leave_id__return_needs_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                leave_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReturnNeedsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReturnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_phasing_api_v1_leaves__leave_id__return_phase_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                leave_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReturnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_phasing_api_v1_leaves__leave_id__return_phase_approve_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                leave_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

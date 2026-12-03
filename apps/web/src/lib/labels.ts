@@ -22,4 +22,5 @@ export const RULE_NAME: Record<string, string> = {
   R7: "Fresh facts",
   R8: "Return guard",
   R10: "Signing authority",
+  R11: "Return fit",
 };

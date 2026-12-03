@@ -349,3 +349,52 @@ def test_cover_link_expires_after_hand_back(client):
     token = f"leave-farhana.karim.{past}.{_sign(_payload('leave-farhana', 'karim', past))}"
     assert verify_cover_token(token, time.time()) is None
     assert client.get(f"/api/v1/cover/{token}").status_code == 404
+
+
+def test_return_fit_phases_duties_back_and_needs_both_people(client):
+    path = "/api/v1/leaves/leave-imran/return"
+    view = client.get(path, headers=as_("imran")).json()
+    assert view["needs"] is None and view["fit"]["ok"] and view["can_close"]
+    assert view["first_weeks_hours"] == 7  # budget review 3 + donor portal 2 + field visits 2
+
+    # Only Imran says what they can take on; no reason is asked.
+    needs = {"hours_per_week": 3, "phase_weeks": 4, "no_travel": True}
+    assert client.put(f"{path}/needs", json=needs, headers=as_("rafiq")).status_code == 403
+    view = client.put(f"{path}/needs", json=needs, headers=as_("imran")).json()
+    assert not view["fit"]["ok"] and not view["can_close"]
+    assert "7 h/wk comes back at once" in view["fit"]["message"]
+    assert "Field visits" in view["fit"]["message"]
+    # Travel first, then the heaviest duty, each staying with the colleague who covered it.
+    titles = [s["duty_title"] for s in view["suggestions"]]
+    assert titles == ["Field visits to sub-grantee offices", "Quarterly grant budget review"]
+    assert [s["holder_id"] for s in view["suggestions"]] == ["jannat", "arman"]
+
+    # Rafiq cannot approve a plan that does not fit yet; closing is blocked too.
+    assert client.post(f"{path}/phase/approve", headers=as_("rafiq")).status_code == 409
+    assert client.post("/api/v1/leaves/leave-imran/close", headers=as_("rafiq")).status_code == 409
+
+    view = client.post(f"{path}/phase", headers=as_("imran")).json()
+    assert view["fit"]["ok"] and view["first_weeks_hours"] == 2 and not view["can_close"]
+    phased = [i for i in view["items"] if i["phase_until"]]
+    assert len(phased) == 2 and all(i["holder_id"] in {"jannat", "arman"} for i in phased)
+    assert client.post("/api/v1/leaves/leave-imran/close", headers=as_("rafiq")).status_code == 409
+
+    view = client.post(f"{path}/phase/approve", headers=as_("rafiq")).json()
+    assert view["phase_approved"] and view["can_close"]
+    assert client.post("/api/v1/leaves/leave-imran/close", headers=as_("rafiq")).status_code == 200
+
+
+def test_r11_return_fit_rule_and_suggestions():
+    from shetu_api.domain.rules import ReturningDuty, ReturnNeeds, check_return_fit, suggest_phasing
+
+    duties = [
+        ReturningDuty("a", "Payroll", 4, False, "nabila", False),
+        ReturningDuty("b", "Field visit, Bogura", 1, True, "karim", False),
+        ReturningDuty("c", "Filing", 1, False, None, False),
+    ]
+    assert check_return_fit(None, duties).ok
+    assert check_return_fit(ReturnNeeds(10, 4, False), duties).ok
+    assert not check_return_fit(ReturnNeeds(10, 4, True), duties).ok  # travel
+    assert not check_return_fit(ReturnNeeds(2, 4, False), duties).ok  # 6 h > 2 h
+    picks = suggest_phasing(ReturnNeeds(2, 4, True), duties)
+    assert [p.item_id for p in picks] == ["b", "a"]  # travel first, then heaviest; "c" has no cover

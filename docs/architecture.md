@@ -50,6 +50,7 @@ Two roles, coordinated by code rather than an agent framework:
 | R8 | Nothing stays with cover for good without the employee's agreement | `check_return` |
 | R9 | Only the manager approves; every approval is logged | `routes.py`, `auth.py` |
 | R10 | A signing duty goes only to someone allowed to sign that amount | `check_signing` |
+| R11 | What returns on day one fits the employee's return needs | `check_return_fit`, `suggest_phasing` |
 
 ## Authentication
 

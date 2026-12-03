@@ -6,8 +6,10 @@ import { FastForward, Languages } from "lucide-react";
 
 import { Avatar, Badge, Button, Empty, ErrorNote, Panel, PanelHeader, type Tone } from "@/components/shared";
 import { api, type LeaveDetail, type Person, type ReturnView, unwrap } from "@/lib/api/client";
+import { formatDate } from "@/lib/format";
 import { useLeaveAction } from "@/lib/leave";
 
+import { ReturnFit } from "./return-fit";
 import { RulesInspector } from "./rules-inspector";
 
 const OUTCOME: Record<string, { label: string; tone: Tone }> = {
@@ -90,7 +92,9 @@ export function ReturnStage({ leave, me, view }: { leave: LeaveDetail; me: Perso
                           {names.get(i.holder_id)}
                         </span>
                       )}
-                      <Badge tone={o.tone}>{o.label}</Badge>
+                      <Badge tone={i.phase_until ? "gold" : o.tone}>
+                        {i.phase_until ? `Back on ${formatDate(i.phase_until)}` : o.label}
+                      </Badge>
                     </div>
                     <p className="text-xs text-muted-foreground">{i.note}</p>
                     {blocked && (
@@ -122,6 +126,10 @@ export function ReturnStage({ leave, me, view }: { leave: LeaveDetail; me: Perso
             <ErrorNote message={(forward.error ?? decide.error ?? close.error)?.message} />
           </div>
         </Panel>
+
+        {view && items.length > 0 && (
+          <ReturnFit leave={leave} view={view} isEmployee={isEmployee} isManager={isManager} />
+        )}
 
         {isEmployee && items.length > 0 && (
           <Panel>
@@ -161,7 +169,7 @@ export function ReturnStage({ leave, me, view }: { leave: LeaveDetail; me: Perso
 
       {view && items.length > 0 && (
         <RulesInspector
-          findings={[view.finding]}
+          findings={[view.finding, view.fit]}
           footer={
             isManager ? (
               <div className="grid gap-2">
@@ -178,7 +186,11 @@ export function ReturnStage({ leave, me, view }: { leave: LeaveDetail; me: Perso
                     ? "Every temporary assignment has ended."
                     : view.can_close
                       ? "Every duty is settled."
-                      : `Waiting for ${first}'s decision.`}
+                      : !view.finding.ok
+                        ? `Waiting for ${first}'s decision.`
+                        : !view.fit.ok
+                          ? `The return does not fit ${first}'s needs yet.`
+                          : "Waiting for the phased return to be approved."}
                 </p>
               </div>
             ) : (

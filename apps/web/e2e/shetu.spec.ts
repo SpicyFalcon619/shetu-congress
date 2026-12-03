@@ -113,3 +113,27 @@ test("HR sees every leave and can reset the demo", async ({ page }) => {
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(page.getByRole("button", { name: "Reset demo data" })).toBeVisible();
 });
+
+test("a lighter start: the employee sets return needs, accepts phasing, the manager approves", async ({
+  page,
+}) => {
+  await signIn(page, "imran");
+  await page.goto("/leaves/leave-imran");
+  await page.getByRole("tab", { name: /At return/ }).click();
+  await page.getByRole("button", { name: "Set my return needs" }).click();
+  await page.getByRole("button", { name: "4 weeks" }).click();
+  await page.getByLabel("Hours a week I can take on from my duties").fill("3");
+  await page.getByLabel("No travel or field visits in these weeks").check();
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Shetu suggests keeping these with cover a little longer")).toBeVisible();
+  await page.getByRole("button", { name: "Use this plan" }).click();
+  await expect(page.getByText("Waiting for Rafiq Ahmed to approve.")).toBeVisible();
+
+  await page.evaluate(() => localStorage.clear()); // sign out
+  await signIn(page, "rafiq");
+  await page.goto("/leaves/leave-imran");
+  await page.getByRole("tab", { name: /At return/ }).click();
+  await page.getByRole("button", { name: "Approve the phased return" }).click();
+  await expect(page.getByText("Phased return, approved by Rafiq Ahmed")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Close the leave" })).toBeEnabled();
+});

@@ -266,7 +266,7 @@ def seed_history(session: Session) -> None:
         weeks=12,
         status=LeaveStatus.RETURNING,
         approved=True,
-        availability={"jannat": 5, "arman": 4},
+        availability={"jannat": 6, "arman": 4},
         duties=[
             D(
                 "Quarterly grant budget review",
@@ -277,6 +277,13 @@ def seed_history(session: Session) -> None:
             ),
             D("Donor portal submissions", 2, "monthly", "donor portal e submission", "jannat"),
             D("Sub-grantee expense checks", 2, "weekly", "sub-grantee der expense check", "jannat"),
+            D(
+                "Field visits to sub-grantee offices",
+                2,
+                "monthly",
+                "mashe ekbar sub-grantee office e field visit e jai",
+                "jannat",
+            ),
         ],
     )
     for i, duty in enumerate(imran):
