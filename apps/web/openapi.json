@@ -496,6 +496,75 @@
     }
    }
   },
+  "/api/v1/leaves/{leave_id}/interview/language": {
+   "put": {
+    "tags": [
+     "Interview"
+    ],
+    "summary": "Interview Language",
+    "description": "Choose the language Shetu asks in. An unanswered question is asked again in it.",
+    "operationId": "interview_language_api_v1_leaves__leave_id__interview_language_put",
+    "parameters": [
+     {
+      "name": "leave_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Leave Id"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InterviewLanguageIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LeaveDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/duties/{duty_id}": {
    "patch": {
     "tags": [
@@ -2557,6 +2626,29 @@
     ],
     "title": "HealthCheck"
    },
+   "InterviewLanguage": {
+    "type": "string",
+    "enum": [
+     "auto",
+     "english",
+     "bangla",
+     "banglish"
+    ],
+    "title": "InterviewLanguage"
+   },
+   "InterviewLanguageIn": {
+    "properties": {
+     "language": {
+      "$ref": "#/components/schemas/InterviewLanguage"
+     }
+    },
+    "type": "object",
+    "required": [
+     "language"
+    ],
+    "title": "InterviewLanguageIn",
+    "description": "The language Shetu asks in. \"auto\" matches whatever the employee writes."
+   },
    "InterviewReply": {
     "properties": {
      "text": {
@@ -2604,6 +2696,9 @@
      "job_description": {
       "type": "string",
       "title": "Job Description"
+     },
+     "interview_language": {
+      "$ref": "#/components/schemas/InterviewLanguage"
      },
      "duties": {
       "items": {
@@ -2673,6 +2768,7 @@
      "handback_days",
      "status",
      "job_description",
+     "interview_language",
      "duties",
      "assignments",
      "availability",

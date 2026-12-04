@@ -31,6 +31,13 @@ class Role(StrEnum):
     HR = "hr"
 
 
+class InterviewLanguage(StrEnum):
+    AUTO = "auto"  # match whatever the employee writes
+    ENGLISH = "english"
+    BANGLA = "bangla"
+    BANGLISH = "banglish"
+
+
 class LeaveStatus(StrEnum):
     PLANNING = "planning"
     ACTIVE = "active"
@@ -101,6 +108,9 @@ class Leave(Base):
     handback_days: Mapped[int] = mapped_column(Integer, default=14)
     status: Mapped[LeaveStatus] = mapped_column(_enum(LeaveStatus), default=LeaveStatus.PLANNING)
     job_description: Mapped[str] = mapped_column(Text, default="")
+    interview_language: Mapped[InterviewLanguage] = mapped_column(
+        _enum(InterviewLanguage), default=InterviewLanguage.AUTO, server_default="auto"
+    )
     # Return needs, set by the employee at return (rule R11). No reason is asked or stored.
     return_hours: Mapped[float | None] = mapped_column(Float, nullable=True)
     return_phase_weeks: Mapped[int] = mapped_column(Integer, default=0, server_default="0")

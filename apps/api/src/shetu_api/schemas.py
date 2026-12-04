@@ -11,6 +11,7 @@ from shetu_api.models import (
     ChangeStatus,
     DutySource,
     Evidence,
+    InterviewLanguage,
     LeaveStatus,
     ReturnOutcome,
     Role,
@@ -100,6 +101,7 @@ class FitOut(BaseModel):
 
 class LeaveDetail(LeaveSummary):
     job_description: str
+    interview_language: InterviewLanguage
     duties: list[DutyOut]
     assignments: list[AssignmentOut]
     availability: list[AvailabilityOut]
@@ -186,6 +188,12 @@ class AvailabilityIn(BaseModel):
 
 class AssignmentPatch(BaseModel):
     cover_person_id: str | None
+
+
+class InterviewLanguageIn(BaseModel):
+    """The language Shetu asks in. "auto" matches whatever the employee writes."""
+
+    language: InterviewLanguage
 
 
 class ChangeIn(BaseModel):

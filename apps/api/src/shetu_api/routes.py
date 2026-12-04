@@ -26,6 +26,7 @@ from shetu_api.models import (
     Person,
     ReturnItem,
     Role,
+    Speaker,
 )
 from shetu_api.quota import check_ai_quota
 from shetu_api.retrieval import search
@@ -41,6 +42,7 @@ from shetu_api.schemas import (
     FindingOut,
     HandoverQuestion,
     HandoverReply,
+    InterviewLanguageIn,
     InterviewReply,
     LeaveDetail,
     LeaveIn,
@@ -209,6 +211,19 @@ def interview_reply(
     _employee(leave, me)
     check_ai_quota(me.id)
     _ai(services.reply_interview, session, gw, leave, body.text)
+    return services.leave_detail(session, leave)
+
+
+@router.put("/leaves/{leave_id}/interview/language", response_model=LeaveDetail, tags=["Interview"])
+def interview_language(
+    leave_id: str, body: InterviewLanguageIn, session: SessionDep, me: Me, gw: GatewayDep
+) -> LeaveDetail:
+    """Choose the language Shetu asks in. An unanswered question is asked again in it."""
+    leave = _leave(session, leave_id)
+    _employee(leave, me)
+    if leave.turns and leave.turns[-1].speaker == Speaker.SHETU:
+        check_ai_quota(me.id)
+    _ai(services.set_interview_language, session, gw, leave, body.language)
     return services.leave_detail(session, leave)
 
 

@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { FileText, MessageSquareQuote, SendHorizontal, Sparkles } from "lucide-react";
+import { FileText, Maximize2, MessageSquareQuote, Minimize2, SendHorizontal, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Badge, Button, Empty, ErrorNote, Panel, PanelHeader, type Tone } from "@/components/shared";
@@ -18,10 +18,68 @@ export function MapStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
   );
 }
 
+type Language = LeaveDetail["interview_language"];
+
+const LANGUAGES: { id: Language; label: string; hint: string }[] = [
+  { id: "auto", label: "Match me", hint: "Shetu answers in whatever you write" },
+  { id: "english", label: "English", hint: "English only" },
+  { id: "bangla", label: "বাংলা", hint: "Bangla script only" },
+  { id: "banglish", label: "Banglish", hint: "Bangla in English letters" },
+];
+
+/** The language Shetu asks in. Switching re-asks an unanswered question in the new language. */
+function LanguageSwitch({
+  value,
+  onChange,
+  busy,
+}: {
+  value: Language;
+  onChange: (l: Language) => void;
+  busy: boolean;
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2.5">
+      <span id="ask-in" className="text-xs font-semibold text-ink-2">
+        Shetu asks in
+      </span>
+      <div
+        role="radiogroup"
+        aria-labelledby="ask-in"
+        className="inline-flex overflow-hidden rounded-lg border border-line-strong"
+      >
+        {LANGUAGES.map((l) => {
+          const on = l.id === value;
+          return (
+            <button
+              key={l.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              title={l.hint}
+              disabled={busy}
+              onClick={() => !on && onChange(l.id)}
+              className={clsx(
+                "border-r border-line-strong px-2.5 py-1 text-xs last:border-r-0 disabled:cursor-wait",
+                l.id === "bangla" && "font-bangla",
+                on ? "bg-sunk font-semibold text-ink" : "bg-panel text-muted-foreground hover:text-ink",
+              )}
+            >
+              {l.label}
+            </button>
+          );
+        })}
+      </div>
+      {busy && <span className="text-xs text-muted-foreground">Asking again…</span>}
+    </div>
+  );
+}
+
 function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
   const isEmployee = me.id === leave.employee.id;
   const [text, setText] = useState("");
+  const [max, setMax] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const answerRef = useRef<HTMLTextAreaElement>(null);
   const path = { params: { path: { leave_id: leave.id } } };
   const first = leave.employee.name.split(" ")[0];
 
@@ -32,9 +90,27 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
     unwrap(api.POST("/api/v1/leaves/{leave_id}/interview/reply", { ...path, body: { text: body } })),
   );
 
+  const language = useLeaveAction(leave.id, me.id, (l: Language) =>
+    unwrap(api.PUT("/api/v1/leaves/{leave_id}/interview/language", { ...path, body: { language: l } })),
+  );
+
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "nearest" });
-  }, [leave.turns.length, reply.isPending]);
+  }, [leave.turns.length, reply.isPending, max]);
+
+  // Expanded: Esc closes, the page behind does not scroll, focus goes to the answer box.
+  useEffect(() => {
+    if (!max) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMax(false);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    answerRef.current?.focus();
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [max]);
 
   const send = () => {
     const t = text.trim();
@@ -42,8 +118,13 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
   };
   const asked = leave.turns.filter((t) => t.speaker === "shetu").length;
 
-  return (
-    <Panel className="flex min-h-[30rem] flex-col">
+  const panel = (
+    <Panel
+      className={clsx(
+        "flex flex-col",
+        max ? "mx-auto h-full w-full max-w-4xl" : "h-[clamp(28rem,calc(100dvh-13rem),46rem)]",
+      )}
+    >
       <PanelHeader
         title="Interview"
         description={
@@ -51,9 +132,33 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
             ? "Describe your job in Bangla, English or Banglish. Shetu never asks why you are going on leave."
             : `${first} describes the job; you see the transcript.`
         }
-        actions={leave.turns.length > 0 && <Badge>{Math.min(asked, 12)} of about 12 questions</Badge>}
+        actions={
+          <>
+            {leave.turns.length > 0 && <Badge>{Math.min(asked, 12)} of about 12 questions</Badge>}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setMax((m) => !m)}
+              aria-label={max ? "Close the full-screen chat" : "Open the chat full screen"}
+              title={max ? "Close full screen (Esc)" : "Full screen"}
+            >
+              {max ? (
+                <Minimize2 className="size-4" aria-hidden />
+              ) : (
+                <Maximize2 className="size-4" aria-hidden />
+              )}
+            </Button>
+          </>
+        }
       />
-      <div className="flex flex-1 flex-col gap-3 overflow-y-auto bg-sunk/50 px-4 py-4 xl:max-h-[34rem]">
+      {isEmployee && !leave.interview_done && (
+        <LanguageSwitch
+          value={leave.interview_language}
+          onChange={(l) => language.mutate(l)}
+          busy={language.isPending}
+        />
+      )}
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-sunk/50 px-4 py-4">
         {leave.turns.length === 0 && (
           <Empty title={isEmployee ? "Ready when you are" : "Not started yet"}>
             {isEmployee
@@ -103,6 +208,7 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
                 Your answer
               </label>
               <textarea
+                ref={answerRef}
                 id="answer"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
@@ -124,9 +230,26 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
         </div>
       )}
       <div className="px-3">
-        <ErrorNote message={(start.error ?? reply.error)?.message} />
+        <ErrorNote message={(start.error ?? reply.error ?? language.error)?.message} />
       </div>
     </Panel>
+  );
+
+  if (!max) return panel;
+  return (
+    <>
+      {/* Keeps the grid column in place while the chat is open full screen. */}
+      <div className="h-[clamp(28rem,calc(100dvh-13rem),46rem)] rounded-xl border border-dashed border-line" />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Interview"
+        className="fixed inset-0 z-50 flex bg-ink/40 p-3 sm:p-6"
+        onMouseDown={(e) => e.target === e.currentTarget && setMax(false)}
+      >
+        {panel}
+      </div>
+    </>
   );
 }
 

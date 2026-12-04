@@ -19,7 +19,7 @@ Frequency = Literal["daily", "weekly", "monthly", "quarterly", "yearly", "ad_hoc
 
 
 class NextQuestion(BaseModel):
-    question: str = Field(description="One question, in the employee's own language and register.")
+    question: str = Field(description="One question, in the interview language.")
     area: Area
     done: bool = Field(description="True when every area has been covered.")
 

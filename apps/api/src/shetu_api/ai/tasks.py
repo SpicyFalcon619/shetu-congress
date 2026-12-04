@@ -30,8 +30,42 @@ def _transcript(turns: list[tuple[str, str]]) -> str:
     return "\n".join(f"{speaker.upper()}: {text}" for speaker, text in turns) or "(no turns yet)"
 
 
+# The employee's chosen interview language, added to the system prompt so it outranks the
+# prompt's own "match the employee" rule. "auto" adds nothing.
+LANGUAGE_RULE = {
+    "english": (
+        "Write every question in plain English only, with no Bangla or Banglish words, even when "
+        "the employee writes in Bangla or Banglish."
+    ),
+    "bangla": (
+        "Write every question in Bangla script only (বাংলা হরফে), never in Latin letters, even "
+        "when the employee writes in English or Banglish. Only names of systems, documents and "
+        "organisations may stay in English. A pattern on another topic, never to be copied: "
+        "ভেন্ডরের বিল কোন দিন অনুমোদন করেন, আর তাতে কত সময় লাগে?"
+    ),
+    "banglish": (
+        "Write every question in Banglish only: Bangla in Latin letters with English work terms, "
+        "never in Bangla script, even when the employee writes in Bangla script or English."
+    ),
+}
+
+
+def interviewer_system(language: str) -> str:
+    rule = LANGUAGE_RULE.get(language)
+    base = prompt("interviewer")
+    if not rule:
+        return base
+    # Stated first and last: smaller models follow the start and end of a prompt most closely.
+    return f"LANGUAGE (chosen by the employee): {rule}\n\n{base}\nLANGUAGE, again: {rule}\n"
+
+
 def next_question(
-    gw: Gateway, *, job_description: str, turns: list[tuple[str, str]], duty_titles: list[str]
+    gw: Gateway,
+    *,
+    job_description: str,
+    turns: list[tuple[str, str]],
+    duty_titles: list[str],
+    language: str = "auto",
 ) -> NextQuestion:
     body = (
         f"JOB DESCRIPTION:\n{job_description}\n\n"
@@ -40,7 +74,10 @@ def next_question(
         f"Questions asked so far: {sum(1 for s, _ in turns if s == 'shetu')}. Ask the next one."
     )
     return gw.run(
-        task="next_question", system=prompt("interviewer"), prompt=body, schema=NextQuestion
+        task="next_question",
+        system=interviewer_system(language),
+        prompt=body,
+        schema=NextQuestion,
     )
 
 

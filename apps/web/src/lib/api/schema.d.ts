@@ -170,6 +170,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/leaves/{leave_id}/interview/language": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Interview Language
+         * @description Choose the language Shetu asks in. An unanswered question is asked again in it.
+         */
+        put: operations["interview_language_api_v1_leaves__leave_id__interview_language_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/duties/{duty_id}": {
         parameters: {
             query?: never;
@@ -810,6 +830,18 @@ export interface components {
             /** Latency Ms */
             latency_ms?: number | null;
         };
+        /**
+         * InterviewLanguage
+         * @enum {string}
+         */
+        InterviewLanguage: "auto" | "english" | "bangla" | "banglish";
+        /**
+         * InterviewLanguageIn
+         * @description The language Shetu asks in. "auto" matches whatever the employee writes.
+         */
+        InterviewLanguageIn: {
+            language: components["schemas"]["InterviewLanguage"];
+        };
         /** InterviewReply */
         InterviewReply: {
             /** Text */
@@ -836,6 +868,7 @@ export interface components {
             status: components["schemas"]["LeaveStatus"];
             /** Job Description */
             job_description: string;
+            interview_language: components["schemas"]["InterviewLanguage"];
             /** Duties */
             duties: components["schemas"]["DutyOut"][];
             /** Assignments */
@@ -1365,6 +1398,43 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["InterviewReply"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    interview_language_api_v1_leaves__leave_id__interview_language_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                leave_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterviewLanguageIn"];
             };
         };
         responses: {

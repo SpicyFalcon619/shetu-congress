@@ -398,3 +398,45 @@ def test_r11_return_fit_rule_and_suggestions():
     assert not check_return_fit(ReturnNeeds(2, 4, False), duties).ok  # 6 h > 2 h
     picks = suggest_phasing(ReturnNeeds(2, 4, True), duties)
     assert [p.item_id for p in picks] == ["b", "a"]  # travel first, then heaviest; "c" has no cover
+
+
+def test_interview_language_switch_reasks_the_open_question(client: TestClient) -> None:
+    from shetu_api.ai.tasks import LANGUAGE_RULE
+
+    me = as_("nusrat")
+    url = f"{NUSRAT}/interview/language"
+    assert client.put(url, headers=as_("rafiq"), json={"language": "english"}).status_code == 403
+    assert client.put(url, headers=me, json={"language": "klingon"}).status_code == 422
+
+    # Before the interview starts the choice is only stored.
+    r = client.put(url, headers=me, json={"language": "bangla"})
+    assert r.status_code == 200 and r.json()["interview_language"] == "bangla"
+    assert r.json()["turns"] == []
+
+    # With a question open, switching asks it again: still one question, not two.
+    client.post(f"{NUSRAT}/interview/start", headers=me)
+    r = client.put(url, headers=me, json={"language": "english"})
+    turns = r.json()["turns"]
+    assert r.json()["interview_language"] == "english"
+    assert [t["speaker"] for t in turns] == ["shetu"]
+
+    assert set(LANGUAGE_RULE) == {"english", "bangla", "banglish"}
+
+
+def test_interview_language_reaches_the_prompt() -> None:
+    from shetu_api.ai import tasks
+    from shetu_api.ai.schemas import NextQuestion
+
+    seen: list[str] = []
+
+    class Spy:
+        def run(self, *, task, system, prompt, schema):  # type: ignore[no-untyped-def]
+            seen.append(system)
+            return NextQuestion(question="q", area="recurring_reports", done=False)
+
+    for lang in ("auto", "english", "bangla", "banglish"):
+        tasks.next_question(Spy(), job_description="", turns=[], duty_titles=[], language=lang)  # type: ignore[arg-type]
+    assert "LANGUAGE (" not in seen[0]
+    assert "plain English only" in seen[1]
+    assert "Bangla script only" in seen[2]
+    assert "Banglish only" in seen[3]

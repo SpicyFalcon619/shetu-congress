@@ -20,6 +20,7 @@ from shetu_api.models import (
     Duty,
     DutySource,
     Evidence,
+    InterviewLanguage,
     Leave,
     LeaveStatus,
     Person,
@@ -199,6 +200,7 @@ def leave_detail(session: Session, leave: Leave) -> LeaveDetail:
                     "handback_days",
                     "status",
                     "job_description",
+                    "interview_language",
                 )
             },
             "employee": PersonOut.model_validate(leave.employee),
@@ -235,8 +237,25 @@ def ask_next(session: Session, gw: Gateway, leave: Leave) -> None:
         job_description=leave.job_description,
         turns=_turn_pairs(leave),
         duty_titles=[d.title for d in leave.duties],
+        language=leave.interview_language.value,
     )
     _add_turn(session, leave, Speaker.SHETU, q.question)
+
+
+def set_interview_language(
+    session: Session, gw: Gateway, leave: Leave, language: InterviewLanguage
+) -> None:
+    """Switch the interview language. An unanswered question is asked again in the new language."""
+    changed = leave.interview_language != language
+    leave.interview_language = language
+    session.flush()
+    last = leave.turns[-1] if leave.turns else None
+    if changed and last is not None and last.speaker == Speaker.SHETU:
+        session.delete(last)
+        session.flush()
+        session.refresh(leave)
+        ask_next(session, gw, leave)
+    session.commit()
 
 
 def start_interview(session: Session, gw: Gateway, leave: Leave) -> None:
