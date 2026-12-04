@@ -557,15 +557,15 @@ The design system for the interface is documented in [DESIGN.md](DESIGN.md).
 
 ## Team
 
-**Team_Anomaly**: five members from the Department of Computer Science and Engineering, United International University (UIU), Dhaka, and one from Johannes Kepler University Linz (JKU), Austria.
+**Team_Anomaly**: five members from the Department of Computer Science and Engineering, United International University, Dhaka, and one from Johannes Kepler University Linz, Austria.
 
 | Member | University | GitHub |
 |---|---|---|
-| Sadia Noman Tonni | UIU | [@tonni19](https://github.com/tonni19) |
-| Ahmad Maruf Hossain | UIU | [@SpicyFalcon619](https://github.com/SpicyFalcon619) |
-| Mohammad Mahadi Hasan | UIU | [@HasanGMS0047](https://github.com/HasanGMS0047) |
-| Nazha Tarannum Roza | UIU | [@NazhaTarannum](https://github.com/NazhaTarannum) |
-| Rowshonur Rahman Rizvy | UIU | [@rizvy-7](https://github.com/rizvy-7) |
+| Sadia Noman Tonni | United International University, Dhaka | [@tonni19](https://github.com/tonni19) |
+| Ahmad Maruf Hossain | United International University, Dhaka | [@SpicyFalcon619](https://github.com/SpicyFalcon619) |
+| Mohammad Mahadi Hasan | United International University, Dhaka | [@HasanGMS0047](https://github.com/HasanGMS0047) |
+| Nazha Tarannum Roza | United International University, Dhaka | [@NazhaTarannum](https://github.com/NazhaTarannum) |
+| Rowshonur Rahman Rizvy | United International University, Dhaka | [@rizvy-7](https://github.com/rizvy-7) |
 | Ali Emam Shahriar | Johannes Kepler University Linz, Austria | [@sabin324](https://github.com/sabin324) |
 
 Built for the **International AI Builders Congress 2026** (Idea to Unicorn), organized by CloudCamp Bangladesh with Daffodil International University.
