@@ -22,7 +22,7 @@ import {
 import { usePersona } from "@/lib/persona";
 
 import { AccountSwitcher } from "./account-switcher";
-import { ArchLogo } from "./arch-logo";
+import { AppBadge } from "./arch-logo";
 
 const NAV = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
@@ -72,9 +72,8 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-crimson">
-                  <ArchLogo onDark className="h-3.5 w-auto" />
-                </span>
+                {/* size-8! beats the menu button's rule that shrinks every icon to 16px. */}
+                <AppBadge className="size-8!" />
                 <span className="grid leading-tight">
                   <span className="text-[14px] font-semibold text-foreground">
                     Shetu <span className="font-bangla font-semibold text-crimson">সেতু</span>

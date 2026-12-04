@@ -18,3 +18,18 @@ export function ArchLogo({
     </svg>
   );
 }
+
+/** The app badge: the favicon's bold arch on a crimson square. Reads clearly at small sizes. */
+export function AppBadge({ className = "size-8" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden>
+      <rect width="64" height="64" rx="14" fill="#BF092F" />
+      <g transform="translate(0 -4)">
+        <path d="M24 31.5V40M32 29V40M40 31.5V40" stroke="#E58C9D" strokeWidth="2.6" />
+        <path d="M13 40 Q32 10 51 40" fill="none" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" />
+        <path d="M9 42.5H49" stroke="#F9DFE4" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="52" cy="42.5" r="4.6" fill="#FFFFFF" />
+      </g>
+    </svg>
+  );
+}
