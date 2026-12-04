@@ -155,20 +155,20 @@ function SignIn() {
               )}
               {orgsOf(people).map((org) => (
                 <CommandGroup key={org} heading={org}>
-                  {sortPeople(
-                    people.filter((p) => p.organization === org && !SUGGESTED.includes(p.id)),
-                  ).map((p) => (
-                    <CommandItem
-                      key={p.id}
-                      value={`${p.name} ${ROLE_LABEL[p.role]} ${p.job_title} ${org}`}
-                      onSelect={() => fill(p.id)}
-                      className="gap-2.5"
-                    >
-                      <Avatar name={p.name} size="sm" />
-                      <span className="flex-1 truncate text-[13px] font-medium">{p.name}</span>
-                      <span className="text-2xs text-muted-foreground">{ROLE_LABEL[p.role]}</span>
-                    </CommandItem>
-                  ))}
+                  {sortPeople(people.filter((p) => p.organization === org && !SUGGESTED.includes(p.id))).map(
+                    (p) => (
+                      <CommandItem
+                        key={p.id}
+                        value={`${p.name} ${ROLE_LABEL[p.role]} ${p.job_title} ${org}`}
+                        onSelect={() => fill(p.id)}
+                        className="gap-2.5"
+                      >
+                        <Avatar name={p.name} size="sm" />
+                        <span className="flex-1 truncate text-[13px] font-medium">{p.name}</span>
+                        <span className="text-2xs text-muted-foreground">{ROLE_LABEL[p.role]}</span>
+                      </CommandItem>
+                    ),
+                  )}
                 </CommandGroup>
               ))}
             </CommandList>
