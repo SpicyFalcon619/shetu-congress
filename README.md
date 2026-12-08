@@ -397,7 +397,7 @@ shetu-congress/
 │   │   │   │   ├── prompts/         Prompt library (one file per AI role)
 │   │   │   │   ├── schemas.py       Typed outputs for every AI task
 │   │   │   │   └── tasks.py         The five AI tasks
-│   │   │   ├── domain/rules.py      R1 to R8, pure functions
+│   │   │   ├── domain/rules.py      R1 to R11, pure functions
 │   │   │   ├── auth.py              Demo sign-in and permission helpers
 │   │   │   ├── config.py            Settings from SHETU_* environment variables
 │   │   │   ├── models.py            SQLAlchemy models
@@ -549,7 +549,7 @@ Full step-by-step instructions, including first-time setup, are in [docs/deploym
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: one task per issue, branch and pull request; [Conventional Commits](https://www.conventionalcommits.org/); `make check` before pushing; at least one review; and the product rules above are never broken.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). In short: anyone can work on any part; pick a task in [docs/PROJECT-STATE.md](docs/PROJECT-STATE.md); [Conventional Commits](https://www.conventionalcommits.org/); run the checks, then push straight to `main`; leave a note in [docs/HANDOFF-LOG.md](docs/HANDOFF-LOG.md); and the product rules above are never broken.
 
 The design system for the interface is documented in [DESIGN.md](DESIGN.md).
 

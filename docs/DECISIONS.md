@@ -1,0 +1,16 @@
+# Decisions
+
+Settled questions and why. Add a row at the **bottom** when the team decides something. Do not re-open a decision without telling the member and adding a new row that replaces it.
+
+| # | Date | Decision | Why |
+|---|---|---|---|
+| 1 | 2026-11-19 | Shetu is our Congress entry, in the InfraSphere AI domain | One idea the team can build and explain well |
+| 2 | 2026-11-19 | AI proposes, rules check, people decide. Dates, hours and capacity are computed by code | Models get dates and numbers wrong; the rules must be testable |
+| 3 | 2026-11-19 | All model calls go through one gateway with swappable providers, and replies are validated against schemas | Change provider without rewriting the app; a live demo survives an outage |
+| 4 | 2026-11-19 | Nothing asks for or stores the reason for leave, and nothing scores or ranks people | Privacy and fairness are part of the product, not an option |
+| 5 | 2026-12-03 | Retrieval is BM25 keyword search over the Role Map, interview and job description. No vector database | Works on Bangla, English and Banglish without embeddings; simpler to explain and test |
+| 6 | 2026-12-03 | Commits are made by each person under their own GitHub account | Credit goes to the person who did the work |
+| 7 | 2026-12-06 | Everyone pushes straight to `main`. No pull request or review is required | The team does not want to approve each other's changes; CI runs after each push |
+| 8 | 2026-12-08 | Anyone can work on any part. There are no area owners. Anyone can continue where the last person stopped, using `docs/PROJECT-STATE.md` and `docs/HANDOFF-LOG.md` | Six people, few coders; work must not wait for one owner |
+| 9 | 2026-12-08 | We tick a portal technology box only for technology the product really uses today | Judges can read the public repository |
+| 10 | 2026-12-08 | The interview language is a per-leave setting: Match me (default), English, Bangla or Banglish | Employees may want one language only; the choice is written into the interviewer's system prompt because the model ignored it in the user message |

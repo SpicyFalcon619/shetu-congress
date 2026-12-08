@@ -1,3 +1,5 @@
+<!-- Pull requests are optional: the team pushes straight to main. If you open one, fill this in. -->
+
 ## What and why
 
 <!-- One or two sentences. Link the issue: Closes #123 -->

@@ -1,0 +1,96 @@
+# Project state
+
+The first file every person and every AI assistant reads. If it disagrees with the code or with `origin/main`, the code wins: fix this file.
+
+Last updated: 2026-12-08 (Ahmad Maruf Hossain, with an AI assistant).
+
+A readable copy of this status for the team lives in the team's shared document. This file is the source of truth for AI assistants; when you change a task here, tell the member so the shared document can follow.
+
+## In one paragraph
+
+Shetu is live and works end to end. The competition's update window for our submission is open until 15 Dec 2026 (11:59 PM Bangladesh time) and Congress Day is Saturday 26 Dec 2026. What is left is: the product work that gives judges evidence (an evaluation, real interviews), a few features that set Shetu apart, a better front end in the places judges land first, the portal text, and a 3-minute pitch.
+
+## Key dates
+
+| Date | What |
+|---|---|
+| 7 to 15 Dec 2026 | Finalist update window. Only the team leader can save portal changes; plan for 14 Dec |
+| 24 Dec 2026 | A final package was expected on this date in earlier information. Unclear whether it still exists |
+| 26 Dec 2026 | Congress Day, Daffodil International University, Ashulia. A 3-minute pitch, 1 minute to move in, 1 minute for scoring |
+
+Judging criteria: Innovation 20, Technical execution 20, Business model and global readiness 20, Real-world impact and ethical AI 20, Scalability and NRB collaboration 10, Presentation 10.
+
+## Live
+
+- Web: https://shetu-congress.vercel.app
+- API: https://shetu-api.onrender.com (reference at `/docs`, health at `/healthz`)
+- Pitch video: https://youtu.be/XpyHd9gYYn0
+
+## What works now
+
+- Interview in Bangla, English or Banglish, with a switch for the language Shetu asks in (Match me, English, Bangla, Banglish; stored per leave). The chat scrolls inside the window and has a full-screen button.
+- Role Map: every duty with its evidence; suggested duties wait for the employee.
+- Cover plan: the AI proposes; rules R1 to R11 decide whether it can be approved, including signing limits (R10) and return fit (R11); a "Why?" with facts and no score on every cover choice.
+- During leave: "Ask the handover" (BM25 retrieval, cited answers or a refusal logged for the manager); changes in plain words; cover colleagues get a signed link and need no account.
+- Return: return check and a lighter start; the leave cannot close until it fits.
+- Safety: sign-in with signed sessions, AI call limits per person, an audit log, synthetic data labelled on every screen.
+- Quality: 48 API tests, 8 browser tests, CI on every push.
+- The API is kept awake by an uptime monitor.
+
+## Tasks
+
+Anyone can take any row. Set a row to `In progress` with your name and the date before you start, and to `Done` when it is finished. Status words: `Not started`, `In progress`, `Done`. Task IDs are stable; never reuse one.
+
+| ID | Area | Task | Needed by | Status | Claimed by | Notes |
+|---|---|---|---|---|---|---|
+| P1 | Portal | Draft the new problem, solution, AI and rules text for everything built since 20 Nov, and the judge test logins. Write it in this file; the leader enters it | 13 Dec | Not started | | |
+| P2 | Portal | Correct what is now untrue: "RAG not used" (we use BM25 keyword retrieval, no vector database) and "rules R1 to R9" (now R1 to R11) | 13 Dec | Not started | | |
+| P3 | Portal | Decide which empty technology boxes are honestly true now (see open questions) | 13 Dec | Not started | | |
+| P4 | Portal | Each member writes one honest line about their own contribution, for the team roles. The member working from Austria also adds what they did across borders (the NRB collaboration point) | 12 Dec | Not started | | |
+| D1 | Product | Evaluation: run 5 synthetic personas through Shetu, a plain checklist and a general chatbot; publish the table labelled synthetic. No `eval/` folder exists yet | 11 Dec | Not started | | |
+| D2 | Product | Maker-checker approval (R12): the person who proposes the cover cannot also approve it | 10 Dec | Not started | | |
+| D3 | Product | Mandatory-leave mode for banks (BRPD Circular 15) | 12 Dec | Not started | | |
+| D4 | Product | "Found while away" feature from the novelty plan; scope still to be agreed | 12 Dec | Not started | | |
+| D5 | Product | Run the interview once on a local model (Ollama, Qwen) and record it | 12 Dec | Not started | | |
+| D6 | Product | A `/docs` page in the app: pitch, architecture, rules, evaluation, status | 13 Dec | Not started | | |
+| D7 | Product | Merge or close the two open Dependabot pull requests (#15, #17) | 12 Dec | Not started | | |
+| E1 | Evidence | Test the interview in all four language modes and log every failure; this feeds D1 | 10 Dec | Not started | | |
+| E2 | Evidence | 5 to 8 interviews (HR, managers, people who returned from leave) with consent, no names and no medical details; make one product change because of them | 14 Dec | Not started | | |
+| E3 | Evidence | Confirm the 10-day figure in BRPD Circular 15 from the Bangla PDF before we quote it | 11 Dec | Not started | | |
+| U1 | Front end | Empty states: show the next step, or let the panels shrink (new leave before the interview) | 12 Dec | Not started | | |
+| U2 | Front end | A clear locked style for "Propose cover" and "Approve plan", with the reason beside the button | 12 Dec | Not started | | |
+| U3 | Front end | Leave calendar: hide the label on short bars (it shows "Pla..."), show it on hover | 12 Dec | Not started | | |
+| U4 | Front end | Phone top bar: shorten the organisation name and the synthetic-data note so they do not wrap | 12 Dec | Not started | | |
+| U5 | Front end | Remove the faint resting shadow from the shared Panel component (`DESIGN.md` forbids it) | 12 Dec | Not started | | |
+| U6 | Front end | Check every demo screen at 1280 by 720 and on a phone, including the cover link page and its Bangla text | 12 Dec | Not started | | |
+| U7 | Front end | Retake the screenshots in `docs/images` (they date from 19 Nov); then make the README match | 13 Dec | Not started | | |
+| U8 | Front end | Rewrite small texts in plain words: empty states, button labels, errors, Bangla strings | 13 Dec | Not started | | |
+| U9 | Front end | Three five-minute sessions with people who have never seen Shetu; note where they hesitate (also evidence for E2) | 14 Dec | Not started | | |
+| S1 | Pitch | Rebuild the deck around what is new (rules, maker-checker, return guard) and name the rival handover tools | 14 Dec | Not started | | |
+| S2 | Pitch | Write the 3-minute pitch, choose the presenter and the Bangla and English mix, rehearse | 24 Dec | Not started | | |
+| S3 | Pitch | Refresh the pitch video and thumbnail with the new features | 20 Dec | Not started | | |
+| A1 | Admin | Join one finalist WhatsApp group; pick a free-transport boarding station on the dashboard if you want to ride | This week | Not started | | Per person |
+| A2 | Admin | Email the mentor: ask what to strengthen and whether a 24 Dec package exists | Today | Not started | | |
+| A3 | Admin | Ask the organisers whether a remote member can take part on Congress Day | This week | Not started | | |
+| A4 | Admin | On 25 Dec: reset the demo data, wake the API, rehearse | 25 Dec | Not started | | |
+
+## Known gaps
+
+- No evaluation numbers and no real interviews yet (D1, E2).
+- The local-model path exists in the gateway but has never been run for the demo (D5).
+- The submission text on the portal dates from 20 Nov (P1, P2).
+- Some replay fixtures still say "her" (for example a bank-contact duty). New text uses "the employee" or "they"; fix old text when you touch it.
+- The local development database can be older than the code; delete `apps/api/shetu.db` if the API reports a missing column.
+
+## Open questions
+
+Nobody on the team knows these yet. Write the answer under the question when you learn it.
+
+- Is there still a separate final package on 24 Dec, or does the 7 to 15 Dec update replace it?
+- How long is the pitch? The event page says 3 minutes; earlier guidance said 5.
+- Which judging group are we in, and are panels grouped by domain? The event page lists 11 domains; its awards FAQ says 10.
+- Can a remote member take part on Congress Day?
+- Who presents, and in which mix of Bangla and English?
+- Is it fine to run the interview once on a local model, and whose laptop can run it?
+- Which empty portal boxes can honestly be ticked: BM25 keyword retrieval (not a vector database), an open-weight model (Qwen, but hosted on Groq, not local), an overview dashboard and an audit log?
+- What is the feature freeze date? Until one is recorded in `docs/DECISIONS.md`, there is none.

@@ -5,3 +5,6 @@ apps/web/src/lib/api/schema.d.ts linguist-generated=true
 apps/web/openapi.json linguist-generated=true
 apps/api/uv.lock linguist-generated=true
 apps/web/pnpm-lock.yaml linguist-generated=true
+# Append-only logs: when two people add entries at the bottom, keep both.
+docs/HANDOFF-LOG.md merge=union
+docs/DECISIONS.md merge=union
