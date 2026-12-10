@@ -27,3 +27,13 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** None known on `main`. CI was green on the last push. Two Dependabot pull requests (#15, #17) are still open.
 - **Next person, start here:** Read `docs/PROJECT-STATE.md`, claim a task (set it to `In progress` with your name), and push that claim first. The product tasks with the earliest dates are D2 (maker-checker, 10 Dec), D1 (evaluation, 11 Dec) and E1 (test the interview in all four language modes, 10 Dec).
 - **Setup to refresh:** `uv sync` in `apps/api`, `pnpm install` in `apps/web`. If the API reports a missing column, delete `apps/api/shetu.db` and restart it.
+
+### 2026-12-10: Ahmad Maruf Hossain, Claude Code : evaluation harness and retrieval measurement
+
+- **Did:** Claimed D1, E1 and a new D8. Built `apps/api/eval/`: five synthetic personas with hidden duties as an answer key (`personas.py`), a runner that tests four methods with a simulated employee and a judge model (`run_eval.py`), and a retrieval measurement with no model calls (`retrieval_eval.py`). Fixed the retrieval tokenizer, which split Bangla-script words at vowel signs; added a test.
+- **Left unfinished:** The evaluation has only been started for one persona (Nusrat); the other four personas and repeat runs are not done. Results go to `apps/api/eval/results/` (`results.md`, `matches.md`, `raw/`). The judge's matches have not been hand-checked. The embeddings test for paraphrased questions (D8) is not started.
+- **Stubbed or fake:** Nothing stubbed. The simulated employee and the judge are models; `results.md` states this.
+- **Broken or risky:** Groq's free tier answered "429 request too large" on output tokens per minute during the run, so the gateway fell back to Gemini; runs are slow. Run `eval.run_eval` with live keys in `apps/api/.env`; it switches recording off so it does not write into `fixtures/replay/`.
+- **Next person, start here:** `uv run python -m eval.run_eval --personas arif,bank_ops,telecom_kam,hospital_admin --runs 1` (existing runs are skipped), then hand-check `eval/results/matches.md`. For D8, add an embeddings variant to `eval/retrieval_eval.py` first, measure, and only then touch `retrieval.py`.
+- **Setup to refresh:** none.
+

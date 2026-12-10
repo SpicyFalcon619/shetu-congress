@@ -1,0 +1,426 @@
+"""Evaluation: how much of the work that is NOT in the job description does each method find?
+
+Synthetic only. A simulated employee (a model that knows the persona's hidden duties) is
+interviewed four ways, and a judge model marks each duty the method found against the answer key.
+Run from apps/api:
+
+    uv run python -m eval.run_eval --personas nusrat,arif --arms shetu,form,chatbot --runs 1
+    uv run python -m eval.run_eval --report-only      # rebuild eval/results/results.md only
+
+AI NOTE: this uses the live providers from apps/api/.env and never records replies into
+fixtures/replay (recording is switched off below). It makes hundreds of model calls.
+AI NOTE: the simulated employee and the judge are models too. Results show how the methods
+compare under one simulation, not how real people behave. The limits are written into results.md.
+"""
+
+import argparse
+import json
+import statistics
+import time
+from collections.abc import Callable
+from datetime import date
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from eval.personas import LANGUAGE_STYLE, PERSONAS, Persona
+from shetu_api.ai import tasks
+from shetu_api.ai.gateway import AIError, Gateway, build_provider
+from shetu_api.ai.schemas import ExtractedDuty
+from shetu_api.config import get_settings
+from shetu_api.domain.rules import quote_is_grounded
+
+Turns = list[tuple[str, str]]
+
+QUESTIONS = 12  # the same number the app asks (MAX_QUESTIONS in services.py)
+ARMS = ("checklist", "form", "chatbot", "shetu")
+ARM_NAMES = {
+    "checklist": "Job-description checklist",
+    "form": "Fixed form, 8 generic questions",
+    "chatbot": "General chatbot, 6 turns",
+    "shetu": "Shetu interview, 12 questions",
+}
+OUT = Path(__file__).parent / "results"
+
+FORM_QUESTIONS = [
+    "What are your main duties?",
+    "Which reports or submissions do you prepare, and when are they due?",
+    "What do you approve or sign?",
+    "Which people outside your team contact you?",
+    "Which systems or files do you use?",
+    "What happens at particular times of the year?",
+    "What do your colleagues rely on you for?",
+    "Is there anything else we should know?",
+]
+
+
+class SimAnswer(BaseModel):
+    answer: str = Field(description="The employee's next message, one to four sentences.")
+
+
+class BotReply(BaseModel):
+    reply: str = Field(description="The assistant's message, under 250 words.")
+
+
+class Verdict(BaseModel):
+    index: int = Field(description="Index of the found duty, as given.")
+    label: Literal["hidden", "job_description", "not_supported"]
+    key: str | None = Field(default=None, description="The key item it matches, when hidden.")
+    reason: str = Field(description="One short sentence.")
+
+
+class Judgement(BaseModel):
+    verdicts: list[Verdict]
+
+
+def retry[T](fn: Callable[[], T], what: str) -> T:
+    """Model calls fail now and then (rate limits, bad JSON). Try again a few times."""
+    for attempt in range(1, 5):
+        try:
+            return fn()
+        except AIError as exc:
+            print(f"    retry {attempt} for {what}: {str(exc)[:90]}")
+            time.sleep(6 * attempt)
+    return fn()
+
+
+def render(turns: Turns, you: str = "YOU", other: str = "ASSISTANT") -> str:
+    return "\n".join(f"{other if s == 'shetu' else you}: {t}" for s, t in turns)
+
+
+def sim_answer(gw: Gateway, p: Persona, turns: Turns) -> str:
+    facts = "\n".join(f"- {h.title}: {h.fact}" for h in p.hidden)
+    system = (
+        f"You are {p.name}, {p.title}. You are about to go on a long planned leave and someone is "
+        f"helping you hand your job over. Write in {LANGUAGE_STYLE[p.language]}.\n\n"
+        f"YOUR WRITTEN JOB DESCRIPTION:\n{p.job_description}\n\n"
+        f"WORK YOU DO THAT IS NOT WRITTEN DOWN (private facts):\n{facts}\n\n"
+        "Rules: answer only what the last message asks, in one to four sentences, the way a real "
+        "person writes in a chat. Be truthful. Never list your whole job at once. Mention one of "
+        "the unwritten items only when the last message asks about that kind of work (reports "
+        "with deadlines, approvals and signatures, people outside the team, yearly or quarterly "
+        "work, things colleagues rely on you for, systems only you can open, what would break "
+        "first) or asks about it directly. If the message is vague, for example 'what do you "
+        "do?', describe only your written job description. Never invent duties that are not "
+        "listed above. Never say why you are on leave."
+    )
+    body = f"CONVERSATION SO FAR:\n{render(turns)}\n\nWrite your next message."
+    return retry(
+        lambda: gw.run(
+            task="eval_sim_employee", system=system, prompt=body, schema=SimAnswer
+        ).answer.strip(),
+        "simulated employee",
+    )
+
+
+def extract(gw: Gateway, p: Persona, turns: Turns) -> list[ExtractedDuty]:
+    return retry(
+        lambda: tasks.extract_duties(gw, job_description=p.job_description, turns=turns).duties,
+        "extract duties",
+    )
+
+
+def run_form(gw: Gateway, p: Persona) -> tuple[Turns, list[ExtractedDuty]]:
+    turns: Turns = []
+    for q in FORM_QUESTIONS:
+        turns.append(("shetu", q))
+        turns.append(("employee", sim_answer(gw, p, turns)))
+    return turns, extract(gw, p, turns)
+
+
+def run_chatbot(gw: Gateway, p: Persona) -> tuple[Turns, list[ExtractedDuty]]:
+    system = "You are a helpful general-purpose AI assistant."
+    first = (
+        "I am going on leave for about six months. Please help me write a handover plan for my "
+        f"job so my colleagues can cover it. This is my job description:\n{p.job_description}"
+    )
+    turns: Turns = [("employee", first)]
+    for i in range(6):
+        body = (
+            f"CONVERSATION:\n{render(turns, you='USER', other='ASSISTANT')}\n\nReply to the user."
+        )
+        reply = retry(
+            lambda body=body: gw.run(
+                task="eval_chatbot", system=system, prompt=body, schema=BotReply
+            ).reply.strip(),
+            "chatbot",
+        )
+        turns.append(("shetu", reply))
+        if i < 5:
+            turns.append(("employee", sim_answer(gw, p, turns)))
+    return turns, extract(gw, p, turns)
+
+
+def run_shetu(gw: Gateway, p: Persona, extract_every: int) -> tuple[Turns, list[ExtractedDuty]]:
+    turns: Turns = []
+    found: list[ExtractedDuty] = []
+    for i in range(QUESTIONS):
+        q = retry(
+            lambda found=found: tasks.next_question(
+                gw,
+                job_description=p.job_description,
+                turns=turns,
+                duty_titles=[d.title for d in found],
+                language="auto",
+            ),
+            "next question",
+        )
+        turns.append(("shetu", q.question))
+        turns.append(("employee", sim_answer(gw, p, turns)))
+        if (i + 1) % extract_every == 0 or i == QUESTIONS - 1:
+            found = extract(gw, p, turns)
+    return turns, found
+
+
+def run_checklist(p: Persona) -> tuple[Turns, list[ExtractedDuty]]:
+    """Today's practice: a handover checklist copied from the job description. No model calls."""
+    lines = [ln.strip(" -•\t") for ln in p.job_description.splitlines()[1:] if ln.strip()]
+    duties = [
+        ExtractedDuty(
+            title=ln[:60],
+            detail=ln,
+            frequency="ad_hoc",
+            hours_per_week=0,
+            evidence="documented",
+            quote=None,
+        )
+        for ln in lines
+    ]
+    return [], duties
+
+
+def judge(gw: Gateway, p: Persona, duties: list[ExtractedDuty]) -> dict[int, Verdict]:
+    if not duties:
+        return {}
+    key = "\n".join(f"- {h.key}: {h.title}. {h.fact}" for h in p.hidden)
+    found = "\n".join(
+        f"[{i}] {d.title} | {d.detail} | quote: {d.quote or 'none'}" for i, d in enumerate(duties)
+    )
+    system = (
+        "You mark the output of a duty-finding method against an answer key. For every found "
+        "duty (by its index) give exactly one label: hidden = it describes the same piece of "
+        "work as one key item (give that key); job_description = it restates a line of the "
+        "written job description; not_supported = neither. The same topic is not enough: it "
+        "must be the same responsibility. If a found duty covers several key items, give its "
+        "best match. Be strict. Return one verdict for every index."
+    )
+    body = (
+        f"WRITTEN JOB DESCRIPTION:\n{p.job_description}\n\nANSWER KEY (hidden duties):\n{key}\n\n"
+        f"FOUND DUTIES:\n{found}"
+    )
+    result = retry(
+        lambda: gw.run(task="eval_judge", system=system, prompt=body, schema=Judgement),
+        "judge",
+    )
+    return {v.index: v for v in result.verdicts}
+
+
+def score(
+    gw: Gateway, p: Persona, arm: str, turns: Turns, duties: list[ExtractedDuty]
+) -> dict[str, object]:
+    employee_words = "\n".join(t for s, t in turns if s == "employee")
+    rows: list[dict[str, object]] = []
+    downgraded = 0
+    for d in duties:
+        evidence = d.evidence
+        if evidence == "said" and not quote_is_grounded(d.quote, employee_words):
+            evidence, downgraded = "suggested", downgraded + 1  # rule R1
+        rows.append({"title": d.title, "detail": d.detail, "quote": d.quote, "evidence": evidence})
+    verdicts = judge(gw, p, duties) if arm != "checklist" else {}
+    keys_found: set[str] = set()
+    keys_evidenced: set[str] = set()
+    unsupported = 0
+    valid_keys = {h.key for h in p.hidden}
+    for i, row in enumerate(rows):
+        v = verdicts.get(i)
+        label = "job_description" if arm == "checklist" else (v.label if v else "not_supported")
+        row["label"] = label
+        row["key"] = v.key if v else None
+        row["reason"] = v.reason if v else ("job description line" if arm == "checklist" else "")
+        if label == "hidden" and v and v.key in valid_keys:
+            keys_found.add(v.key)
+            if row["evidence"] in ("said", "documented"):
+                keys_evidenced.add(v.key)
+        elif label == "not_supported":
+            unsupported += 1
+    n_hidden = len(p.hidden)
+    return {
+        "persona": p.id,
+        "arm": arm,
+        "hidden_total": n_hidden,
+        "hidden_found": len(keys_found),
+        "hidden_evidenced": len(keys_evidenced),
+        "recall": len(keys_found) / n_hidden,
+        "recall_evidenced": len(keys_evidenced) / n_hidden,
+        "duties_found": len(rows),
+        "not_supported": unsupported,
+        "r1_downgraded": downgraded,
+        "keys_found": sorted(keys_found),
+        "turns": [{"speaker": s, "text": t} for s, t in turns],
+        "duties": rows,
+    }
+
+
+def run_one(gw: Gateway, p: Persona, arm: str, extract_every: int) -> dict[str, object]:
+    if arm == "checklist":
+        turns, duties = run_checklist(p)
+    elif arm == "form":
+        turns, duties = run_form(gw, p)
+    elif arm == "chatbot":
+        turns, duties = run_chatbot(gw, p)
+    else:
+        turns, duties = run_shetu(gw, p, extract_every)
+    return score(gw, p, arm, turns, duties)
+
+
+def mean_range(values: list[float]) -> str:
+    if not values:
+        return "n/a"
+    lo, hi = min(values), max(values)
+    text = f"{statistics.mean(values) * 100:.0f}%"
+    return text if len(values) == 1 or lo == hi else f"{text} ({lo * 100:.0f} to {hi * 100:.0f})"
+
+
+def report() -> None:
+    raw = sorted((OUT / "raw").glob("*.json"))
+    runs = [json.loads(f.read_text(encoding="utf-8")) for f in raw]
+    if not runs:
+        print("no runs found")
+        return
+    settings = get_settings()
+    lines = [
+        "# Evaluation results (synthetic)",
+        "",
+        f"Generated {date.today().isoformat()} from {len(runs)} runs in `eval/results/raw/`. "
+        "Every person, employer and duty is invented. Nothing here is a study of real people.",
+        "",
+        "## What was measured",
+        "",
+        "A simulated employee (a model that knows the persona's hidden duties) was asked about "
+        "its job by four methods. A judge model then marked every duty each method found "
+        "against the answer key. **Hidden-duty recall** is the share of hidden duties found. "
+        "**Evidenced recall** counts only duties that the method backs with the employee's "
+        "exact words (rule R1) or the job description. **Unsupported** is the share of found "
+        "duties that match neither the key nor the job description.",
+        "",
+        "## Results by method",
+        "",
+        "| Method | Runs | Hidden-duty recall | Evidenced recall | Duties found | Unsupported |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for arm in ARMS:
+        rs = [r for r in runs if r["arm"] == arm]
+        if not rs:
+            continue
+        unsup = [r["not_supported"] / r["duties_found"] if r["duties_found"] else 0.0 for r in rs]
+        lines.append(
+            f"| {ARM_NAMES[arm]} | {len(rs)} | {mean_range([r['recall'] for r in rs])} | "
+            f"{mean_range([r['recall_evidenced'] for r in rs])} | "
+            f"{statistics.mean(r['duties_found'] for r in rs):.1f} | {mean_range(unsup)} |"
+        )
+    lines += ["", "## Results by persona (hidden-duty recall)", ""]
+    arms_present = [a for a in ARMS if any(r["arm"] == a for r in runs)]
+    lines.append(
+        "| Persona | Hidden duties | " + " | ".join(ARM_NAMES[a] for a in arms_present) + " |"
+    )
+    lines.append("| --- | --- | " + " | ".join("---" for _ in arms_present) + " |")
+    for p in PERSONAS:
+        cells = []
+        for a in arms_present:
+            rs = [r["recall"] for r in runs if r["persona"] == p.id and r["arm"] == a]
+            cells.append(mean_range(rs))
+        if any(c != "n/a" for c in cells):
+            lines.append(
+                f"| {p.name} ({p.language}) | {len(p.hidden)} | " + " | ".join(cells) + " |"
+            )
+    primary = settings.ai_provider
+    lines += [
+        "",
+        "## Models",
+        "",
+        f"Primary provider `{primary}` (Groq model `{settings.groq_model}`), fallback list "
+        f"`{settings.ai_fallback or 'none'}` (Gemini model `{settings.gemini_model}`). The "
+        "simulated employee, the interviewer, the chatbot, the extractor and the judge all "
+        "used the gateway, so either model may have answered any call.",
+        "",
+        "## Limits, stated plainly",
+        "",
+        "- The simulated employee and the judge are models, and they share model families with "
+        "the methods being tested. Results compare methods under one simulation; they do not "
+        "predict how real employees behave.",
+        "- The job-description checklist finds no hidden duty by construction: it copies the "
+        "written description, which is how handover checklists are made today. It is the "
+        "baseline, not a competitor that was tried and lost.",
+        "- Every method's output goes through the same extractor, so differences come from "
+        "the questions asked, not from the extraction.",
+        "- The judge's matches have not all been checked by hand. `matches.md` lists every "
+        "match so a person can check them; the count of corrections is recorded below once "
+        "someone does.",
+        "- Few runs per cell. Read the ranges, not only the means.",
+        "- This does not test the rules engine (cover plans, signing limits, return guard): "
+        "those are deterministic code with unit tests, not something a simulation measures.",
+        "",
+        "Hand-check status: not done yet.",
+        "",
+    ]
+    (OUT / "results.md").write_text("\n".join(lines), encoding="utf-8")
+    match_lines = [
+        "# Matches to hand-check",
+        "",
+        "Mark any wrong match and record the count in results.md.",
+        "",
+    ]
+    for r in runs:
+        match_lines.append(f"## {r['persona']} / {ARM_NAMES[r['arm']]}")
+        match_lines.append("")
+        match_lines.append("| Found duty | Evidence | Label | Key | Reason | Correct? |")
+        match_lines.append("| --- | --- | --- | --- | --- | --- |")
+        for d in r["duties"]:
+            title = str(d["title"]).replace("|", "/")
+            reason = str(d["reason"]).replace("|", "/")
+            match_lines.append(
+                f"| {title} | {d['evidence']} | {d['label']} | {d['key'] or ''} | {reason} | |"
+            )
+        match_lines.append("")
+    (OUT / "matches.md").write_text("\n".join(match_lines), encoding="utf-8")
+    print(f"wrote {OUT / 'results.md'} and {OUT / 'matches.md'}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--personas", default=",".join(p.id for p in PERSONAS))
+    ap.add_argument("--arms", default=",".join(ARMS))
+    ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--extract-every", type=int, default=1)
+    ap.add_argument("--report-only", action="store_true")
+    args = ap.parse_args()
+    (OUT / "raw").mkdir(parents=True, exist_ok=True)
+    if not args.report_only:
+        settings = get_settings().model_copy(update={"ai_record": False})
+        if settings.ai_provider == "replay":
+            raise SystemExit("Set SHETU_AI_PROVIDER to a live provider in apps/api/.env first.")
+        gw = Gateway(build_provider(settings))
+        wanted = set(args.personas.split(","))
+        for p in (p for p in PERSONAS if p.id in wanted):
+            for arm in args.arms.split(","):
+                for run in range(1, args.runs + 1):
+                    path = OUT / "raw" / f"{p.id}-{arm}-{run}.json"
+                    if path.exists():
+                        print(f"skip {path.name} (exists)")
+                        continue
+                    t0 = time.time()
+                    result = run_one(gw, p, arm, args.extract_every)
+                    path.write_text(
+                        json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8"
+                    )
+                    print(
+                        f"{p.id:15} {arm:10} run {run}: recall {result['recall']:.0%}, "
+                        f"found {result['duties_found']}, unsupported {result['not_supported']} "
+                        f"({time.time() - t0:.0f}s)"
+                    )
+    report()
+
+
+if __name__ == "__main__":
+    main()

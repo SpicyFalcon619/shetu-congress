@@ -14,7 +14,10 @@ from dataclasses import dataclass
 
 from shetu_api.models import Leave, Speaker
 
-_WORD = re.compile(r"\w+", re.UNICODE)
+# AI NOTE: plain \w+ breaks Bangla script at every vowel sign and conjunct, so a word like
+# "অক্সিজেন" became "অক", "স", "জ", "ন" and fragments such as "কর" matched unrelated passages.
+# The Bengali block (U+0980 to U+09FF) is added so a Bangla word stays one token.
+_WORD = re.compile(r"[\w" + chr(0x0980) + "-" + chr(0x09FF) + "]+", re.UNICODE)
 # Common words in English and Banglish that carry no meaning for retrieval.
 _STOP = set(
     [

@@ -440,3 +440,12 @@ def test_interview_language_reaches_the_prompt() -> None:
     assert "plain English only" in seen[1]
     assert "Bangla script only" in seen[2]
     assert "Banglish only" in seen[3]
+
+
+def test_retrieval_keeps_bangla_words_whole():
+    from shetu_api.retrieval import _tokens
+
+    # A Bangla word must stay one token; splitting at vowel signs leaves fragments that match
+    # unrelated passages.
+    assert "অক্সিজেন" in _tokens("অক্সিজেন সিলিন্ডার কে অর্ডার করে?")
+    assert all(len(t) > 1 for t in _tokens("অক্সিজেন সিলিন্ডার"))
