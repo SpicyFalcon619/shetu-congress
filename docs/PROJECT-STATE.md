@@ -41,6 +41,8 @@ Judging criteria: Innovation 20, Technical execution 20, Business model and glob
 
 Anyone can take any row. Set a row to `In progress` with your name and the date before you start, and to `Done` when it is finished. Status words: `Not started`, `In progress`, `Done`. Task IDs are stable; never reuse one.
 
+The front-end rows (U1 to U9) wait for the front-end research: see `docs/FRONTEND-BRIEF.md`. Do not restyle screens until `docs/frontend-research.md` exists. Functional fixes and new functional pages are fine.
+
 | ID | Area | Task | Needed by | Status | Claimed by | Notes |
 |---|---|---|---|---|---|---|
 | P1 | Portal | Draft the new problem, solution, AI and rules text for everything built since 20 Nov, and the judge test logins. Write it in this file; the leader enters it | 13 Dec | Not started | | |
@@ -52,7 +54,7 @@ Anyone can take any row. Set a row to `In progress` with your name and the date 
 | D3 | Product | Mandatory-leave mode for banks (BRPD Circular 15) | 12 Dec | Done | Ahmad, 11 Dec | Managers and HR see who has scheduled one block of `SHETU_MANDATORY_LEAVE_DAYS` (default 10) this year; a manager can start a prefilled leave from a row. The number of days is unconfirmed until E3 is done. The page is plain on purpose; the front-end redesign is separate |
 | D4 | Product | "Found while away" feature from the novelty plan; scope still to be agreed | 12 Dec | Not started | | |
 | D5 | Product | Run the interview once on a local model (Ollama, Qwen) and record it | 12 Dec | Not started | | |
-| D6 | Product | A `/docs` page in the app: pitch, architecture, rules, evaluation, status | 13 Dec | Not started | | |
+| D6 | Product | A `/docs` page in the app: pitch, architecture, rules, evaluation, status | 13 Dec | Done | Ahmad, 11 Dec | Public page at `/docs` (no sign-in), linked from the sign-in page. It shows the retrieval measurement and says the interview evaluation is still running: add those numbers when D1 finishes. Keep every claim true |
 | D7 | Product | Merge or close the two open Dependabot pull requests (#15, #17) | 12 Dec | Not started | | |
 | D8 | Product | Measure "Ask the handover" retrieval (BM25) on questions in English, Banglish and Bangla script; if it misses paraphrases or other scripts, try a hybrid with embeddings in memory (no vector database) and report before and after | 13 Dec | In progress | Ahmad, 10 Dec | Measured with `eval/retrieval_eval.py`. Bangla-script tokenizer fixed (out-of-scope questions refused 18 of 18, was 16). Same-word questions hit 100%; paraphrases hit only 10%. Next: try embeddings in memory as a hybrid and keep it only if paraphrase hits rise without breaking refusals |
 | E1 | Evidence | Test the interview in all four language modes and log every failure; this feeds D1 | 10 Dec | In progress | Ahmad, 10 Dec | Done through D1's persona runs in a first pass; a hand test is still welcome |

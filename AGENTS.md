@@ -106,6 +106,7 @@ pnpm exec playwright test       # browser tests: start their own API and web on 
 - **Small changes.** Do what the task asks. If you see something else to fix, write it in the handoff log or fix it in a separate commit.
 - **Write tests for the code you write.** Rules need at least two tests each, including a boundary.
 - **Commits.** Conventional Commits (`feat(api): ...`, `fix(web): ...`, `docs: ...`). The human member is the author, under their own GitHub account and email. Do not add an AI as author or co-author, and do not add "generated with" lines. Never commit under someone else's name.
+- **Front-end redesign.** It is researched first (`docs/FRONTEND-BRIEF.md`). Until `docs/frontend-research.md` exists, do not restyle screens. Functional fixes and new functional pages are fine; keep them plain.
 - **Freeze.** If `docs/DECISIONS.md` records a feature freeze, follow it: after that date only fixes, text, screenshots and documents.
 
 ## Leave a trail for the next person

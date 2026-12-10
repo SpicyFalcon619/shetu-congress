@@ -1,0 +1,240 @@
+import Link from "next/link";
+
+import { ArchLogo } from "@/components/arch-logo";
+
+export const metadata = {
+  title: "How Shetu works",
+  description: "What Shetu does, its rules, how it uses AI, and what it cannot do yet.",
+};
+
+const STAGES = [
+  [
+    "Before leave",
+    "An AI interview in Bangla, English or Banglish builds a Role Map: every duty with its evidence. The employee's exact words, a line of the job description, or a suggestion that stays a question until the employee confirms it.",
+  ],
+  [
+    "Cover plan",
+    "The AI proposes who covers each duty. The rules below decide whether the plan can be approved. The manager or HR approves, and never the person who prepared the plan.",
+  ],
+  [
+    "During leave",
+    "Cover colleagues need no account: each gets a signed link to a phone page with only their own duties and an Ask the handover box. Answers cite their sources, or the question is refused and goes to the manager. Changes are reported in one plain sentence.",
+  ],
+  [
+    "At return",
+    "The employee can ask for a lighter start. Nothing becomes permanent without the employee's agreement, and the leave cannot close until everything fits.",
+  ],
+] as const;
+
+const RULES = [
+  [
+    "R1",
+    "Quote check",
+    'A duty marked "said" must quote words that really appear in the interview; otherwise it becomes a suggestion.',
+  ],
+  ["R2", "Employee confirmation", "Suggested duties count only after the employee confirms them."],
+  ["R3", "Full coverage", "Every confirmed duty has an approved owner for every day of the leave."],
+  ["R4", "Capacity", "No one carries more weekly hours than they said they can spare, checked week by week."],
+  ["R5", "Nothing sent during leave", "Nothing is assigned to the person on leave while they are away."],
+  ["R6", "Every assignment ends", "Temporary assignments end by the return date plus a handback window."],
+  ["R7", "Fresh facts", "Availability answers older than 30 days are asked again before they are used."],
+  [
+    "R8",
+    "Return guard",
+    "A duty that stays with a colleague without the employee's agreement blocks the leave from closing.",
+  ],
+  [
+    "R9",
+    "Approval",
+    "Only the leave's manager or HR approves, and every approval is written to the audit log.",
+  ],
+  [
+    "R10",
+    "Signing authority",
+    "A duty that needs a signature goes only to someone allowed to sign that amount.",
+  ],
+  [
+    "R11",
+    "Return fit",
+    "At return the employee may ask for a lighter start; what comes back on day one must fit.",
+  ],
+  ["R12", "Maker and checker", "The person who prepared a cover plan cannot approve it."],
+] as const;
+
+const RETRIEVAL = [
+  ["Same words as the duty", "100%", "100%"],
+  ["Question in the employee's own language or script", "100%", "100%"],
+  ["Reworded question, no shared keyword", "10%", "70%"],
+] as const;
+
+const LIMITS = [
+  "A prototype ready for a pilot, not a production service. All data is synthetic and every screen says so.",
+  "Every demo account shares one password. A real deployment signs people in through the organization's identity provider; that is not built yet.",
+  "Messages to cover colleagues are shown, not emailed.",
+  "Hosting and the main AI models run on free plans with small limits. A local model is supported and has been run, but it is weaker, especially in Bangla.",
+  "No real organization has used it yet. Interviews with HR staff and people who returned from leave are planned.",
+];
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-12">
+      <h2 className="text-xl font-semibold tracking-[-0.01em]">{title}</h2>
+      <div className="mt-3 grid gap-3 text-[15px] leading-relaxed text-ink-2">{children}</div>
+    </section>
+  );
+}
+
+/**
+ * Public page: what Shetu is, its rules, how AI is used, and what it cannot do yet.
+ * AI NOTE: keep every claim true. If a feature changes, change this page in the same push.
+ * Plain on purpose; the front-end redesign (docs/FRONTEND-BRIEF.md) may restyle it.
+ */
+export default function DocsPage() {
+  return (
+    <div className="min-h-dvh bg-background">
+      <header className="border-b border-line">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-4">
+          <Link href="/sign-in" className="flex items-center gap-2.5">
+            <ArchLogo className="h-6 w-auto" />
+            <span className="text-lg font-semibold">Shetu</span>
+          </Link>
+          <Link href="/sign-in" className="text-[13px] font-semibold text-crimson-ink">
+            Sign in to the demo
+          </Link>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-3xl px-5 pt-10 pb-20">
+        <h1 className="text-[34px] leading-tight font-semibold tracking-[-0.03em] text-balance">
+          Shetu keeps a job safe while its owner is on leave
+        </h1>
+        <p className="mt-4 text-[17px] leading-relaxed text-ink-2">
+          It was built for maternity leave and works for any planned leave of two weeks or more. It never asks
+          why someone is away: there is no field for the reason. The core idea is that the AI proposes, rules
+          written as code check, and people decide.
+        </p>
+
+        <Section title="How a leave runs">
+          <dl className="grid gap-4">
+            {STAGES.map(([name, text]) => (
+              <div key={name}>
+                <dt className="font-semibold text-foreground">{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section title="The rules">
+          <p>
+            Every rule is a plain function with tests. The model never decides any of them: dates, hours,
+            capacity and approvals are computed by code.
+          </p>
+          <div className="overflow-x-auto rounded-xl border bg-card">
+            <table className="w-full min-w-[36rem] text-[13px]">
+              <tbody className="divide-y divide-line">
+                {RULES.map(([id, name, text]) => (
+                  <tr key={id}>
+                    <td className="px-4 py-2.5 font-semibold whitespace-nowrap text-foreground">{id}</td>
+                    <td className="px-2 py-2.5 font-semibold whitespace-nowrap text-foreground">{name}</td>
+                    <td className="px-4 py-2.5 text-ink-2">{text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+
+        <Section title="How AI is used">
+          <ul className="grid list-disc gap-2 pl-5">
+            <li>
+              Two roles, coordinated by code: an interviewer (asks one question at a time, then extracts
+              duties) and a planner (proposes cover, parses a reported change, explains the return). Every
+              reply is checked against a typed schema before it is used.
+            </li>
+            <li>
+              Every model call goes through one gateway. Groq (Qwen) is tried first with Gemini as a fallback;
+              OpenRouter and a local model running on the organization&rsquo;s own machine are supported too.
+            </li>
+            <li>
+              Ask the handover retrieves passages from that leave&rsquo;s own sources with keyword search and
+              answers only from them, citing each one. When nothing fits it refuses and tells the manager.
+            </li>
+            <li>The AI never approves anything, and it never scores or ranks a person.</li>
+          </ul>
+        </Section>
+
+        <Section title="What we have measured">
+          <p>
+            Retrieval for Ask the handover, on 30 hand-written questions over synthetic duties (10 per kind of
+            question, plus 18 questions about things not in the leave, which must be refused). Measured on 10
+            Dec 2026. The embeddings column is a test with a local model and is not in the product yet; its
+            threshold was chosen on the same small set, so read it as an indication.
+          </p>
+          <div className="overflow-x-auto rounded-xl border bg-card">
+            <table className="w-full min-w-[34rem] text-[13px]">
+              <thead>
+                <tr className="border-b border-line text-left text-muted-foreground">
+                  <th className="px-4 py-2.5 font-semibold">Question</th>
+                  <th className="px-4 py-2.5 font-semibold">Keyword search (in the product)</th>
+                  <th className="px-4 py-2.5 font-semibold">Embeddings (tested)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {RETRIEVAL.map(([kind, bm25, dense]) => (
+                  <tr key={kind}>
+                    <td className="px-4 py-2.5 text-foreground">{kind}</td>
+                    <td className="px-4 py-2.5">{bm25}</td>
+                    <td className="px-4 py-2.5">{dense}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <td className="px-4 py-2.5 text-foreground">Out-of-scope questions refused</td>
+                  <td className="px-4 py-2.5">18 of 18</td>
+                  <td className="px-4 py-2.5">18 of 18</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The interview evaluation compares a job-description checklist, a fixed form, a general chatbot and
+            the Shetu interview on five invented employees with hidden duties. It is still running; the
+            method, the raw runs and the limits are in the repository&rsquo;s <code>apps/api/eval</code>{" "}
+            folder, and the numbers will be published here when the runs are complete.
+          </p>
+        </Section>
+
+        <Section title="What it cannot do yet">
+          <ul className="grid list-disc gap-2 pl-5">
+            {LIMITS.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title="Links">
+          <ul className="grid list-disc gap-2 pl-5">
+            <li>
+              <a
+                className="underline underline-offset-2"
+                href="https://github.com/SpicyFalcon619/shetu-congress"
+              >
+                Source code and documentation
+              </a>
+            </li>
+            <li>
+              <a className="underline underline-offset-2" href="https://youtu.be/XpyHd9gYYn0">
+                The three-minute video
+              </a>
+            </li>
+            <li>
+              <a className="underline underline-offset-2" href="https://shetu-api.onrender.com/docs">
+                The API reference
+              </a>
+            </li>
+          </ul>
+        </Section>
+      </main>
+    </div>
+  );
+}

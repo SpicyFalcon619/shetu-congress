@@ -177,3 +177,12 @@ test("mandatory leave: HR sees who has scheduled it, a manager can start a leave
   await expect(mgrPage).toHaveURL(/\/leaves\/new\?employee=.+&days=10/);
   await mgr.close();
 });
+
+test("the docs page is public and lists every rule", async ({ page }) => {
+  await page.goto("/docs"); // not signed in
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("keeps a job safe");
+  for (const id of ["R1", "R9", "R10", "R12"]) {
+    await expect(page.getByRole("cell", { name: id, exact: true })).toBeVisible();
+  }
+  await expect(page.getByText("The AI never approves anything")).toBeVisible();
+});

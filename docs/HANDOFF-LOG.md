@@ -74,3 +74,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** None known.
 - **Next person, start here:** If E3 shows working days or a different figure, change `mandatory_leave_days` or add a working-days option in `compliance.py`, keep the tests green, and update the README row.
 - **Setup to refresh:** `pnpm install` is not needed; regenerate nothing. If your local database is old, delete `apps/api/shetu.db`.
+
+### 2026-12-11: Ahmad Maruf Hossain : public docs page (D6) and the front-end brief
+
+- **Did:** `/docs` is a public page (no sign-in) with the stages, rules R1 to R12, how AI is used, the retrieval measurement, and an honest "what it cannot do yet"; linked from the sign-in page; one browser test. Wrote `docs/FRONTEND-BRIEF.md`: every screen, persona, rule and constraint, what is coming, known problems, and the research questions, for the front-end redesign.
+- **Left unfinished:** The interview evaluation numbers are not on the page yet (D1 still running). The front-end research itself (`docs/frontend-research.md`) is not written; U1 to U9 wait for it.
+- **Stubbed or fake:** Nothing. The embeddings column on `/docs` is labelled as a test, not a product feature.
+- **Broken or risky:** None known. If a feature changes, `/docs` must change in the same push.
+- **Next person, start here:** The front-end owner: read `docs/FRONTEND-BRIEF.md`, research, write `docs/frontend-research.md`. Everyone else: when D1 finishes, add its table to `/docs`.
+- **Setup to refresh:** none.

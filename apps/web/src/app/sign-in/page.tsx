@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
@@ -175,6 +176,11 @@ function SignIn() {
           </Command>
           <p className="mt-4 text-center text-2xs text-muted-foreground">
             Synthetic demo data. Every person and organization here is invented.
+          </p>
+          <p className="mt-2 text-center text-2xs">
+            <Link href="/docs" className="font-semibold text-crimson-ink underline-offset-2 hover:underline">
+              How Shetu works, and what it cannot do yet
+            </Link>
           </p>
         </div>
       </main>
