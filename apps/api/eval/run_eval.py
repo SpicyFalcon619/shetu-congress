@@ -193,30 +193,47 @@ def run_checklist(p: Persona) -> tuple[Turns, list[ExtractedDuty]]:
     return [], duties
 
 
-def judge(gw: Gateway, p: Persona, duties: list[ExtractedDuty]) -> dict[int, Verdict]:
-    if not duties:
-        return {}
+def judge(
+    gw: Gateway, p: Persona, duties: list[ExtractedDuty], indices: list[int] | None = None
+) -> dict[int, Verdict]:
+    """Mark found duties against the key, five at a time. A model sometimes answers for only
+    some of the duties, so anything missing is asked again (up to three rounds)."""
     key = "\n".join(f"- {h.key}: {h.title}. {h.fact}" for h in p.hidden)
-    found = "\n".join(
-        f"[{i}] {d.title} | {d.detail} | quote: {d.quote or 'none'}" for i, d in enumerate(duties)
-    )
     system = (
         "You mark the output of a duty-finding method against an answer key. For every found "
         "duty (by its index) give exactly one label: hidden = it describes the same piece of "
-        "work as one key item (give that key); job_description = it restates a line of the "
-        "written job description; not_supported = neither. The same topic is not enough: it "
-        "must be the same responsibility. If a found duty covers several key items, give its "
-        "best match. Be strict. Return one verdict for every index."
+        "work as one key item (give that key's name in the key field); job_description = it "
+        "restates a line of the written job description; not_supported = neither. The same "
+        "topic is not enough: it must be the same responsibility. If a found duty covers "
+        "several key items, give its best match. Be strict. Return one verdict for every "
+        "index you are given."
     )
-    body = (
-        f"WRITTEN JOB DESCRIPTION:\n{p.job_description}\n\nANSWER KEY (hidden duties):\n{key}\n\n"
-        f"FOUND DUTIES:\n{found}"
-    )
-    result = retry(
-        lambda: gw.run(task="eval_judge", system=system, prompt=body, schema=Judgement),
-        "judge",
-    )
-    return {v.index: v for v in result.verdicts}
+    verdicts: dict[int, Verdict] = {}
+    todo = list(range(len(duties))) if indices is None else list(indices)
+    for _ in range(3):
+        todo = [i for i in todo if i not in verdicts]
+        for start in range(0, len(todo), 5):
+            batch = todo[start : start + 5]
+            found = "\n".join(
+                f"[{i}] {duties[i].title} | {duties[i].detail} | quote: {duties[i].quote or 'none'}"
+                for i in batch
+            )
+            body = (
+                f"WRITTEN JOB DESCRIPTION:\n{p.job_description}\n\n"
+                f"ANSWER KEY (hidden duties):\n{key}\n\nFOUND DUTIES:\n{found}"
+            )
+            result = retry(
+                lambda body=body: gw.run(
+                    task="eval_judge", system=system, prompt=body, schema=Judgement
+                ),
+                "judge",
+            )
+            for v in result.verdicts:
+                if v.index in batch:
+                    verdicts[v.index] = v
+        if all(i in verdicts for i in todo):
+            break
+    return verdicts
 
 
 def resolve_key(key: str | None, reason: str, valid_keys: set[str]) -> str | None:
@@ -399,6 +416,34 @@ def report() -> None:
     print(f"wrote {OUT / 'results.md'} and {OUT / 'matches.md'}")
 
 
+def rejudge(gw: Gateway) -> None:
+    """Ask the judge again about stored duties that never got a verdict (empty reason)."""
+    by_id = {p.id: p for p in PERSONAS}
+    for f in sorted((OUT / "raw").glob("*.json")):
+        r = json.loads(f.read_text(encoding="utf-8"))
+        if r["arm"] == "checklist":
+            continue
+        missing = [i for i, d in enumerate(r["duties"]) if not d.get("reason")]
+        if not missing:
+            continue
+        duties = [
+            ExtractedDuty(
+                title=d["title"],
+                detail=d["detail"] or "",
+                frequency="ad_hoc",
+                hours_per_week=0,
+                evidence="suggested",
+                quote=d["quote"],
+            )
+            for d in r["duties"]
+        ]
+        verdicts = judge(gw, by_id[r["persona"]], duties, missing)
+        for i, v in verdicts.items():
+            r["duties"][i].update(label=v.label, key=v.key, reason=v.reason)
+        f.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"re-judged {len(verdicts)} of {len(missing)} duties in {f.name}")
+
+
 def rescore() -> None:
     """Recompute the numbers in existing raw files from their stored judge labels."""
     by_id = {p.id: p for p in PERSONAS}
@@ -438,8 +483,15 @@ def main() -> None:
     ap.add_argument("--extract-every", type=int, default=1)
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--rescore", action="store_true", help="recompute numbers from stored labels")
+    ap.add_argument(
+        "--rejudge", action="store_true", help="ask the judge again where a verdict is missing"
+    )
     args = ap.parse_args()
     (OUT / "raw").mkdir(parents=True, exist_ok=True)
+    if args.rejudge:
+        settings = get_settings().model_copy(update={"ai_record": False})
+        rejudge(Gateway(build_provider(settings)))
+        args.rescore = True
     if args.rescore:
         rescore()
         args.report_only = True
