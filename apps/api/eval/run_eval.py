@@ -35,11 +35,13 @@ Turns = list[tuple[str, str]]
 
 QUESTIONS = 12  # the same number the app asks (MAX_QUESTIONS in services.py)
 ARMS = ("checklist", "form", "chatbot", "shetu")
+ALL_ARMS = (*ARMS, "shetu_local")  # shetu_local is run on request, never by default
 ARM_NAMES = {
     "checklist": "Job-description checklist",
     "form": "Fixed form, 8 generic questions",
     "chatbot": "General chatbot, 6 turns",
     "shetu": "Shetu interview, 12 questions",
+    "shetu_local": "Shetu interview on a local model (interviewer and extractor)",
 }
 OUT = Path(__file__).parent / "results"
 
@@ -78,13 +80,14 @@ class Judgement(BaseModel):
 
 
 def retry[T](fn: Callable[[], T], what: str) -> T:
-    """Model calls fail now and then (rate limits, bad JSON). Try again a few times."""
-    for attempt in range(1, 5):
+    """Model calls fail now and then (rate limits, bad JSON). Wait and try again, patiently:
+    free tiers answer 429 for a minute or more."""
+    for attempt in range(1, 9):
         try:
             return fn()
         except AIError as exc:
             print(f"    retry {attempt} for {what}: {str(exc)[:90]}")
-            time.sleep(6 * attempt)
+            time.sleep(min(15 * attempt, 120))
     return fn()
 
 
@@ -155,13 +158,18 @@ def run_chatbot(gw: Gateway, p: Persona) -> tuple[Turns, list[ExtractedDuty]]:
     return turns, extract(gw, p, turns)
 
 
-def run_shetu(gw: Gateway, p: Persona, extract_every: int) -> tuple[Turns, list[ExtractedDuty]]:
+def run_shetu(
+    gw: Gateway, p: Persona, extract_every: int, agent_gw: Gateway | None = None
+) -> tuple[Turns, list[ExtractedDuty]]:
+    """The interview as the app runs it. `agent_gw` serves the interviewer and the extractor
+    (the product's own AI); `gw` plays the simulated employee. They differ only in the local run."""
+    agent = agent_gw or gw
     turns: Turns = []
     found: list[ExtractedDuty] = []
     for i in range(QUESTIONS):
         q = retry(
             lambda found=found: tasks.next_question(
-                gw,
+                agent,
                 job_description=p.job_description,
                 turns=turns,
                 duty_titles=[d.title for d in found],
@@ -172,7 +180,7 @@ def run_shetu(gw: Gateway, p: Persona, extract_every: int) -> tuple[Turns, list[
         turns.append(("shetu", q.question))
         turns.append(("employee", sim_answer(gw, p, turns)))
         if (i + 1) % extract_every == 0 or i == QUESTIONS - 1:
-            found = extract(gw, p, turns)
+            found = extract(agent, p, turns)
     return turns, found
 
 
@@ -291,13 +299,17 @@ def score(
     }
 
 
-def run_one(gw: Gateway, p: Persona, arm: str, extract_every: int) -> dict[str, object]:
+def run_one(
+    gw: Gateway, p: Persona, arm: str, extract_every: int, local_gw: Gateway | None = None
+) -> dict[str, object]:
     if arm == "checklist":
         turns, duties = run_checklist(p)
     elif arm == "form":
         turns, duties = run_form(gw, p)
     elif arm == "chatbot":
         turns, duties = run_chatbot(gw, p)
+    elif arm == "shetu_local":
+        turns, duties = run_shetu(gw, p, extract_every, local_gw)
     else:
         turns, duties = run_shetu(gw, p, extract_every)
     return score(gw, p, arm, turns, duties)
@@ -338,7 +350,7 @@ def report() -> None:
         "| Method | Runs | Hidden-duty recall | Evidenced recall | Duties found | Unsupported |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
-    for arm in ARMS:
+    for arm in ALL_ARMS:
         rs = [r for r in runs if r["arm"] == arm]
         if not rs:
             continue
@@ -349,7 +361,7 @@ def report() -> None:
             f"{statistics.mean(r['duties_found'] for r in rs):.1f} | {mean_range(unsup)} |"
         )
     lines += ["", "## Results by persona (hidden-duty recall)", ""]
-    arms_present = [a for a in ARMS if any(r["arm"] == a for r in runs)]
+    arms_present = [a for a in ALL_ARMS if any(r["arm"] == a for r in runs)]
     lines.append(
         "| Persona | Hidden duties | " + " | ".join(ARM_NAMES[a] for a in arms_present) + " |"
     )
@@ -500,6 +512,10 @@ def main() -> None:
         if settings.ai_provider == "replay":
             raise SystemExit("Set SHETU_AI_PROVIDER to a live provider in apps/api/.env first.")
         gw = Gateway(build_provider(settings))
+        local_gw = None
+        if "shetu_local" in args.arms.split(","):
+            local_settings = settings.model_copy(update={"ai_provider": "local", "ai_fallback": ""})
+            local_gw = Gateway(build_provider(local_settings))
         wanted = set(args.personas.split(","))
         for p in (p for p in PERSONAS if p.id in wanted):
             for arm in args.arms.split(","):
@@ -509,7 +525,7 @@ def main() -> None:
                         print(f"skip {path.name} (exists)")
                         continue
                     t0 = time.time()
-                    result = run_one(gw, p, arm, args.extract_every)
+                    result = run_one(gw, p, arm, args.extract_every, local_gw)
                     path.write_text(
                         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8"
                     )

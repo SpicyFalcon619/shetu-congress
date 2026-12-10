@@ -1,0 +1,7 @@
+# Local model for Shetu. Ollama's default context is 4096 tokens, which is too small for the
+# interviewer's prompt plus a 12-turn transcript. Create it with:
+#   ollama create shetu-qwen3-4b -f apps/api/ollama/Modelfile
+# then set SHETU_LOCAL_MODEL=shetu-qwen3-4b
+FROM qwen3:4b
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.3

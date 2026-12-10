@@ -8,12 +8,16 @@ the persona's language. Questions are hand-written in three kinds:
   paraphrase English with different words for the same thing (no shared keyword)
 Unanswerable questions must return nothing (the product then refuses and tells the manager).
 
-Run from apps/api:  uv run python -m eval.retrieval_eval
+Run from apps/api:  uv run python -m eval.retrieval_eval   (add --embeddings with Ollama and bge-m3 running)
 AI NOTE: the same questions are re-run against each variant, so numbers compare like with like.
 Synthetic data only.
 """
 
+import json
+import math
 import re
+import sys
+import urllib.request
 from collections import defaultdict
 from collections.abc import Callable
 from types import SimpleNamespace
@@ -185,6 +189,72 @@ def evaluate(
     return out
 
 
+EMBED_URL = "http://localhost:11434/api/embed"
+EMBED_MODEL = "bge-m3"
+_cache: dict[str, list[float]] = {}
+
+
+def embed(texts: list[str]) -> list[list[float]]:
+    """Embeddings from a local Ollama server (no key, nothing leaves the machine)."""
+    missing = [t for t in dict.fromkeys(texts) if t not in _cache]
+    if missing:
+        req = urllib.request.Request(
+            EMBED_URL,
+            data=json.dumps({"model": EMBED_MODEL, "input": missing}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            vectors = json.load(resp)["embeddings"]
+        _cache.update(zip(missing, vectors, strict=True))
+    return [_cache[t] for t in texts]
+
+
+def cosine(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
+
+
+def dense_ranking(leave: SimpleNamespace, question: str) -> list[tuple[float, retrieval.Passage]]:
+    sources = retrieval.passages_for(leave)  # type: ignore[arg-type]
+    vectors = embed([f"{label}. {text}" for _, label, text in sources] + [question])
+    q = vectors[-1]
+    scored = [
+        (cosine(q, v), retrieval.Passage(ref="", kind=k, label=label, text=text))
+        for v, (k, label, text) in zip(vectors, sources, strict=False)
+    ]
+    return sorted(scored, key=lambda x: x[0], reverse=True)
+
+
+def make_dense(tau: float) -> Callable[[SimpleNamespace, str, int], list[retrieval.Passage]]:
+    def search(leave: SimpleNamespace, q: str, k: int) -> list[retrieval.Passage]:
+        return [p for score, p in dense_ranking(leave, q)[:k] if score >= tau]
+
+    return search
+
+
+def make_hybrid(tau: float) -> Callable[[SimpleNamespace, str, int], list[retrieval.Passage]]:
+    """BM25 and embeddings fused by reciprocal rank. A passage must be a keyword hit or have
+    cosine above tau, so a question about nothing in the leave still gets a refusal."""
+
+    def search(leave: SimpleNamespace, q: str, k: int) -> list[retrieval.Passage]:
+        dense = dense_ranking(leave, q)
+        keyword = retrieval.search(leave, q, 50)  # type: ignore[arg-type]
+        keyword_labels = [p.label for p in keyword]
+        fused: dict[str, float] = defaultdict(float)
+        for rank, (_, p) in enumerate(dense):
+            fused[p.label] += 1 / (60 + rank)
+        for rank, label in enumerate(keyword_labels):
+            fused[label] += 1 / (60 + rank)
+        allowed = {p.label for score, p in dense if score >= tau} | set(keyword_labels)
+        by_label = {p.label: p for _, p in dense}
+        order = sorted(
+            (lbl for lbl in fused if lbl in allowed), key=lambda x: fused[x], reverse=True
+        )
+        return [by_label[lbl] for lbl in order[:k]]
+
+    return search
+
+
 def main() -> None:
     def bm25(leave: SimpleNamespace, q: str, k: int) -> list[retrieval.Passage]:
         return retrieval.search(leave, q, k)  # type: ignore[arg-type]
@@ -194,6 +264,11 @@ def main() -> None:
     evaluate("BM25 as it was (tokenizer splits Bangla script at vowel signs)", bm25)
     retrieval._WORD = current_word
     evaluate("BM25 now (the code in retrieval.py)", bm25)
+    if "--embeddings" in sys.argv:
+        for tau in (0.45, 0.5, 0.55, 0.6):
+            evaluate(f"Embeddings only ({EMBED_MODEL}), cosine at least {tau}", make_dense(tau))
+        for tau in (0.45, 0.5, 0.55, 0.6):
+            evaluate(f"Hybrid: BM25 + embeddings, cosine at least {tau}", make_hybrid(tau))
 
 
 if __name__ == "__main__":

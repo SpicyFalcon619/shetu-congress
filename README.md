@@ -359,9 +359,10 @@ Never commit `.env` files. They are listed in `.gitignore`.
 ```bash
 # Windows: winget install Ollama.Ollama   ·   macOS: brew install ollama
 ollama pull qwen3:4b
+ollama create shetu-qwen3-4b -f apps/api/ollama/Modelfile   # an 8k context window
 ```
 
-Then set `SHETU_AI_PROVIDER=local` and restart the API. A 3 to 4 billion parameter model runs on a laptop GPU with 6 GB of memory. Larger models (7B to 14B) give better Bangla and are the intended choice for an organization's own server. The same setting works with LM Studio, llama.cpp's server or vLLM by changing `SHETU_LOCAL_BASE_URL`.
+Then set `SHETU_AI_PROVIDER=local` and `SHETU_LOCAL_MODEL=shetu-qwen3-4b` and restart the API. The gateway tells Ollama not to "think" out loud (`reasoning_effort: none`): with thinking on, a 4B model needed minutes per reply on a laptop GPU, and with it off a question or an extraction takes about 3 seconds. A 3 to 4 billion parameter model runs on a laptop GPU with 6 GB of memory. Larger models (7B to 14B) give better Bangla and are the intended choice for an organization's own server. The same setting works with LM Studio, llama.cpp's server or vLLM by changing `SHETU_LOCAL_BASE_URL`.
 
 ---
 

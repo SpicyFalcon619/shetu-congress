@@ -114,6 +114,9 @@ class OpenAICompatibleProvider:
         self._client = OpenAI(base_url=base_url, api_key=api_key, timeout=120)
         self._model = model
         self._schema_mode = True
+        # AI NOTE: Qwen3 models "think" at length before answering, which makes a 4B model on a
+        # laptop take minutes per reply. Ollama turns that off with reasoning_effort "none".
+        self._extra: dict[str, Any] = {"reasoning_effort": "none"} if name == "local" else {}
 
     def generate(self, *, task: str, system: str, prompt: str, schema: type[T]) -> T:
         json_schema = schema.model_json_schema()
@@ -146,6 +149,7 @@ class OpenAICompatibleProvider:
                             "json_schema": {"name": task, "schema": json_schema},
                         },
                     ),
+                    extra_body=self._extra,
                 )
                 return response.choices[0].message.content or ""
             except BadRequestError:
@@ -156,6 +160,7 @@ class OpenAICompatibleProvider:
             messages=cast(Any, messages),
             temperature=0.3,
             response_format={"type": "json_object"},
+            extra_body=self._extra,
         )
         return response.choices[0].message.content or ""
 
