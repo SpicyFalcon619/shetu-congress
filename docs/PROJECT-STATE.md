@@ -2,7 +2,7 @@
 
 The first file every person and every AI assistant reads. If it disagrees with the code or with `origin/main`, the code wins: fix this file.
 
-Last updated: 2026-12-08 (Ahmad Maruf Hossain, with an AI assistant).
+Last updated: 2026-12-08 (Ahmad Maruf Hossain).
 
 A readable copy of this status for the team lives in the team's shared document. This file is the source of truth for AI assistants; when you change a task here, tell the member so the shared document can follow.
 
@@ -47,15 +47,15 @@ Anyone can take any row. Set a row to `In progress` with your name and the date 
 | P2 | Portal | Correct what is now untrue: "RAG not used" (we use BM25 keyword retrieval, no vector database) and "rules R1 to R9" (now R1 to R11) | 13 Dec | Not started | | |
 | P3 | Portal | Decide which empty technology boxes are honestly true now (see open questions) | 13 Dec | Not started | | |
 | P4 | Portal | Each member writes one honest line about their own contribution, for the team roles. The member working from Austria also adds what they did across borders (the NRB collaboration point) | 12 Dec | Not started | | |
-| D1 | Product | Evaluation: run 5 synthetic personas through Shetu, a fixed form, a plain checklist and a general chatbot; publish the table labelled synthetic. Harness in `apps/api/eval/` | 11 Dec | In progress | Ahmad (with Claude), 10 Dec | Harness first, then runs; see the handoff log |
-| D2 | Product | Maker-checker approval (R12): the person who proposes the cover cannot also approve it | 10 Dec | Done | Ahmad (with Claude), 10 Dec | The maker is whoever last proposed the plan or changed an assignment. The manager or HR may approve, never the maker. Seeded: Rafiq prepared Mahmud's plan, so Farzana (HR) approves it. HR cannot propose yet |
+| D1 | Product | Evaluation: run 5 synthetic personas through Shetu, a fixed form, a plain checklist and a general chatbot; publish the table labelled synthetic. Harness in `apps/api/eval/` | 11 Dec | In progress | Ahmad, 10 Dec | Harness first, then runs; see the handoff log |
+| D2 | Product | Maker-checker approval (R12): the person who proposes the cover cannot also approve it | 10 Dec | Done | Ahmad, 10 Dec | The maker is whoever last proposed the plan or changed an assignment. The manager or HR may approve, never the maker. Seeded: Rafiq prepared Mahmud's plan, so Farzana (HR) approves it. HR cannot propose yet |
 | D3 | Product | Mandatory-leave mode for banks (BRPD Circular 15) | 12 Dec | Not started | | |
 | D4 | Product | "Found while away" feature from the novelty plan; scope still to be agreed | 12 Dec | Not started | | |
 | D5 | Product | Run the interview once on a local model (Ollama, Qwen) and record it | 12 Dec | Not started | | |
 | D6 | Product | A `/docs` page in the app: pitch, architecture, rules, evaluation, status | 13 Dec | Not started | | |
 | D7 | Product | Merge or close the two open Dependabot pull requests (#15, #17) | 12 Dec | Not started | | |
-| D8 | Product | Measure "Ask the handover" retrieval (BM25) on questions in English, Banglish and Bangla script; if it misses paraphrases or other scripts, try a hybrid with embeddings in memory (no vector database) and report before and after | 13 Dec | In progress | Ahmad (with Claude), 10 Dec | Measured with `eval/retrieval_eval.py`. Bangla-script tokenizer fixed (out-of-scope questions refused 18 of 18, was 16). Same-word questions hit 100%; paraphrases hit only 10%. Next: try embeddings in memory as a hybrid and keep it only if paraphrase hits rise without breaking refusals |
-| E1 | Evidence | Test the interview in all four language modes and log every failure; this feeds D1 | 10 Dec | In progress | Ahmad (with Claude), 10 Dec | Done through D1's persona runs in a first pass; a hand test is still welcome |
+| D8 | Product | Measure "Ask the handover" retrieval (BM25) on questions in English, Banglish and Bangla script; if it misses paraphrases or other scripts, try a hybrid with embeddings in memory (no vector database) and report before and after | 13 Dec | In progress | Ahmad, 10 Dec | Measured with `eval/retrieval_eval.py`. Bangla-script tokenizer fixed (out-of-scope questions refused 18 of 18, was 16). Same-word questions hit 100%; paraphrases hit only 10%. Next: try embeddings in memory as a hybrid and keep it only if paraphrase hits rise without breaking refusals |
+| E1 | Evidence | Test the interview in all four language modes and log every failure; this feeds D1 | 10 Dec | In progress | Ahmad, 10 Dec | Done through D1's persona runs in a first pass; a hand test is still welcome |
 | E2 | Evidence | 5 to 8 interviews (HR, managers, people who returned from leave) with consent, no names and no medical details; make one product change because of them | 14 Dec | Not started | | |
 | E3 | Evidence | Confirm the 10-day figure in BRPD Circular 15 from the Bangla PDF before we quote it | 11 Dec | Not started | | |
 | U1 | Front end | Empty states: show the next step, or let the panels shrink (new leave before the interview) | 12 Dec | Not started | | |
