@@ -2,8 +2,8 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 
 import { PersonSelect } from "@/components/person-select";
 import { Button, Empty, ErrorNote, PageHeader, Panel, PanelHeader } from "@/components/shared";
@@ -23,13 +23,19 @@ function weeksBetween(start: string, end: string) {
 }
 
 /** A manager starts a leave. Only who, when, and the job description: never why. */
-export default function NewLeavePage() {
+function NewLeave() {
   const { me, people, ready } = usePersona();
   const router = useRouter();
+  // /leaves/new?employee=<id>&days=<n> pre-fills the form, for example from the mandatory
+  // leave page. Never a reason: only who and how long.
+  const params = useSearchParams();
+  const prefillDays = Number(params.get("days"));
   const qc = useQueryClient();
-  const [employee, setEmployee] = useState<string | null>(null);
+  const [employee, setEmployee] = useState<string | null>(params.get("employee"));
   const [start, setStart] = useState(isoIn(28));
-  const [end, setEnd] = useState(isoIn(28 + 7 * 12 - 1));
+  const [end, setEnd] = useState(
+    isoIn(28 + (prefillDays >= 7 && prefillDays <= 730 ? prefillDays : 7 * 12) - 1),
+  );
   const [jd, setJd] = useState("");
 
   const create = useMutation({
@@ -146,5 +152,13 @@ export default function NewLeavePage() {
         </form>
       </Panel>
     </div>
+  );
+}
+
+export default function NewLeavePage() {
+  return (
+    <Suspense>
+      <NewLeave />
+    </Suspense>
   );
 }

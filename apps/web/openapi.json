@@ -370,6 +370,72 @@
     }
    }
   },
+  "/api/v1/compliance/mandatory-leave": {
+   "get": {
+    "tags": [
+     "Compliance"
+    ],
+    "summary": "Mandatory Leave",
+    "description": "Who has scheduled the year's mandatory leave. Counts days only; no reason is ever known.",
+    "operationId": "mandatory_leave_api_v1_compliance_mandatory_leave_get",
+    "parameters": [
+     {
+      "name": "year",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Year"
+      }
+     },
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MandatoryLeaveReport"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/leaves/{leave_id}/interview/start": {
    "post": {
     "tags": [
@@ -2876,6 +2942,123 @@
      "status"
     ],
     "title": "LeaveSummary"
+   },
+   "MandatoryLeaveReport": {
+    "properties": {
+     "year": {
+      "type": "integer",
+      "title": "Year"
+     },
+     "required_days": {
+      "type": "integer",
+      "title": "Required Days"
+     },
+     "scheduled": {
+      "type": "integer",
+      "title": "Scheduled"
+     },
+     "short": {
+      "type": "integer",
+      "title": "Short"
+     },
+     "missing": {
+      "type": "integer",
+      "title": "Missing"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/MandatoryLeaveRow"
+      },
+      "type": "array",
+      "title": "Rows"
+     }
+    },
+    "type": "object",
+    "required": [
+     "year",
+     "required_days",
+     "scheduled",
+     "short",
+     "missing",
+     "rows"
+    ],
+    "title": "MandatoryLeaveReport",
+    "description": "Who has scheduled the year's mandatory leave. Never says why anyone is away."
+   },
+   "MandatoryLeaveRow": {
+    "properties": {
+     "person": {
+      "$ref": "#/components/schemas/PersonOut"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "scheduled",
+       "short",
+       "missing"
+      ],
+      "title": "Status"
+     },
+     "days": {
+      "type": "integer",
+      "title": "Days"
+     },
+     "leave_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Leave Id"
+     },
+     "starts_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Starts On"
+     },
+     "ends_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ends On"
+     },
+     "plan": {
+      "type": "string",
+      "enum": [
+       "none",
+       "proposed",
+       "approved"
+      ],
+      "title": "Plan"
+     }
+    },
+    "type": "object",
+    "required": [
+     "person",
+     "status",
+     "days",
+     "leave_id",
+     "starts_on",
+     "ends_on",
+     "plan"
+    ],
+    "title": "MandatoryLeaveRow"
    },
    "OutboxMessage": {
     "properties": {

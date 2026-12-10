@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarRange, LayoutDashboard, ScrollText, ShieldCheck, Users } from "lucide-react";
+import { CalendarRange, ClipboardCheck, LayoutDashboard, ScrollText, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
@@ -24,10 +24,11 @@ import { usePersona } from "@/lib/persona";
 import { AccountSwitcher } from "./account-switcher";
 import { AppBadge } from "./arch-logo";
 
-const NAV = [
+const NAV: { href: string; label: string; icon: typeof Users; roles?: string[] }[] = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/leaves", label: "Leaves", icon: CalendarRange },
   { href: "/people", label: "People", icon: Users },
+  { href: "/compliance", label: "Mandatory leave", icon: ClipboardCheck, roles: ["manager", "hr"] },
   { href: "/audit", label: "Audit log", icon: ScrollText },
 ];
 
@@ -37,9 +38,10 @@ function isActive(pathname: string | null, href: string) {
 }
 
 function Nav({ pathname }: { pathname: string | null }) {
+  const { me } = usePersona();
   return (
     <SidebarMenu>
-      {NAV.map(({ href, label, icon: Icon }) => (
+      {NAV.filter((n) => !n.roles || (me && n.roles.includes(me.role))).map(({ href, label, icon: Icon }) => (
         <SidebarMenuItem key={href}>
           <SidebarMenuButton
             asChild

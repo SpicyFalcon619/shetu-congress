@@ -47,6 +47,7 @@ from shetu_api.schemas import (
     LeaveDetail,
     LeaveIn,
     LeaveSummary,
+    MandatoryLeaveReport,
     OutboxMessage,
     PersonOut,
     ReturnDecision,
@@ -197,6 +198,16 @@ def audit_log(leave_id: str, session: SessionDep, me: Me) -> list[AuditEvent]:
             select(AuditEvent).where(AuditEvent.leave_id == leave.id).order_by(AuditEvent.at)
         )
     )
+
+
+# --- mandatory annual leave (manager, HR) --------------------------------------------------------
+
+
+@router.get("/compliance/mandatory-leave", response_model=MandatoryLeaveReport, tags=["Compliance"])
+def mandatory_leave(session: SessionDep, me: Me, year: int | None = None) -> MandatoryLeaveReport:
+    """Who has scheduled the year's mandatory leave. Counts days only; no reason is ever known."""
+    require(me.role in (Role.MANAGER, Role.HR), "Only a manager or HR can see this.")
+    return services.mandatory_leave_report(session, me, year or services.today().year)
 
 
 # --- interview (employee) ------------------------------------------------------------------------

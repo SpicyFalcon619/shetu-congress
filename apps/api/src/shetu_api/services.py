@@ -2,14 +2,15 @@
 
 import re
 from datetime import date, timedelta
-from typing import Any
+from typing import Any, Literal
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from shetu_api.ai import tasks
 from shetu_api.ai.gateway import Gateway
-from shetu_api.domain import rules
+from shetu_api.config import get_settings
+from shetu_api.domain import compliance, rules
 from shetu_api.models import (
     Assignment,
     AssignmentStatus,
@@ -34,6 +35,8 @@ from shetu_api.schemas import (
     FindingOut,
     FitOut,
     LeaveDetail,
+    MandatoryLeaveReport,
+    MandatoryLeaveRow,
     PersonOut,
     PhaseSuggestionOut,
     ReturnItemOut,
@@ -241,6 +244,69 @@ def leave_detail(session: Session, leave: Leave) -> LeaveDetail:
             "plan_maker": PersonOut.model_validate(maker) if maker else None,
             "fit": fit_evidence(session, leave),
         }
+    )
+
+
+# --- mandatory annual leave ----------------------------------------------------------------------
+
+
+def mandatory_leave_report(session: Session, me: Person, year: int) -> MandatoryLeaveReport:
+    """Everyone in the manager's or HR's organization: have they one block of leave this year?"""
+    required = get_settings().mandatory_leave_days
+    people = session.scalars(
+        select(Person)
+        .where(
+            Person.organization == me.organization,
+            Person.role.in_((Role.EMPLOYEE, Role.COVER)),
+        )
+        .order_by(Person.name)
+    ).all()
+    leaves_by_person: dict[str, list[Leave]] = {p.id: [] for p in people}
+    for leave in session.scalars(select(Leave).where(Leave.employee_id.in_(leaves_by_person))):
+        leaves_by_person[leave.employee_id].append(leave)
+    rows: list[MandatoryLeaveRow] = []
+    for person in people:
+        leaves = leaves_by_person[person.id]
+        result = compliance.mandatory_leave_status(
+            [compliance.Span(lv.starts_on, lv.ends_on) for lv in leaves], year, required
+        )
+        best = next(
+            (
+                lv
+                for lv in leaves
+                if result.best
+                and (lv.starts_on, lv.ends_on) == (result.best.starts_on, result.best.ends_on)
+            ),
+            None,
+        )
+        plan: Literal["none", "proposed", "approved"] = "none"
+        if best is not None:
+            if best.status != LeaveStatus.PLANNING:
+                plan = "approved"
+            elif any(d.assignments for d in best.duties):
+                plan = "proposed"
+        rows.append(
+            MandatoryLeaveRow(
+                person=PersonOut.model_validate(person),
+                status=result.status,
+                days=result.days,
+                leave_id=best.id if best else None,
+                starts_on=best.starts_on if best else None,
+                ends_on=best.ends_on if best else None,
+                plan=plan,
+            )
+        )
+
+    def count(status: str) -> int:
+        return sum(1 for r in rows if r.status == status)
+
+    return MandatoryLeaveReport(
+        year=year,
+        required_days=required,
+        scheduled=count("scheduled"),
+        short=count("short"),
+        missing=count("missing"),
+        rows=rows,
     )
 
 

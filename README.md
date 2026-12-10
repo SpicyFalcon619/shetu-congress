@@ -168,6 +168,7 @@ Three roles are always named in the same order: **the employee is the person She
 
 **For HR and the organization**
 - An audit log of every proposal, answer, approval and decision
+- Mandatory annual leave: who has scheduled one unbroken block of leave this year, who is short, who has none, and whether a cover plan exists. The number of days is a setting (`SHETU_MANDATORY_LEAVE_DAYS`, default 10; banks follow the central bank's circular, so confirm the figure). Counts days only; never why
 - People directory showing cover held, never a score or ranking
 - One engine for every planned leave and every team
 
@@ -324,6 +325,7 @@ API settings are environment variables prefixed with `SHETU_`, read from `apps/a
 | `SHETU_ENVIRONMENT` | `local` | `local`, `test` or `production` (production runs Alembic migrations instead of creating tables) |
 | `SHETU_DATABASE_URL` | SQLite file | Any PostgreSQL URL; `postgres://` URLs from managed providers are accepted |
 | `SHETU_CORS_ORIGINS` | `["http://localhost:3000"]` | Origins allowed to call the API |
+| `SHETU_MANDATORY_LEAVE_DAYS` | `10` | Days of one unbroken leave each person must take per year (mandatory leave view) |
 | `SHETU_AI_PROVIDER` | `replay` | `gemini`, `anthropic`, `groq`, `local` or `replay` |
 | `SHETU_AI_FALLBACK` | empty | Comma-separated providers to try in order if the main one fails, e.g. `gemini` |
 | `SHETU_AI_RECORD` | `false` | Save every live reply under `fixtures/replay` for later replay |
@@ -438,6 +440,7 @@ All routes are under `/api/v1` and require the header `X-Shetu-Persona: <person 
 | `GET` | `/leaves` | signed in | Leaves the caller is part of |
 | `GET` | `/leaves/{id}` | participants, HR | Full leave with duties, assignments and rule findings |
 | `GET` | `/leaves/{id}/audit` | manager, HR | Audit log |
+| `GET` | `/compliance/mandatory-leave` | manager, HR | Who has scheduled the year's mandatory leave (`?year=`) |
 | `POST` | `/leaves/{id}/interview/start` | employee | First interview question |
 | `POST` | `/leaves/{id}/interview/reply` | employee | Answer; updates the Role Map and asks the next question |
 | `PATCH` / `DELETE` | `/duties/{id}` | employee | Confirm, edit or remove a duty |

@@ -65,3 +65,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** A 4B model asks plainer, sometimes odd questions and is weaker in Bangla; say so wherever the local run is mentioned. The Gemini free quota is still exhausted.
 - **Next person, start here:** Check `apps/api/eval/results/` for `*-shetu_local-1.json`, run `uv run python -m eval.run_eval --rejudge`, then `uv run python -m eval.run_eval --report-only`. Then add the optional embeddings step to `retrieval.py` behind a setting, falling back to BM25 when no embeddings provider is set.
 - **Setup to refresh:** to repeat the local run: `winget install Ollama.Ollama`, `ollama pull qwen3:4b`, `ollama create shetu-qwen3-4b -f apps/api/ollama/Modelfile`, set `SHETU_LOCAL_MODEL=shetu-qwen3-4b`.
+
+### 2026-12-11: Ahmad Maruf Hossain : mandatory-leave view (task D3)
+
+- **Did:** `domain/compliance.py` (pure counting, 6 tests), `GET /api/v1/compliance/mandatory-leave` for managers and HR (`services.mandatory_leave_report`), the setting `SHETU_MANDATORY_LEAVE_DAYS`, a plain `/compliance` page and sidebar entry for managers and HR, and `/leaves/new?employee=<id>&days=<n>` prefill. One browser test.
+- **Left unfinished:** The number of days (10) is from press reports; confirm it from the Bangla circular (E3) and change the default if needed. Counting is in calendar days, not working days; the circular may use working days. The setting is global, not per organization. The page is functional only; the front-end owner will restyle it.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** None known.
+- **Next person, start here:** If E3 shows working days or a different figure, change `mandatory_leave_days` or add a working-days option in `compliance.py`, keep the tests green, and update the README row.
+- **Setup to refresh:** `pnpm install` is not needed; regenerate nothing. If your local database is old, delete `apps/api/shetu.db`.

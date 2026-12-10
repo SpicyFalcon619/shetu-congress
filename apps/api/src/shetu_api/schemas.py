@@ -248,6 +248,27 @@ class LeaveIn(BaseModel):
     job_description: str = Field(default="", max_length=4000)
 
 
+class MandatoryLeaveRow(BaseModel):
+    person: PersonOut
+    status: Literal["scheduled", "short", "missing"]
+    days: int
+    leave_id: str | None
+    starts_on: date | None
+    ends_on: date | None
+    plan: Literal["none", "proposed", "approved"]
+
+
+class MandatoryLeaveReport(BaseModel):
+    """Who has scheduled the year's mandatory leave. Never says why anyone is away."""
+
+    year: int
+    required_days: int
+    scheduled: int
+    short: int
+    missing: int
+    rows: list[MandatoryLeaveRow]
+
+
 class CoverDutyOut(BaseModel):
     title: str
     detail: str

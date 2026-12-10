@@ -26,6 +26,11 @@ class Settings(BaseSettings):
     # A real deployment signs people in through the organization's identity provider instead.
     demo_password: str = "shetu-demo-2026"
 
+    # Mandatory annual leave: days of one unbroken leave a person must take each year. The
+    # figure comes from the organization's policy (for banks, the central bank's circular);
+    # confirm it before quoting it.
+    mandatory_leave_days: int = 10
+
     # AI provider. "replay" serves recorded replies and never calls a network model.
     # "groq" and "local" both use the OpenAI-compatible chat API; "local" means a model running on
     # the organization's own machine (Ollama, LM Studio, llama.cpp, vLLM), so no data leaves it.

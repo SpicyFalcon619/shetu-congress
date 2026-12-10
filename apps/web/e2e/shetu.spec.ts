@@ -157,3 +157,23 @@ test("a lighter start: the employee sets return needs, accepts phasing, the mana
   await expect(page.getByText("Phased return, approved by Rafiq Ahmed")).toBeVisible();
   await expect(page.getByRole("button", { name: "Close the leave" })).toBeEnabled();
 });
+
+test("mandatory leave: HR sees who has scheduled it, a manager can start a leave from a row", async ({
+  page,
+  browser,
+}) => {
+  await signIn(page, "farzana");
+  await page.goto("/compliance");
+  await expect(page.getByRole("heading", { name: "Mandatory leave" })).toBeVisible();
+  await expect(page.getByText(/one unbroken block of 10 days/)).toBeVisible();
+  await expect(page.getByText("Nusrat Jahan")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Start leave" })).toHaveCount(0); // HR cannot start leaves
+
+  const mgr = await browser.newContext();
+  const mgrPage = await mgr.newPage();
+  await signIn(mgrPage, "rafiq");
+  await mgrPage.goto("/compliance");
+  await mgrPage.getByRole("link", { name: "Start leave" }).first().click();
+  await expect(mgrPage).toHaveURL(/\/leaves\/new\?employee=.+&days=10/);
+  await mgr.close();
+});

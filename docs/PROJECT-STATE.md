@@ -49,7 +49,7 @@ Anyone can take any row. Set a row to `In progress` with your name and the date 
 | P4 | Portal | Each member writes one honest line about their own contribution, for the team roles. The member working from Austria also adds what they did across borders (the NRB collaboration point) | 12 Dec | Not started | | |
 | D1 | Product | Evaluation: run 5 synthetic personas through Shetu, a fixed form, a plain checklist and a general chatbot; publish the table labelled synthetic. Harness in `apps/api/eval/` | 11 Dec | In progress | Ahmad, 10 Dec | Harness first, then runs; see the handoff log |
 | D2 | Product | Maker-checker approval (R12): the person who proposes the cover cannot also approve it | 10 Dec | Done | Ahmad, 10 Dec | The maker is whoever last proposed the plan or changed an assignment. The manager or HR may approve, never the maker. Seeded: Rafiq prepared Mahmud's plan, so Farzana (HR) approves it. HR cannot propose yet |
-| D3 | Product | Mandatory-leave mode for banks (BRPD Circular 15) | 12 Dec | Not started | | |
+| D3 | Product | Mandatory-leave mode for banks (BRPD Circular 15) | 12 Dec | Done | Ahmad, 11 Dec | Managers and HR see who has scheduled one block of `SHETU_MANDATORY_LEAVE_DAYS` (default 10) this year; a manager can start a prefilled leave from a row. The number of days is unconfirmed until E3 is done. The page is plain on purpose; the front-end redesign is separate |
 | D4 | Product | "Found while away" feature from the novelty plan; scope still to be agreed | 12 Dec | Not started | | |
 | D5 | Product | Run the interview once on a local model (Ollama, Qwen) and record it | 12 Dec | Not started | | |
 | D6 | Product | A `/docs` page in the app: pitch, architecture, rules, evaluation, status | 13 Dec | Not started | | |

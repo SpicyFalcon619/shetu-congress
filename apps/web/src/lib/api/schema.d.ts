@@ -136,6 +136,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/compliance/mandatory-leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mandatory Leave
+         * @description Who has scheduled the year's mandatory leave. Counts days only; no reason is ever known.
+         */
+        get: operations["mandatory_leave_api_v1_compliance_mandatory_leave_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/leaves/{leave_id}/interview/start": {
         parameters: {
             query?: never;
@@ -938,6 +958,46 @@ export interface components {
             status: components["schemas"]["LeaveStatus"];
         };
         /**
+         * MandatoryLeaveReport
+         * @description Who has scheduled the year's mandatory leave. Never says why anyone is away.
+         */
+        MandatoryLeaveReport: {
+            /** Year */
+            year: number;
+            /** Required Days */
+            required_days: number;
+            /** Scheduled */
+            scheduled: number;
+            /** Short */
+            short: number;
+            /** Missing */
+            missing: number;
+            /** Rows */
+            rows: components["schemas"]["MandatoryLeaveRow"][];
+        };
+        /** MandatoryLeaveRow */
+        MandatoryLeaveRow: {
+            person: components["schemas"]["PersonOut"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "scheduled" | "short" | "missing";
+            /** Days */
+            days: number;
+            /** Leave Id */
+            leave_id: string | null;
+            /** Starts On */
+            starts_on: string | null;
+            /** Ends On */
+            ends_on: string | null;
+            /**
+             * Plan
+             * @enum {string}
+             */
+            plan: "none" | "proposed" | "approved";
+        };
+        /**
          * OutboxMessage
          * @description A message Shetu would email. The demo shows it instead of sending it.
          */
@@ -1339,6 +1399,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mandatory_leave_api_v1_compliance_mandatory_leave_get: {
+        parameters: {
+            query?: {
+                year?: number | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MandatoryLeaveReport"];
                 };
             };
             /** @description Validation Error */
