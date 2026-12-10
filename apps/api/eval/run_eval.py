@@ -66,7 +66,10 @@ class BotReply(BaseModel):
 class Verdict(BaseModel):
     index: int = Field(description="Index of the found duty, as given.")
     label: Literal["hidden", "job_description", "not_supported"]
-    key: str | None = Field(default=None, description="The key item it matches, when hidden.")
+    key: str | None = Field(
+        default=None,
+        description="Required when the label is hidden: the key item's name, exactly as listed.",
+    )
     reason: str = Field(description="One short sentence.")
 
 
@@ -216,6 +219,14 @@ def judge(gw: Gateway, p: Persona, duties: list[ExtractedDuty]) -> dict[int, Ver
     return {v.index: v for v in result.verdicts}
 
 
+def resolve_key(key: str | None, reason: str, valid_keys: set[str]) -> str | None:
+    """The judge sometimes names the key only in its reason. Accept either, never a made-up one."""
+    if key in valid_keys:
+        return key
+    named = [k for k in valid_keys if k in reason]
+    return named[0] if len(named) == 1 else None
+
+
 def score(
     gw: Gateway, p: Persona, arm: str, turns: Turns, duties: list[ExtractedDuty]
 ) -> dict[str, object]:
@@ -236,12 +247,13 @@ def score(
         v = verdicts.get(i)
         label = "job_description" if arm == "checklist" else (v.label if v else "not_supported")
         row["label"] = label
-        row["key"] = v.key if v else None
         row["reason"] = v.reason if v else ("job description line" if arm == "checklist" else "")
-        if label == "hidden" and v and v.key in valid_keys:
-            keys_found.add(v.key)
+        found_key = resolve_key(v.key if v else None, str(row["reason"]), valid_keys)
+        row["key"] = found_key
+        if label == "hidden" and found_key:
+            keys_found.add(found_key)
             if row["evidence"] in ("said", "documented"):
-                keys_evidenced.add(v.key)
+                keys_evidenced.add(found_key)
         elif label == "not_supported":
             unsupported += 1
     n_hidden = len(p.hidden)
@@ -387,6 +399,37 @@ def report() -> None:
     print(f"wrote {OUT / 'results.md'} and {OUT / 'matches.md'}")
 
 
+def rescore() -> None:
+    """Recompute the numbers in existing raw files from their stored judge labels."""
+    by_id = {p.id: p for p in PERSONAS}
+    for f in sorted((OUT / "raw").glob("*.json")):
+        r = json.loads(f.read_text(encoding="utf-8"))
+        valid = {h.key for h in by_id[r["persona"]].hidden}
+        found: set[str] = set()
+        evidenced: set[str] = set()
+        unsupported = 0
+        for d in r["duties"]:
+            key = resolve_key(d.get("key"), str(d.get("reason", "")), valid)
+            d["key"] = key
+            if d["label"] == "hidden" and key:
+                found.add(key)
+                if d["evidence"] in ("said", "documented"):
+                    evidenced.add(key)
+            elif d["label"] == "not_supported":
+                unsupported += 1
+        total = r["hidden_total"]
+        r.update(
+            hidden_found=len(found),
+            hidden_evidenced=len(evidenced),
+            recall=len(found) / total,
+            recall_evidenced=len(evidenced) / total,
+            not_supported=unsupported,
+            keys_found=sorted(found),
+        )
+        f.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"rescored {f.name}: recall {r['recall']:.0%}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--personas", default=",".join(p.id for p in PERSONAS))
@@ -394,8 +437,12 @@ def main() -> None:
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--extract-every", type=int, default=1)
     ap.add_argument("--report-only", action="store_true")
+    ap.add_argument("--rescore", action="store_true", help="recompute numbers from stored labels")
     args = ap.parse_args()
     (OUT / "raw").mkdir(parents=True, exist_ok=True)
+    if args.rescore:
+        rescore()
+        args.report_only = True
     if not args.report_only:
         settings = get_settings().model_copy(update={"ai_record": False})
         if settings.ai_provider == "replay":
