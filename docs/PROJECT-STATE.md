@@ -30,11 +30,11 @@ Judging criteria: Innovation 20, Technical execution 20, Business model and glob
 
 - Interview in Bangla, English or Banglish, with a switch for the language Shetu asks in (Match me, English, Bangla, Banglish; stored per leave). The chat scrolls inside the window and has a full-screen button.
 - Role Map: every duty with its evidence; suggested duties wait for the employee.
-- Cover plan: the AI proposes; rules R1 to R11 decide whether it can be approved, including signing limits (R10) and return fit (R11); a "Why?" with facts and no score on every cover choice.
+- Cover plan: the AI proposes; rules R1 to R12 decide whether it can be approved, including signing limits (R10) and return fit (R11); a "Why?" with facts and no score on every cover choice.
 - During leave: "Ask the handover" (BM25 retrieval, cited answers or a refusal logged for the manager); changes in plain words; cover colleagues get a signed link and need no account.
 - Return: return check and a lighter start; the leave cannot close until it fits.
 - Safety: sign-in with signed sessions, AI call limits per person, an audit log, synthetic data labelled on every screen.
-- Quality: 48 API tests, 8 browser tests, CI on every push.
+- Quality: 51 API tests, 9 browser tests, CI on every push.
 - The API is kept awake by an uptime monitor.
 
 ## Tasks
@@ -48,7 +48,7 @@ Anyone can take any row. Set a row to `In progress` with your name and the date 
 | P3 | Portal | Decide which empty technology boxes are honestly true now (see open questions) | 13 Dec | Not started | | |
 | P4 | Portal | Each member writes one honest line about their own contribution, for the team roles. The member working from Austria also adds what they did across borders (the NRB collaboration point) | 12 Dec | Not started | | |
 | D1 | Product | Evaluation: run 5 synthetic personas through Shetu, a fixed form, a plain checklist and a general chatbot; publish the table labelled synthetic. Harness in `apps/api/eval/` | 11 Dec | In progress | Ahmad (with Claude), 10 Dec | Harness first, then runs; see the handoff log |
-| D2 | Product | Maker-checker approval (R12): the person who proposes the cover cannot also approve it | 10 Dec | Not started | | |
+| D2 | Product | Maker-checker approval (R12): the person who proposes the cover cannot also approve it | 10 Dec | Done | Ahmad (with Claude), 10 Dec | The maker is whoever last proposed the plan or changed an assignment. The manager or HR may approve, never the maker. Seeded: Rafiq prepared Mahmud's plan, so Farzana (HR) approves it. HR cannot propose yet |
 | D3 | Product | Mandatory-leave mode for banks (BRPD Circular 15) | 12 Dec | Not started | | |
 | D4 | Product | "Found while away" feature from the novelty plan; scope still to be agreed | 12 Dec | Not started | | |
 | D5 | Product | Run the interview once on a local model (Ollama, Qwen) and record it | 12 Dec | Not started | | |

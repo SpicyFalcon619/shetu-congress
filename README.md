@@ -193,9 +193,10 @@ Every rule is a pure Python function in [`apps/api/src/shetu_api/domain/rules.py
 | **R6** | Every assignment ends | Temporary assignments end by the return date plus a handback window (14 days by default) |
 | **R7** | Fresh facts | Availability answers older than 30 days must be asked again before they are used |
 | **R8** | Return guard | A duty that stays with a colleague without the employee's agreement blocks the leave from closing |
-| **R9** | Approval | Only the manager can approve plans and changes; every approval is written to the audit log |
+| **R9** | Approval | Only the leave's manager (or HR, for a plan) can approve; every approval is written to the audit log |
 | **R10** | Signing authority | A duty that needs a signature (for example approving payments up to Tk 2,00,000) goes only to someone allowed to sign that amount |
 | **R11** | Return fit | At return the employee may ask for a lighter start (hours, weeks, no travel). What comes back on day one must fit; Shetu suggests which duties stay with their cover colleague a few weeks longer, the employee accepts and the manager approves. Never asks why |
+| **R12** | Maker and checker | The person who prepared a cover plan (proposed it or changed an assignment) cannot approve it. A different person, the manager or HR, must |
 
 ---
 

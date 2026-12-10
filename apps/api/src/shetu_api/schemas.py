@@ -111,6 +111,7 @@ class LeaveDetail(LeaveSummary):
     can_approve: bool
     interview_done: bool
     fit: list[FitOut]
+    plan_maker: PersonOut | None = None
 
 
 class ChangeOut(ORM):

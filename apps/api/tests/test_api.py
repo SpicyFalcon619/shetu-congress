@@ -62,7 +62,11 @@ def test_full_flow_interview_cover_change_return(client: TestClient) -> None:
     recon = next(d for d in detail["duties"] if d["title"].startswith("Monthly donor"))
     a = next(x for x in detail["assignments"] if x["duty_id"] == recon["id"])
     client.patch(f"/api/v1/assignments/{a['id']}", headers=boss, json={"cover_person_id": "tanvir"})
+    # R12: Rafiq prepared this plan, so he cannot approve it. HR approves instead.
     r = client.post(f"{NUSRAT}/cover/approve", headers=boss)
+    assert r.status_code == 409 and any(f["rule"] == "R12" for f in r.json()["detail"])
+    assert client.get(NUSRAT, headers=boss).json()["plan_maker"]["id"] == "rafiq"
+    r = client.post(f"{NUSRAT}/cover/approve", headers=as_("farzana"))
     assert r.status_code == 200, r.json()
     assert r.json()["status"] == "active"
 

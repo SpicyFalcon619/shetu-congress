@@ -887,6 +887,7 @@ export interface components {
             interview_done: boolean;
             /** Fit */
             fit: components["schemas"]["FitOut"][];
+            plan_maker?: components["schemas"]["PersonOut"] | null;
         };
         /**
          * LeaveIn

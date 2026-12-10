@@ -119,15 +119,39 @@ def findings_out(found: list[rules.Finding]) -> list[FindingOut]:
     ]
 
 
-def plan_findings(session: Session, leave: Leave) -> list[rules.Finding]:
+def plan_maker_id(session: Session, leave: Leave) -> str | None:
+    """Who prepared the cover plan: the last person to propose it or change an assignment (R12)."""
+    return session.scalar(
+        select(AuditEvent.actor_id)
+        .where(
+            AuditEvent.leave_id == leave.id,
+            AuditEvent.action.in_(("cover.proposed", "assignment.changed")),
+        )
+        .order_by(AuditEvent.at.desc())
+        .limit(1)
+    )
+
+
+def plan_findings(
+    session: Session, leave: Leave, approver_id: str | None = None
+) -> list[rules.Finding]:
+    """The plan's rule checks. Pass the approver to enforce R12 against that person."""
+    maker_id = plan_maker_id(session, leave)
+    known = names(session, leave)
+    if maker_id and maker_id not in known:  # the manager or HR is not part of the cover team
+        maker = session.get(Person, maker_id)
+        if maker:
+            known[maker_id] = maker.name
     return rules.evaluate_plan(
         window(leave),
         duty_facts(leave),
         assignment_facts(leave),
         availability_facts(leave),
         today(),
-        names(session, leave),
+        known,
         {p.id: p.signing_limit for p in team(session, leave)},
+        maker_id=maker_id,
+        approver_id=approver_id,
     )
 
 
@@ -187,6 +211,7 @@ def fit_evidence(session: Session, leave: Leave) -> list[FitOut]:
 def leave_detail(session: Session, leave: Leave) -> LeaveDetail:
     session.refresh(leave)
     found = plan_findings(session, leave)
+    maker = session.get(Person, plan_maker_id(session, leave) or "")
     turns = leave.turns
     asked = sum(1 for t in turns if t.speaker == Speaker.SHETU)
     return LeaveDetail.model_validate(
@@ -213,6 +238,7 @@ def leave_detail(session: Session, leave: Leave) -> LeaveDetail:
             "findings": findings_out(found),
             "can_approve": bool(leave.duties) and all(f.ok for f in found),
             "interview_done": asked >= MAX_QUESTIONS,
+            "plan_maker": PersonOut.model_validate(maker) if maker else None,
             "fit": fit_evidence(session, leave),
         }
     )
@@ -400,7 +426,7 @@ def set_availability(
 
 
 def approve_plan(session: Session, leave: Leave, actor: Person) -> list[rules.Finding]:
-    found = plan_findings(session, leave)
+    found = plan_findings(session, leave, actor.id)
     failing = [f for f in found if not f.ok]
     if failing or not leave.duties:
         return failing
@@ -409,7 +435,7 @@ def approve_plan(session: Session, leave: Leave, actor: Person) -> list[rules.Fi
             a.status = AssignmentStatus.APPROVED
     if leave.status == LeaveStatus.PLANNING:
         leave.status = LeaveStatus.ACTIVE
-    audit(session, actor, "cover.approved", leave)
+    audit(session, actor, "cover.approved", leave, prepared_by=plan_maker_id(session, leave))
     session.commit()
     return []
 

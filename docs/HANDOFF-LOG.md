@@ -37,3 +37,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Next person, start here:** `uv run python -m eval.run_eval --personas arif,bank_ops,telecom_kam,hospital_admin --runs 1` (existing runs are skipped), then hand-check `eval/results/matches.md`. For D8, add an embeddings variant to `eval/retrieval_eval.py` first, measure, and only then touch `retrieval.py`.
 - **Setup to refresh:** none.
 
+
+### 2026-12-10: Ahmad Maruf Hossain, Claude Code : maker-checker (R12), task D2
+
+- **Did:** Added rule R12 (`check_maker_checker` in `domain/rules.py`). The maker is read from the audit log (`cover.proposed` and `assignment.changed`). Approval is open to the leave's manager or HR (`_approver` in `routes.py`) but blocked for the maker with a 409 that names R12. `LeaveDetail.plan_maker` is new; the rules panel shows R12; the Approve button is disabled for the maker with the reason. Tests: 2 rule tests, the API flow now approves as Farzana, and a browser test for Rafiq (blocked) and Farzana (allowed).
+- **Left unfinished:** HR cannot propose a plan yet, so the maker is always the manager in the demo. Nothing in the deck or README beyond the rule table mentions R12.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** None known. R12 applies to every plan, not only to plans with a signing duty.
+- **Next person, start here:** Add R12 to the deck and the portal text (P1, S1). Optional: let HR propose, so the demo can also show the manager approving.
+- **Setup to refresh:** none. If your local database is old, delete `apps/api/shetu.db`.

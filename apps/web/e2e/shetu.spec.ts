@@ -60,6 +60,26 @@ test("a manager starts a new leave without giving a reason", async ({ page }) =>
   await expect(page.getByText(/already has a leave/)).toBeVisible();
 });
 
+test("maker-checker (R12): the person who prepared a plan cannot approve it, HR can", async ({
+  page,
+  browser,
+}) => {
+  await signIn(page, "rafiq");
+  await page.goto("/leaves/leave-mahmud");
+  await page.getByText("Cover plan", { exact: true }).first().click();
+  await expect(page.getByText(/You prepared this plan, so someone else approves it/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Approve plan/ })).toBeDisabled();
+
+  const hr = await browser.newContext();
+  const hrPage = await hr.newPage();
+  await signIn(hrPage, "farzana");
+  await hrPage.goto("/leaves/leave-mahmud");
+  await hrPage.getByText("Cover plan", { exact: true }).first().click();
+  await expect(hrPage.getByText(/Prepared by Rafiq Ahmed/)).toBeVisible();
+  await expect(hrPage.getByRole("button", { name: /Approve plan as Farzana/ })).toBeEnabled();
+  await hr.close();
+});
+
 test("signing authority (R10) blocks approval and 'Why?' shows the evidence", async ({ page }) => {
   await signIn(page, "rafiq");
   await page.goto("/leaves/leave-mahmud");

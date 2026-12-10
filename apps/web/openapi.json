@@ -2756,6 +2756,16 @@
       },
       "type": "array",
       "title": "Fit"
+     },
+     "plan_maker": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PersonOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "type": "object",

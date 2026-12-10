@@ -85,6 +85,14 @@ def _employee(leave: Leave, me: Person) -> None:
     require(me.id == leave.employee_id, "Only the employee on leave can do that.")
 
 
+def _approver(leave: Leave, me: Person) -> None:
+    """R9 and R12: the leave's manager or HR approves, never the person who prepared the plan."""
+    require(
+        me.id == leave.manager_id or me.role == Role.HR,
+        "Only this leave's manager or HR can approve a plan.",
+    )
+
+
 # --- people and leaves ---------------------------------------------------------------------------
 
 
@@ -312,7 +320,7 @@ def patch_assignment(
 )
 def cover_approve(leave_id: str, session: SessionDep, me: Me) -> LeaveDetail:
     leave = _leave(session, leave_id)
-    _manager(leave, me)
+    _approver(leave, me)
     failing = services.approve_plan(session, leave, me)
     if failing:
         raise HTTPException(

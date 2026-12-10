@@ -1,7 +1,8 @@
 """Deterministic rules. The model proposes; these functions decide whether a plan is acceptable.
 
 Every function is pure: plain data in, findings out. No database, no network, no model calls.
-Rule R9 (only a manager approves) is an authorization rule and lives in the API layer.
+Rule R9 (only the manager or HR approves) is an authorization rule and lives in the
+API layer. R12 (the person who prepared a plan cannot approve it) is a pure check here.
 """
 
 import re
@@ -23,6 +24,7 @@ class Rule(StrEnum):
     R8_RETURN_GUARD = "R8"
     R10_SIGNING = "R10"
     R11_RETURN_FIT = "R11"
+    R12_MAKER_CHECKER = "R12"
 
 
 @dataclass(frozen=True)
@@ -485,6 +487,28 @@ def check_signing(
     return Finding(Rule.R10_SIGNING, False, "; ".join(problems) + ".", tuple(refs))
 
 
+def check_maker_checker(
+    maker_id: str | None, approver_id: str | None, names: dict[str, str] | None = None
+) -> Finding:
+    """R12: the person who prepared the cover plan cannot also approve it.
+
+    The maker is whoever last proposed or changed the plan. With no approver given (the plan
+    is only being shown) the finding explains the rule; with an approver it blocks self-approval.
+    """
+    who = (names or {}).get(maker_id or "", "The person who prepared the plan")
+    if maker_id is not None and approver_id == maker_id:
+        return Finding(
+            Rule.R12_MAKER_CHECKER,
+            False,
+            f"{who} prepared this plan, so a different person must approve it.",
+        )
+    return Finding(
+        Rule.R12_MAKER_CHECKER,
+        True,
+        f"Prepared by {who}. A different person approves it.",
+    )
+
+
 def evaluate_plan(
     leave: LeaveWindow,
     duties: Sequence[DutyFact],
@@ -493,9 +517,11 @@ def evaluate_plan(
     today: date,
     names: dict[str, str] | None = None,
     signing_limits: dict[str, int] | None = None,
+    maker_id: str | None = None,
+    approver_id: str | None = None,
 ) -> list[Finding]:
     """All checks a cover plan must pass before a manager can approve it."""
-    return [
+    found = [
         check_confirmation(duties),
         check_coverage(leave, duties, assignments),
         check_capacity(leave, duties, assignments, availability, names),
@@ -504,3 +530,6 @@ def evaluate_plan(
         check_stale(availability, today, names=names),
         check_signing(duties, assignments, signing_limits or {}, names),
     ]
+    if maker_id is not None:
+        found.append(check_maker_checker(maker_id, approver_id, names))
+    return found

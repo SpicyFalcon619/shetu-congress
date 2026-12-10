@@ -15,10 +15,13 @@ import { Outbox } from "./outbox";
 import { RulesInspector } from "./rules-inspector";
 
 const HOURS = [0, 2, 4, 6, 8];
-const COVER_RULES = ["R2", "R3", "R4", "R5", "R6", "R7", "R10"];
+const COVER_RULES = ["R2", "R3", "R4", "R5", "R6", "R7", "R10", "R12"];
 
 export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
   const isManager = me.id === leave.manager.id;
+  // R9 and R12: the manager or HR approves, never the person who prepared the plan.
+  const canApprove = isManager || me.role === "hr";
+  const isMaker = leave.plan_maker?.id === me.id;
   const [approvedAt, setApprovedAt] = useState<string | null>(null);
   const path = { params: { path: { leave_id: leave.id } } };
 
@@ -283,11 +286,11 @@ export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
         <RulesInspector
           findings={hasPlan ? findings : findings.filter((f) => f.rule === "R2")}
           footer={
-            isManager ? (
+            canApprove ? (
               <div className="grid gap-2">
                 <Button
                   className="w-full"
-                  disabled={!leave.can_approve || !pending}
+                  disabled={!leave.can_approve || !pending || isMaker}
                   busy={approve.isPending}
                   onClick={() =>
                     approve.mutate(undefined, {
@@ -303,9 +306,11 @@ export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
                 <p className="text-center text-2xs text-muted-foreground">
                   {approvedAt
                     ? `Approved at ${approvedAt} and written to the audit log.`
-                    : leave.can_approve
-                      ? "Every rule passes."
-                      : "Approval unlocks when every rule passes."}
+                    : isMaker && pending
+                      ? "You prepared this plan, so someone else approves it (R12). Ask HR."
+                      : leave.can_approve
+                        ? "Every rule passes."
+                        : "Approval unlocks when every rule passes."}
                 </p>
                 <ErrorNote
                   message={(propose.error ?? approve.error ?? reassign.error ?? answer.error)?.message}
@@ -313,7 +318,7 @@ export function CoverStage({ leave, me }: { leave: LeaveDetail; me: Person }) {
               </div>
             ) : (
               <p className="text-xs text-muted-foreground">
-                Only {leave.manager.name} can approve this plan.
+                Only {leave.manager.name} or HR can approve this plan, and never the person who prepared it.
               </p>
             )
           }

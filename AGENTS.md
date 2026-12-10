@@ -53,6 +53,7 @@ Honesty and style:
 15. Never describe a feature that does not exist, in the README, the docs, the deck or the portal. Never present synthetic or simulated results as real. Evaluation numbers must come from real runs.
 16. No decorative emoji in the product, the docs or commit messages. The interface follows `DESIGN.md`: no pills, no numbered circles, no small-caps labels above headings, no highlighted words, no shadows at rest.
 17. Do not copy code from this repository into any other repository. Other competitions may require code written fresh.
+18. No slurs or profanity anywhere: product text, prompts, tests, fixtures, docs, commit messages or replies to the member. Private chat logs may be used to see how people write, never copied, and never committed or sent to a model service.
 
 ## Stack
 

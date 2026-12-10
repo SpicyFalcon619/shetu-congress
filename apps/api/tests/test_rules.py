@@ -230,3 +230,27 @@ def test_taka_uses_lakh_grouping() -> None:
     assert rules.taka(50_000) == "Tk 50,000"
     assert rules.taka(200_000) == "Tk 2,00,000"
     assert rules.taka(10_000_000) == "Tk 1,00,00,000"
+
+
+def test_r12_maker_cannot_approve_own_plan() -> None:
+    names = {"rafiq": "Rafiq Ahmed", "farzana": "Farzana Haque"}
+    blocked = rules.check_maker_checker("rafiq", "rafiq", names)
+    assert not blocked.ok and "Rafiq Ahmed prepared this plan" in blocked.message
+    # A different person may approve; with no approver named the rule only explains itself.
+    assert rules.check_maker_checker("rafiq", "farzana", names).ok
+    assert rules.check_maker_checker("rafiq", None, names).ok
+
+
+def test_r12_is_part_of_the_plan_only_once_someone_prepared_it() -> None:
+    kwargs = dict(
+        leave=rules.LeaveWindow("e", date(2027, 1, 3), date(2027, 6, 27), 14),
+        duties=[],
+        assignments=[],
+        availability=[],
+        today=date(2026, 12, 10),
+    )
+    without = rules.evaluate_plan(**kwargs)
+    with_maker = rules.evaluate_plan(**kwargs, maker_id="rafiq", approver_id="rafiq")
+    assert all(f.rule != rules.Rule.R12_MAKER_CHECKER for f in without)
+    r12 = [f for f in with_maker if f.rule == rules.Rule.R12_MAKER_CHECKER]
+    assert len(r12) == 1 and not r12[0].ok
