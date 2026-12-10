@@ -453,3 +453,15 @@ def test_retrieval_keeps_bangla_words_whole():
     # unrelated passages.
     assert "অক্সিজেন" in _tokens("অক্সিজেন সিলিন্ডার কে অর্ডার করে?")
     assert all(len(t) > 1 for t in _tokens("অক্সিজেন সিলিন্ডার"))
+
+
+def test_openrouter_provider_needs_a_key_and_uses_the_openai_compatible_api():
+    import pytest
+
+    from shetu_api.ai.gateway import AIError, _single
+    from shetu_api.config import Settings
+
+    with pytest.raises(AIError, match="SHETU_OPENROUTER_API_KEY"):
+        _single("openrouter", Settings(openrouter_api_key=None))
+    provider = _single("openrouter", Settings(openrouter_api_key="test-key-not-real"))
+    assert provider.name == "openrouter"

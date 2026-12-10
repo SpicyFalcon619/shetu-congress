@@ -330,6 +330,7 @@ API settings are environment variables prefixed with `SHETU_`, read from `apps/a
 | `SHETU_GEMINI_API_KEY` / `SHETU_GEMINI_MODEL` | – / `gemini-3.5-flash` | Google Gemini |
 | `SHETU_ANTHROPIC_API_KEY` / `SHETU_ANTHROPIC_MODEL` | – / `claude-sonnet-5-5` | Anthropic Claude |
 | `SHETU_GROQ_API_KEY` / `SHETU_GROQ_MODEL` | – / `qwen/qwen3.8-27b` | Groq |
+| `SHETU_OPENROUTER_API_KEY` / `SHETU_OPENROUTER_MODEL` | – / `google/gemini-3.8-flash` | OpenRouter: one key, many models |
 | `SHETU_LOCAL_BASE_URL` / `SHETU_LOCAL_MODEL` | `http://localhost:11434/v1` / `qwen3:4b` | Any local OpenAI-compatible server |
 | `SHETU_SEED_ON_STARTUP` | `true` | Insert the synthetic demo data into an empty database |
 

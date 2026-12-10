@@ -46,3 +46,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** None known. R12 applies to every plan, not only to plans with a signing duty.
 - **Next person, start here:** Add R12 to the deck and the portal text (P1, S1). Optional: let HR propose, so the demo can also show the manager approving.
 - **Setup to refresh:** none. If your local database is old, delete `apps/api/shetu.db`.
+
+### 2026-12-11: Ahmad Maruf Hossain : OpenRouter provider; evaluation paused on free-tier limits
+
+- **Did:** Added `openrouter` as a provider (`gateway.py`, `config.py`, README table, `.env.example`, one test). Set `SHETU_AI_PROVIDER=openrouter`, or add `openrouter` to `SHETU_AI_FALLBACK`, once `SHETU_OPENROUTER_API_KEY` is in `apps/api/.env`. The default model is `google/gemini-3.8-flash`.
+- **Left unfinished:** The evaluation (D1) stopped on 10 Dec: Gemini's free quota is used up and Groq limits output to about 1,000 tokens a minute. Finished runs: Nusrat (all four methods), Arif and the bank persona (partly). Not run: the telecom and hospital personas. The OpenRouter provider is untested against the real service because no key has been set yet.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** Gemini is the live app's fallback; if the live app shares the exhausted key, its fallback is gone until the quota resets. The key must never be committed: use `apps/api/.env`, and a key with a spending limit.
+- **Next person, start here:** With a key set, run `uv run python -m eval.run_eval --personas arif,bank_ops,telecom_kam,hospital_admin --runs 1` from `apps/api` (finished runs are skipped), then `--rejudge` if any run shows duties with no verdict. D8 (embeddings for retrieval) also needs the key.
+- **Setup to refresh:** none.

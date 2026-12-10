@@ -230,6 +230,15 @@ def _single(name: str, settings: Settings) -> Provider:
         return OpenAICompatibleProvider(
             "groq", settings.groq_base_url, settings.groq_api_key, settings.groq_model
         )
+    if name == "openrouter":
+        if not settings.openrouter_api_key:
+            raise AIError("SHETU_OPENROUTER_API_KEY is not set")
+        return OpenAICompatibleProvider(
+            "openrouter",
+            settings.openrouter_base_url,
+            settings.openrouter_api_key,
+            settings.openrouter_model,
+        )
     if name == "local":
         return OpenAICompatibleProvider(
             "local", settings.local_base_url, settings.local_api_key, settings.local_model

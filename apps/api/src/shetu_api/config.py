@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     # AI provider. "replay" serves recorded replies and never calls a network model.
     # "groq" and "local" both use the OpenAI-compatible chat API; "local" means a model running on
     # the organization's own machine (Ollama, LM Studio, llama.cpp, vLLM), so no data leaves it.
-    ai_provider: Literal["gemini", "anthropic", "groq", "local", "replay"] = "replay"
+    ai_provider: Literal["gemini", "anthropic", "groq", "openrouter", "local", "replay"] = "replay"
     # Comma-separated providers to try, in order, when the main one fails.
     ai_fallback: str = ""
     ai_record: bool = False
@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     groq_api_key: str | None = None
     groq_model: str = "qwen/qwen3.8-27b"
     groq_base_url: str = "https://api.groq.com/openai/v1"
+    # OpenRouter: one key, many models, same OpenAI-compatible chat API as Groq.
+    openrouter_api_key: str | None = None
+    openrouter_model: str = "google/gemini-3.8-flash"
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
     local_base_url: str = "http://localhost:11434/v1"
     local_model: str = "qwen3:4b"
     local_api_key: str = "local"
