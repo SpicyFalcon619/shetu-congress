@@ -496,8 +496,8 @@ def ask_handover(
     """Ask the handover: retrieval over this leave's own sources, then an answer that cites them.
 
     Retrieval is plain code (keyword search plus, when configured, embeddings). The model only
-    writes the answer, and only from the retrieved
-    passages; an answer without a valid citation is refused. A refused question goes to the
+    writes the answer, and only from the retrieved passages; an answer without a valid citation
+    is refused. A refused question goes to the
     manager through the audit log, never to the person on leave (rule R5).
     """
     leave = _leave(session, leave_id)
