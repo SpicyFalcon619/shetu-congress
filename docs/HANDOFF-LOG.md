@@ -101,3 +101,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** Do not remove or rename a feature the submission describes: judges will compare the live app with it.
 - **Next person, start here:** Finish what the submission should mention first (the evaluation, the mandatory-leave note, the privacy text), then submit. Everything after the 14th is a bonus the judges see only in the live app.
 - **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : meaning search for Ask the handover
+
+- **Did:** Added an `Embedder` to `ai/gateway.py` (OpenAI-compatible embeddings: local Ollama or OpenRouter), settings `SHETU_EMBEDDING_PROVIDER` (none, local, openrouter), `SHETU_EMBEDDING_MIN_COSINE`, and `retrieval.search(..., embedder=...)`: meaning matches first, then keyword matches, and keyword search alone if the embedder fails. Three tests with a toy embedder (reworded question found, off-topic still refused, fallback). `eval/retrieval_eval.py --shipped` measures the product code. DECISIONS row 14.
+- **Left unfinished:** Measure `--shipped openrouter` once the key exists; choose the live provider and the cosine threshold; set the Render environment variables; update `/docs` and the portal text (retrieval row) only after it is on and verified live.
+- **Stubbed or fake:** Nothing. The default is off, so the live app still uses keyword search until it is turned on.
+- **Broken or risky:** A hosted embedder receives the leave's passages (synthetic in the demo). Cosine scores differ per model, so never reuse 0.5 for another model without measuring. At 0.45 one of 18 off-topic questions slipped through retrieval (the model's cite-or-refuse check would still catch it).
+- **Next person, start here:** `uv run python -m eval.retrieval_eval --shipped` (Ollama with bge-m3 running), then the same with `openrouter` once the key is in `apps/api/.env`.
+- **Setup to refresh:** `ollama pull bge-m3` for the local embedder.

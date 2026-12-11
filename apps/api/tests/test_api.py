@@ -223,6 +223,75 @@ def test_retrieval_ranks_the_matching_duty_first():
     assert search(leave, "guest wifi password") == []
 
 
+def _tax_leave():
+    from types import SimpleNamespace
+
+    from shetu_api.models import Evidence, Speaker
+
+    def duty(pos, title, quote):
+        return SimpleNamespace(
+            position=pos,
+            title=title,
+            frequency="quarterly",
+            hours_per_week=1.0,
+            detail="",
+            quote=quote,
+            confirmed=True,
+            evidence=Evidence.SAID,
+        )
+
+    return SimpleNamespace(
+        duties=[
+            duty(0, "Quarterly VAT and TDS certificate collection", "VAT certificate collect kori"),
+            duty(1, "Yearly audit preparation folder", "audit er folder gochai"),
+        ],
+        turns=[SimpleNamespace(seq=1, speaker=Speaker.EMPLOYEE, text="Ami shob likhechi")],
+        job_description="",
+    )
+
+
+class _ToyEmbedder:
+    """Puts every text on two axes, tax paperwork and audit, by the words it contains."""
+
+    min_cosine = 0.5
+
+    def embed(self, texts):
+        tax = ("vat", "tds", "tax", "supplier", "paperwork")
+        audit = ("audit", "reviewer", "folder")
+        return [
+            [
+                float(sum(w in t.lower() for w in tax)),
+                float(sum(w in t.lower() for w in audit)),
+                0.0,
+            ]
+            for t in texts
+        ]
+
+
+def test_retrieval_finds_a_reworded_question_with_embeddings_and_keeps_refusing():
+    from shetu_api.retrieval import search
+
+    leave = _tax_leave()
+    question = "Which paperwork do suppliers owe us?"  # shares no keyword with the duty
+    assert search(leave, question) == []
+    hits = search(leave, question, embedder=_ToyEmbedder())
+    assert hits and "VAT" in hits[0].text
+    assert search(leave, "guest wifi password", embedder=_ToyEmbedder()) == []
+
+
+def test_retrieval_falls_back_to_keywords_when_the_embedder_fails():
+    from shetu_api.retrieval import search
+
+    class Broken:
+        min_cosine = 0.5
+
+        def embed(self, texts):
+            raise RuntimeError("embedding service is down")
+
+    hits = search(_tax_leave(), "VAT certificate kon vendor?", embedder=Broken())
+    assert hits and "VAT" in hits[0].text
+
+
 def test_manager_starts_a_new_leave_and_hr_resets_the_demo(client):
     from datetime import date, timedelta
 

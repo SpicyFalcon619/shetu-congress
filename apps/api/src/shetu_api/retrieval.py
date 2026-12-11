@@ -1,18 +1,30 @@
 """Retrieval for "Ask the handover": find the passages of one leave that answer a question.
 
-Plain code, no model: the leave's own sources (confirmed duties with their quotes, what the
-employee said in the interview, the job description) are split into passages and ranked with
-BM25, the standard keyword-ranking formula. It works on Bangla, English and Banglish because it
-compares words, not meanings, and it is deterministic, so the same question always retrieves the
-same passages. The model then writes an answer only from these passages (rule: cite or refuse).
+Plain code, no text-writing model: the leave's own sources (confirmed duties with their quotes,
+what the employee said in the interview, the job description) are split into passages and found
+in two ways that work together.
+
+1. Keyword search (BM25, the standard keyword-ranking formula). It works on Bangla, English and
+   Banglish because it compares words, it is deterministic, and it needs nothing outside this file.
+2. Meaning search (embeddings), only when an embedder is configured. It finds the right duty when
+   the question uses different words ("who calls the lender?" for a bank relationship manager).
+
+A passage counts when either method finds it. If the embedder fails or is not configured, keyword
+search alone answers, so the feature never breaks. The model then writes an answer only from these
+passages (rule: cite or refuse).
 """
 
 import math
 import re
 from collections import Counter
 from dataclasses import dataclass
+from typing import Protocol
+
+import structlog
 
 from shetu_api.models import Leave, Speaker
+
+log = structlog.get_logger()
 
 # AI NOTE: plain \w+ breaks Bangla script at every vowel sign and conjunct, so a word like
 # "অক্সিজেন" became "অক", "স", "জ", "ন" and fragments such as "কর" matched unrelated passages.
@@ -130,11 +142,35 @@ def passages_for(leave: Leave) -> list[tuple[str, str, str]]:
     return out
 
 
-def search(leave: Leave, question: str, k: int = 4) -> list[Passage]:
-    """The k best passages for the question, best first; empty when nothing is relevant enough."""
-    sources = passages_for(leave)
-    if not sources:
-        return []
+class Embedder(Protocol):
+    min_cosine: float
+
+    def embed(self, texts: list[str]) -> list[list[float]]: ...
+
+
+# AI NOTE: passage vectors are kept in this process only (never stored), so an unchanged passage
+# is embedded once. The cap stops the cache growing without limit on a long-running server.
+_VECTORS: dict[str, list[float]] = {}
+_VECTOR_CAP = 4096
+
+
+def _embed(embedder: Embedder, texts: list[str]) -> list[list[float]]:
+    missing = [t for t in dict.fromkeys(texts) if t not in _VECTORS]
+    if missing:
+        if len(_VECTORS) + len(missing) > _VECTOR_CAP:
+            _VECTORS.clear()
+        _VECTORS.update(zip(missing, embedder.embed(missing), strict=True))
+    return [_VECTORS[t] for t in texts]
+
+
+def _cosine(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    norm = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))
+    return dot / norm if norm else 0.0
+
+
+def _keyword_hits(sources: list[tuple[str, str, str]], question: str) -> list[int]:
+    """Indexes of the passages BM25 finds, best first; empty when nothing is relevant enough."""
     docs = [_tokens(f"{label} {text}") for _, label, text in sources]
     query = set(_tokens(question))
     if not query:
@@ -157,8 +193,38 @@ def search(leave: Leave, question: str, k: int = 4) -> list[Passage]:
     scored.sort(reverse=True)
     if not scored or scored[0][0] < MIN_SCORE:
         return []
-    top = [i for score, i in scored[:k] if score >= MIN_SCORE / 2]
+    return [i for score, i in scored if score >= MIN_SCORE / 2]
+
+
+def _meaning_hits(
+    sources: list[tuple[str, str, str]], question: str, embedder: Embedder
+) -> list[int]:
+    """Indexes of the passages whose meaning is close to the question, closest first."""
+    vectors = _embed(embedder, [f"{label}. {text}" for _, label, text in sources] + [question])
+    asked = vectors[-1]
+    scored = [(_cosine(asked, v), i) for i, v in enumerate(vectors[:-1])]
+    scored.sort(reverse=True)
+    return [i for score, i in scored if score >= embedder.min_cosine]
+
+
+def search(
+    leave: Leave, question: str, k: int = 4, embedder: Embedder | None = None
+) -> list[Passage]:
+    """The k best passages for the question, best first; empty when nothing is relevant enough.
+
+    Meaning matches come first, then keyword matches the meaning search did not find. With no
+    embedder, or when it fails, keyword matches alone are returned."""
+    sources = passages_for(leave)
+    if not sources:
+        return []
+    order = _keyword_hits(sources, question)
+    if embedder is not None:
+        try:
+            meaning = _meaning_hits(sources, question, embedder)
+            order = meaning + [i for i in order if i not in meaning]
+        except Exception as exc:  # network, quota, bad reply: fall back to keywords
+            log.warning("retrieval.embedder_failed", error=str(exc)[:200])
     return [
         Passage(ref=f"P{n + 1}", kind=sources[i][0], label=sources[i][1], text=sources[i][2])
-        for n, i in enumerate(top)
+        for n, i in enumerate(order[:k])
     ]

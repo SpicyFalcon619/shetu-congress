@@ -8,7 +8,7 @@ the persona's language. Questions are hand-written in three kinds:
   paraphrase English with different words for the same thing (no shared keyword)
 Unanswerable questions must return nothing (the product then refuses and tells the manager).
 
-Run from apps/api:  uv run python -m eval.retrieval_eval   (add --embeddings with Ollama and bge-m3 running, or --embeddings openrouter with a key)
+Run from apps/api:  uv run python -m eval.retrieval_eval   (add --embeddings, or --shipped for the product code, with Ollama and bge-m3 running; add openrouter to use OpenRouter with a key)
 AI NOTE: the same questions are re-run against each variant, so numbers compare like with like.
 Synthetic data only.
 """
@@ -282,6 +282,27 @@ def main() -> None:
     evaluate("BM25 as it was (tokenizer splits Bangla script at vowel signs)", bm25)
     retrieval._WORD = current_word
     evaluate("BM25 now (the code in retrieval.py)", bm25)
+    if "--shipped" in sys.argv:
+        # The code the product runs: retrieval.search with the gateway's Embedder.
+        from shetu_api.ai.gateway import Embedder
+
+        cfg = get_settings()
+        is_or = BACKEND == "openrouter"
+        for tau in (0.45, 0.5, 0.55) if not is_or else (0.3, 0.35, 0.4, 0.45):
+            emb = Embedder(
+                "openrouter" if is_or else "local",
+                cfg.openrouter_base_url if is_or else cfg.local_base_url,
+                (cfg.openrouter_api_key or "") if is_or else cfg.local_api_key,
+                OPENROUTER_EMBED_MODEL if is_or else EMBED_MODEL,
+                tau,
+            )
+
+            def shipped(
+                leave: SimpleNamespace, q: str, k: int, emb: Embedder = emb
+            ) -> list[retrieval.Passage]:
+                return retrieval.search(leave, q, k, embedder=emb)  # type: ignore[arg-type]
+
+            evaluate(f"SHIPPED retrieval.search, embedder min cosine {tau}", shipped)
     if "--embeddings" in sys.argv:
         # Cosine values sit on different scales for different models, so each gets its own grid.
         name = OPENROUTER_EMBED_MODEL if BACKEND == "openrouter" else EMBED_MODEL

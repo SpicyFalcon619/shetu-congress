@@ -4,6 +4,7 @@ Providers share one method: generate(task, system, prompt, schema) -> validated 
 - GeminiProvider and AnthropicProvider call hosted models with schema-constrained output.
 - ReplayProvider serves recorded replies from fixtures/replay, for tests and offline work.
 - RecordingProvider wraps a live provider and saves each reply so it can be replayed later.
+- Embedder turns text into vectors for the meaning search in retrieval.py (it never writes text).
 """
 
 import hashlib
@@ -296,3 +297,49 @@ def build_provider(settings: Settings) -> Provider:
 @lru_cache
 def get_gateway() -> Gateway:
     return Gateway(build_provider(get_settings()))
+
+
+class Embedder:
+    """Turns text into vectors through any OpenAI-compatible embeddings endpoint: Ollama on the
+    organization's own machine, or OpenRouter. Used only to find passages, never to answer.
+    min_cosine is the lowest similarity that still counts as relevant for this model."""
+
+    def __init__(
+        self, name: str, base_url: str, api_key: str, model: str, min_cosine: float
+    ) -> None:
+        from openai import OpenAI
+
+        self.name = name
+        self.min_cosine = min_cosine
+        self._client = OpenAI(base_url=base_url, api_key=api_key, timeout=30)
+        self._model = model
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        response = self._client.embeddings.create(model=self._model, input=texts)
+        return [row.embedding for row in sorted(response.data, key=lambda r: r.index)]
+
+
+@lru_cache
+def get_embedder() -> Embedder | None:
+    """The configured embedder, or None when only keyword search is wanted or possible."""
+    s = get_settings()
+    if s.embedding_provider == "local":
+        return Embedder(
+            "local",
+            s.local_base_url,
+            s.local_api_key,
+            s.embedding_model_local,
+            s.embedding_min_cosine,
+        )
+    if s.embedding_provider == "openrouter":
+        if not s.openrouter_api_key:
+            log.warning("ai.embedder_unavailable", reason="SHETU_OPENROUTER_API_KEY is not set")
+            return None
+        return Embedder(
+            "openrouter",
+            s.openrouter_base_url,
+            s.openrouter_api_key,
+            s.embedding_model_openrouter,
+            s.embedding_min_cosine,
+        )
+    return None

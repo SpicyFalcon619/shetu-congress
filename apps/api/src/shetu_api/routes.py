@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from shetu_api import quota, services
 from shetu_api.ai import tasks
-from shetu_api.ai.gateway import AIError, Gateway, get_gateway
+from shetu_api.ai.gateway import AIError, Gateway, get_embedder, get_gateway
 from shetu_api.ai.schemas import ReturnExplanation
 from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, issue_token, require
 from shetu_api.config import get_settings
@@ -495,7 +495,8 @@ def ask_handover(
 ) -> HandoverReply:
     """Ask the handover: retrieval over this leave's own sources, then an answer that cites them.
 
-    Retrieval is plain code (BM25). The model only writes the answer, and only from the retrieved
+    Retrieval is plain code (keyword search plus, when configured, embeddings). The model only
+    writes the answer, and only from the retrieved
     passages; an answer without a valid citation is refused. A refused question goes to the
     manager through the audit log, never to the person on leave (rule R5).
     """
@@ -507,7 +508,7 @@ def ask_handover(
 def _answer(
     session: Session, gw: Gateway, leave: Leave, me: Person, question: str
 ) -> HandoverReply:
-    found = search(leave, question)
+    found = search(leave, question, embedder=get_embedder())
     answer = None
     if found:
         check_ai_quota(me.id)
