@@ -8,7 +8,7 @@ the persona's language. Questions are hand-written in three kinds:
   paraphrase English with different words for the same thing (no shared keyword)
 Unanswerable questions must return nothing (the product then refuses and tells the manager).
 
-Run from apps/api:  uv run python -m eval.retrieval_eval   (add --embeddings with Ollama and bge-m3 running)
+Run from apps/api:  uv run python -m eval.retrieval_eval   (add --embeddings with Ollama and bge-m3 running, or --embeddings openrouter with a key)
 AI NOTE: the same questions are re-run against each variant, so numbers compare like with like.
 Synthetic data only.
 """
@@ -23,6 +23,7 @@ from collections.abc import Callable
 from types import SimpleNamespace
 
 from shetu_api import retrieval
+from shetu_api.config import get_settings
 from shetu_api.models import Evidence, Speaker
 
 # (duty title, employee's quote, {question kind: question})
@@ -191,13 +192,30 @@ def evaluate(
 
 EMBED_URL = "http://localhost:11434/api/embed"
 EMBED_MODEL = "bge-m3"
+# --embed-backend openrouter uses OpenRouter's embeddings endpoint instead (needs a key).
+OPENROUTER_EMBED_URL = "https://openrouter.ai/api/v1/embeddings"
+OPENROUTER_EMBED_MODEL = "openai/text-embedding-3-small"
+BACKEND = "openrouter" if "openrouter" in sys.argv else "ollama"
 _cache: dict[str, list[float]] = {}
 
 
 def embed(texts: list[str]) -> list[list[float]]:
-    """Embeddings from a local Ollama server (no key, nothing leaves the machine)."""
+    """Embeddings from a local Ollama server (no key, nothing leaves the machine) or, with
+    --embed-backend openrouter, from OpenRouter. Synthetic text only."""
     missing = [t for t in dict.fromkeys(texts) if t not in _cache]
-    if missing:
+    if missing and BACKEND == "openrouter":
+        key = get_settings().openrouter_api_key
+        if not key:
+            raise SystemExit("Put SHETU_OPENROUTER_API_KEY in apps/api/.env first.")
+        req = urllib.request.Request(
+            OPENROUTER_EMBED_URL,
+            data=json.dumps({"model": OPENROUTER_EMBED_MODEL, "input": missing}).encode(),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+        )
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            rows = sorted(json.load(resp)["data"], key=lambda r: r["index"])
+        _cache.update(zip(missing, [r["embedding"] for r in rows], strict=True))
+    elif missing:
         req = urllib.request.Request(
             EMBED_URL,
             data=json.dumps({"model": EMBED_MODEL, "input": missing}).encode(),
@@ -265,10 +283,13 @@ def main() -> None:
     retrieval._WORD = current_word
     evaluate("BM25 now (the code in retrieval.py)", bm25)
     if "--embeddings" in sys.argv:
-        for tau in (0.45, 0.5, 0.55, 0.6):
-            evaluate(f"Embeddings only ({EMBED_MODEL}), cosine at least {tau}", make_dense(tau))
-        for tau in (0.45, 0.5, 0.55, 0.6):
-            evaluate(f"Hybrid: BM25 + embeddings, cosine at least {tau}", make_hybrid(tau))
+        # Cosine values sit on different scales for different models, so each gets its own grid.
+        name = OPENROUTER_EMBED_MODEL if BACKEND == "openrouter" else EMBED_MODEL
+        grid = (0.25, 0.3, 0.35, 0.4, 0.45) if BACKEND == "openrouter" else (0.45, 0.5, 0.55, 0.6)
+        for tau in grid:
+            evaluate(f"Embeddings only ({name}), cosine at least {tau}", make_dense(tau))
+        for tau in grid:
+            evaluate(f"Hybrid: BM25 + embeddings ({name}), cosine at least {tau}", make_hybrid(tau))
 
 
 if __name__ == "__main__":
