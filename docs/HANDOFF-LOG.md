@@ -92,3 +92,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** None known.
 - **Next person, start here:** Decide the pilot (A5). The front-end owner should `git pull` to get the device QA question.
 - **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : the submission closes on the 14th
+
+- **Did:** The organisers answered: the submission can be updated until the 14th, and the project can be worked on until the event day without changing the submission. Updated the dates in `AGENTS.md`, `docs/PROJECT-STATE.md`, `docs/FRONTEND-BRIEF.md` and `docs/DECISIONS.md` (row 13).
+- **Left unfinished:** The portal edit itself (P1 to P4) is for the leader on the 13th or the morning of the 14th. Evaluation numbers that miss the deadline go on `/docs` and in the repo.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** Do not remove or rename a feature the submission describes: judges will compare the live app with it.
+- **Next person, start here:** Finish what the submission should mention first (the evaluation, the mandatory-leave note, the privacy text), then submit. Everything after the 14th is a bonus the judges see only in the live app.
+- **Setup to refresh:** none.

@@ -8,14 +8,14 @@ A readable copy of this status for the team lives in the team's shared document.
 
 ## In one paragraph
 
-Shetu is live and works end to end. The competition's update window for our submission is open until 15 Dec 2026 (11:59 PM Bangladesh time) and Congress Day is Saturday 26 Dec 2026. What is left is: the product work that gives judges evidence (an evaluation, real interviews), a few features that set Shetu apart, a better front end in the places judges land first, the portal text, and a 3-minute pitch.
+Shetu is live and works end to end. The competition's update window for our submission closes on 14 Dec 2026 (confirmed by the organisers; the portal says 15 Dec). After that the submission cannot change, but we can keep improving the project and the live app until and Congress Day is Saturday 26 Dec 2026. What is left is: the product work that gives judges evidence (an evaluation, real interviews), a few features that set Shetu apart, a better front end in the places judges land first, the portal text, and a 3-minute pitch.
 
 ## Key dates
 
 | Date | What |
 |---|---|
-| 7 to 15 Dec 2026 | Finalist update window. Only the team leader can save portal changes; plan for 14 Dec |
-| 24 Dec 2026 | A final package was expected on this date in earlier information. Unclear whether it still exists |
+| 7 to 14 Dec 2026 | Finalist update window. The organisers confirmed it closes on the 14th, even though the portal shows the 15th. Only the team leader can save portal changes |
+| 15 to 26 Dec 2026 | The organisers said we may keep working on the project until the event day without changing the submission. They did not mention a separate 24 Dec package, so treat it as not existing unless it is announced |
 | 26 Dec 2026 | Congress Day, Daffodil International University, Ashulia. A 3-minute pitch, 1 minute to move in, 1 minute for scoring |
 
 Judging criteria: Innovation 20, Technical execution 20, Business model and global readiness 20, Real-world impact and ethical AI 20, Scalability and NRB collaboration 10, Presentation 10.
@@ -92,7 +92,7 @@ The front-end rows (U1 to U9) wait for the front-end research: see `docs/FRONTEN
 
 Nobody on the team knows these yet. Write the answer under the question when you learn it.
 
-- Is there still a separate final package on 24 Dec, or does the 7 to 15 Dec update replace it?
+- Is there still a separate final package on 24 Dec? Answered in part: the organisers said the submission can be updated until the 14th and the project can continue until the event day without changing it. Nothing was said about 24 Dec, so treat it as not existing.
 - How long is the pitch? The event page says 3 minutes; earlier guidance said 5.
 - Which judging group are we in, and are panels grouped by domain? The event page lists 11 domains; its awards FAQ says 10.
 - Can a remote member take part on Congress Day?

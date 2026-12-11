@@ -9,7 +9,7 @@ Written 11 Dec 2026 for whoever takes the front-end redesign, and for the AI ass
 3. Turn the recommendations into rows in `docs/PROJECT-STATE.md` (the `U` rows already hold what we found; add your own), claim them, and change the code in small pushes.
 4. Do not restyle screens before the research is written. Small functional fixes are fine.
 
-Dates (see `docs/PROJECT-STATE.md` for the live version): the competition portal locks on 15 Dec at 11:59 PM Bangladesh time, Congress Day is 26 Dec, and a feature freeze date is still undecided (20 Dec is suggested). Screenshots in the README and the deck must be retaken after the redesign lands, so aim to land the redesign before the freeze.
+Dates (see `docs/PROJECT-STATE.md` for the live version): the competition submission closes on 14 Dec (the organisers confirmed it; the project and live app can keep improving until Congress Day), Congress Day is 26 Dec, and a feature freeze date is still undecided (20 Dec is suggested). Screenshots in the README and the deck must be retaken after the redesign lands, so aim to land the redesign before the freeze.
 
 ## The product in one minute
 

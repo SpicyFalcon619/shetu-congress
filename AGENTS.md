@@ -140,4 +140,4 @@ Another person's AI will open your work with no memory of yours. Write so that i
 
 ## What lives outside this repository
 
-The competition portal is edited only by the team leader, and only until the window closes (15 Dec 2026, 11:59 PM Bangladesh time). If your work changes what the portal should say, write the exact new text in `docs/PROJECT-STATE.md` under the portal tasks and tell the member to send it to the leader. Never put portal logins, keys or personal contact details in this repository.
+The competition portal is edited only by the team leader, and only until the window closes (14 Dec 2026, confirmed by the organisers; the portal itself says 15 Dec). The project and the live app may keep changing until Congress Day; the submission may not. If your work changes what the portal should say, write the exact new text in `docs/PROJECT-STATE.md` under the portal tasks and tell the member to send it to the leader. Never put portal logins, keys or personal contact details in this repository.
