@@ -95,7 +95,7 @@ Quality bars: three sizes matter. 1440 by 900 (a laptop), 1280 by 720 (a project
 
 ## Research to do
 
-Ground every answer in sources you can name, and prefer what real products and published guidance do over taste.
+Privacy is the point judges from HR will probe: keep "never asks why" and the local-model option visible and easy to find on the sign-in page, the docs page and the leave screens. Ground every answer in sources you can name, and prefer what real products and published guidance do over taste.
 
 1. **Approval and dual-control screens.** How do banks and finance tools show "maker" and "checker", locked actions with reasons, and audit trails? What makes a locked button feel intentional?
 2. **Leave and capacity tools for HR and managers.** What do the leading ones put first on the overview, how do they show coverage and load, and what do they do with empty states?
@@ -104,7 +104,8 @@ Ground every answer in sources you can name, and prefer what real products and p
 5. **Phones for non-account users.** The cover colleague page is the one most people may see on a phone, sometimes on a slow network. What should it show first?
 6. **Presenting on a projector in a crowded room.** Minimum sizes, contrast, a calmer "present" mode.
 7. **Accessibility.** Run an automated audit on at least the sign-in, overview, a leave in each stage, and the cover page; list failures with the fix.
-8. **Our own screens.** Use every screen as every persona. Write down where you hesitated. Then ask three people who have not seen Shetu to do the main task (as the manager: propose and approve a cover plan) and note where they pause.
+8. **Device QA.** Make a short matrix and test it for real: a laptop (1440 by 900), a projector size (1280 by 720), a tablet (768), an Android phone and an iPhone (about 390 and 360 wide), in Chrome, Edge and Safari. Playwright device emulation covers most of it; check the cover colleague page and the interview on at least one real phone. List what breaks and fix it. Our mentor named this as the thing to do: more effort on the UI, tested on different devices.
+9. **Our own screens.** Use every screen as every persona. Write down where you hesitated. Then ask three people who have not seen Shetu to do the main task (as the manager: propose and approve a cover plan) and note where they pause.
 
 What to hand back in `docs/frontend-research.md`: findings per question with sources, a prioritized list of changes (what, where in the code, effort, risk to the tests), a proposal for the `/docs` page and the mandatory leave page, and a list of anything in `DESIGN.md` you recommend changing, with the reason.
 

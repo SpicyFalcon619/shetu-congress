@@ -83,3 +83,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** None known. If a feature changes, `/docs` must change in the same push.
 - **Next person, start here:** The front-end owner: read `docs/FRONTEND-BRIEF.md`, research, write `docs/frontend-research.md`. Everyone else: when D1 finishes, add its table to `/docs`.
 - **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : mentor feedback turned into tasks
+
+- **Did:** Our mentor replied. His advice, in order: keep privacy front and center (never asks why, plus the local and on-premise option); add two or three lines to the submission on what happens after the Congress, such as the first pilot user; put more effort into the UI and test it on different devices; and focus on clarity and one strong demo flow. Added a Privacy section to the public `/docs` page; device QA (U10) and the pilot note (A5) to `docs/PROJECT-STATE.md`; a device QA question to `docs/FRONTEND-BRIEF.md`.
+- **Left unfinished:** A5: nobody has been named as the first pilot yet. Someone must pick a real, reachable team and ask. Do not write a pilot into the submission before it is agreed.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** None known.
+- **Next person, start here:** Decide the pilot (A5). The front-end owner should `git pull` to get the device QA question.
+- **Setup to refresh:** none.

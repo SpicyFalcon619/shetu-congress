@@ -70,6 +70,8 @@ The front-end rows (U1 to U9) wait for the front-end research: see `docs/FRONTEN
 | U7 | Front end | Retake the screenshots in `docs/images` (they date from 19 Nov); then make the README match | 13 Dec | Not started | | |
 | U8 | Front end | Rewrite small texts in plain words: empty states, button labels, errors, Bangla strings | 13 Dec | Not started | | |
 | U9 | Front end | Three five-minute sessions with people who have never seen Shetu; note where they hesitate (also evidence for E2) | 14 Dec | Not started | | |
+| U10 | Front end | Device QA: test the interview, cover plan and the cover colleague page on a laptop, a projector size, a tablet and two real phones (Android and iPhone), in Chrome, Edge and Safari; list and fix what breaks | 16 Dec | Not started | | Our mentor asked for this specifically |
+| A5 | Pitch | Name the first pilot after the Congress, honestly: one team to approach (a university department, an NGO finance team or one bank branch), who asked, when, and what was agreed. Do not claim a pilot that is not agreed | 14 Dec | Not started | | Our mentor asked for 2 to 3 lines on this in the submission |
 | S1 | Pitch | Rebuild the deck around what is new (rules, maker-checker, return guard) and name the rival handover tools | 14 Dec | Not started | | |
 | S2 | Pitch | Write the 3-minute pitch, choose the presenter and the Bangla and English mix, rehearse | 24 Dec | Not started | | |
 | S3 | Pitch | Refresh the pitch video and thumbnail with the new features | 20 Dec | Not started | | |

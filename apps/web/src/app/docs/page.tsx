@@ -164,6 +164,30 @@ export default function DocsPage() {
           </ul>
         </Section>
 
+        <Section title="Privacy">
+          <ul className="grid list-disc gap-2 pl-5">
+            <li>
+              Shetu never asks why someone is on leave. There is no field for the reason, so nothing about
+              health, pregnancy or family can be stored, and no screen, prompt or report shows it.
+            </li>
+            <li>
+              What is stored: the duties, the employee&rsquo;s own words about their work, spare hours,
+              approvals and an audit log of who did what. Nothing scores or ranks a person.
+            </li>
+            <li>
+              Who sees what: the employee, the manager and HR see the leave. A cover colleague opens a link
+              that shows only their own duties and stops working after the leave. The person on leave is never
+              contacted.
+            </li>
+            <li>
+              Where the AI runs: in this demo, on cloud models (Groq, with Gemini as a fallback), so interview
+              text is sent to them. All demo data is invented. For real data, an organization can run a local
+              model on its own machine so nothing leaves it. We ran one on a laptop; it is weaker, especially
+              in Banglish, and we say so rather than hide it.
+            </li>
+          </ul>
+        </Section>
+
         <Section title="What we have measured">
           <p>
             Retrieval for Ask the handover, on 30 hand-written questions over synthetic duties (10 per kind of
