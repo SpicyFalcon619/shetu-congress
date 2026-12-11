@@ -60,6 +60,7 @@ The front-end rows (U1 to U9) wait for the front-end research: see `docs/FRONTEN
 | E1 | Evidence | Test the interview in all four language modes and log every failure; this feeds D1 | 10 Dec | In progress | Ahmad, 10 Dec | Done through D1's persona runs in a first pass; a hand test is still welcome |
 | E2 | Evidence | 5 to 8 interviews (HR, managers, people who returned from leave) with consent, no names and no medical details; make one product change because of them | 14 Dec | Not started | | |
 | E3 | Evidence | Confirm the 10-day figure in BRPD Circular 15 from the Bangla PDF before we quote it | 11 Dec | Not started | | |
+| E4 | Evidence | A Bangla speaker rates and corrects the 21 draft interview questions in `apps/api/eval/style_questions.md` (1 to 5, with a better version when below 4). The AI wrote them; they need a native ear | 13 Dec | Not started | | Needs someone who reads Bangla well. Nothing from private chats goes in |
 | U1 | Front end | Empty states: show the next step, or let the panels shrink (new leave before the interview) | 12 Dec | Not started | | |
 | U2 | Front end | A clear locked style for "Propose cover" and "Approve plan", with the reason beside the button | 12 Dec | Not started | | |
 | U3 | Front end | Leave calendar: hide the label on short bars (it shows "Pla..."), show it on hover | 12 Dec | Not started | | |
