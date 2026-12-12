@@ -493,12 +493,25 @@ def main() -> None:
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--extract-every", type=int, default=1)
+    ap.add_argument(
+        "--local-model",
+        default="",
+        help="Ollama model name for the shetu_local arm (default: SHETU_LOCAL_MODEL)",
+    )
+    ap.add_argument(
+        "--out",
+        default="",
+        help="results folder (default eval/results); use another one to keep runs apart",
+    )
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--rescore", action="store_true", help="recompute numbers from stored labels")
     ap.add_argument(
         "--rejudge", action="store_true", help="ask the judge again where a verdict is missing"
     )
     args = ap.parse_args()
+    global OUT
+    if args.out:
+        OUT = Path(args.out)
     (OUT / "raw").mkdir(parents=True, exist_ok=True)
     if args.rejudge:
         settings = get_settings().model_copy(update={"ai_record": False})
@@ -513,8 +526,12 @@ def main() -> None:
             raise SystemExit("Set SHETU_AI_PROVIDER to a live provider in apps/api/.env first.")
         gw = Gateway(build_provider(settings))
         local_gw = None
+        local_model_name = ""
         if "shetu_local" in args.arms.split(","):
             local_settings = settings.model_copy(update={"ai_provider": "local", "ai_fallback": ""})
+            if args.local_model:
+                local_settings = local_settings.model_copy(update={"local_model": args.local_model})
+            local_model_name = local_settings.local_model
             local_gw = Gateway(build_provider(local_settings))
         wanted = set(args.personas.split(","))
         for p in (p for p in PERSONAS if p.id in wanted):
@@ -526,6 +543,8 @@ def main() -> None:
                         continue
                     t0 = time.time()
                     result = run_one(gw, p, arm, args.extract_every, local_gw)
+                    if arm == "shetu_local":
+                        result["model"] = local_model_name  # which local model made this run
                     path.write_text(
                         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8"
                     )
