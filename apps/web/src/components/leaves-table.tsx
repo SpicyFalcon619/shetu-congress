@@ -11,7 +11,7 @@ import { Avatar, Badge } from "./shared";
 
 export function LeavesTable({ rows }: { rows: LeaveRow[] }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[52rem] text-[13px]">
         <thead>
           <tr className="border-b border-line text-left text-2xs font-semibold text-muted-foreground">

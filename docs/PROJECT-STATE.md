@@ -75,7 +75,7 @@ The front-end rows (U1 to U9) wait for the front-end research: see `docs/FRONTEN
 | U12 | Front end | Overview approval queue and R12 | P0 | Done | Tonni, 12 Dec | R12 checked as Rafiq and Farzana, including removal after approval. All five checks passed, 11 browser tests. |
 | U13 | Front end | Interview language keyboard controls and IME submission | P0 | Done | Tonni, 12 Dec | All five checks passed. Arrow keys, simulated IME Enter, Shift+Enter and plain Enter covered. Physical IME pending. |
 | U14 | Front end | Full-screen interview focus containment and restoration | P0 | Done | Tonni, 12 Dec | Shared dialog tested for initial focus, Tab, Shift+Tab, Escape, close button and draft retention. All five checks passed, 12 browser tests. |
-| U15 | Front end | Overview and leaves width at 320, 360, 390 and 768px | P0 | In progress | Tonni, 12 Dec | Verification pending |
+| U15 | Front end | Overview and leaves width at 320, 360, 390 and 768px | P0 | Done | Tonni, 12 Dec | All five checks passed, 15 browser tests. Both routes fit at all four widths as Rafiq, Nusrat and Farzana in Chrome. Physical devices pending. |
 | A5 | Pitch | Name the first pilot after the Congress, honestly: one team to approach (a university department, an NGO finance team or one bank branch), who asked, when, and what was agreed. Do not claim a pilot that is not agreed | 14 Dec | Not started | | Our mentor asked for 2 to 3 lines on this in the submission |
 | S1 | Pitch | Rebuild the deck around what is new (rules, maker-checker, return guard) and name the rival handover tools | 14 Dec | Not started | | |
 | S2 | Pitch | Write the 3-minute pitch, choose the presenter and the Bangla and English mix, rehearse | 24 Dec | Not started | | |

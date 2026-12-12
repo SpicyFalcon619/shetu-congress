@@ -90,6 +90,26 @@ test("full-screen interview traps focus and restores the draft and trigger", asy
   await expect(open).toBeFocused();
 });
 
+for (const username of ["rafiq", "nusrat", "farzana"]) {
+  test(`overview and leaves fit narrow screens for ${username}`, async ({ page }) => {
+    await signIn(page, username);
+    for (const path of ["/", "/leaves"]) {
+      if (path !== "/") await page.goto(path);
+      const employee = page.getByRole("cell", { name: /Nusrat Jahan/ }).first();
+      await expect(employee).toBeVisible();
+      for (const width of [768, 390, 360, 320]) {
+        await page.setViewportSize({ width, height: 844 });
+        await expect(employee).toBeVisible();
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.scrollWidth), {
+            message: `${path} at ${width}px`,
+          })
+          .toBeLessThanOrEqual(width);
+      }
+    }
+  });
+}
+
 test("a manager starts a new leave without giving a reason", async ({ page }) => {
   await signIn(page, "rafiq");
   await page.getByRole("link", { name: "Start a new leave" }).first().click();
