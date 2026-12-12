@@ -67,6 +67,15 @@ const RETRIEVAL = [
   ["Reworded question, no shared keyword", "10%", "70%"],
 ] as const;
 
+// Measured on 12 Dec 2026 with apps/api/eval (results in eval/results_haiku). One run per method per
+// invented employee; five employees with 23 hidden duties in all.
+const EVALUATION = [
+  ["Job-description checklist (today's practice)", "0 of 23", "0%"],
+  ["Fixed form, 8 generic questions", "23 of 23", "8%"],
+  ["General chatbot, 6 turns", "about 27% (0 to 75% by employee)", "16%"],
+  ["Shetu interview, 12 questions", "23 of 23", "10%"],
+] as const;
+
 const LIMITS = [
   "A prototype ready for a pilot, not a production service. All data is synthetic and every screen says so.",
   "Every demo account shares one password. A real deployment signs people in through the organization's identity provider; that is not built yet.",
@@ -224,11 +233,55 @@ export default function DocsPage() {
             </table>
           </div>
           <p>
-            The interview evaluation compares a job-description checklist, a fixed form, a general chatbot and
-            the Shetu interview on five invented employees with hidden duties. It is still running; the
-            method, the raw runs and the limits are in the repository&rsquo;s <code>apps/api/eval</code>{" "}
-            folder, and the numbers will be published here when the runs are complete.
+            Interview evaluation, 12 Dec 2026: four ways of finding the work nobody wrote down, on five
+            invented employees (Bangla, Banglish and English) whose hidden duties are an answer key, 23 duties
+            in all. A simulated employee answered every method, and a judge marked each found duty against the
+            key. All roles ran on one model, Claude Haiku 5.5, one run per method per employee.
           </p>
+          <div className="overflow-x-auto rounded-xl border bg-card">
+            <table className="w-full min-w-[34rem] text-[13px]">
+              <thead>
+                <tr className="border-b border-line text-left text-muted-foreground">
+                  <th className="px-4 py-2.5 font-semibold">Method</th>
+                  <th className="px-4 py-2.5 font-semibold">Hidden duties found</th>
+                  <th className="px-4 py-2.5 font-semibold">Found duties not in the key</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {EVALUATION.map(([method, found, extra]) => (
+                  <tr key={method}>
+                    <td className="px-4 py-2.5 text-foreground">{method}</td>
+                    <td className="px-4 py-2.5">{found}</td>
+                    <td className="px-4 py-2.5">{extra}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul className="grid list-disc gap-2 pl-5">
+            <li>
+              A plain fixed form found as many hidden duties as the Shetu interview. In this simulation the
+              questions were not the difference. What Shetu adds is the evidence on every duty, the twelve
+              rules, the separate approver and the audit trail, which a simulation like this does not measure.
+            </li>
+            <li>
+              The simulated employee is cooperative and the judge is a model from the same family, so these
+              numbers compare methods under one simulation. They do not predict how real employees behave. The
+              judge&rsquo;s matches were looked over by an AI assistant, not yet by a person.
+            </li>
+            <li>
+              &ldquo;Not in the key&rdquo; does not mean invented. It counts suggestions, which stay questions
+              until the employee confirms them, and work the simulated employee mentioned beyond the key.
+            </li>
+            <li>
+              The product&rsquo;s own models are Groq and Gemini, so this measures the method, not the live
+              model. We also ran the interview on small local models; it was much weaker, especially in
+              Banglish, and we publish no number for it until a clean run exists.
+            </li>
+            <li>
+              Method, raw runs, every match and the limits: <code>apps/api/eval</code> in the repository.
+            </li>
+          </ul>
         </Section>
 
         <Section title="What it cannot do yet">

@@ -1,0 +1,121 @@
+{
+ "persona": "arif",
+ "arm": "chatbot",
+ "hidden_total": 4,
+ "hidden_found": 1,
+ "hidden_evidenced": 1,
+ "recall": 0.25,
+ "recall_evidenced": 0.25,
+ "duties_found": 6,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "thesis_checkin"
+ ],
+ "turns": [
+  {
+   "speaker": "employee",
+   "text": "I am going on leave for about six months. Please help me write a handover plan for my job so my colleagues can cover it. This is my job description:\nLecturer, CSE\n- Teach two undergraduate courses per trimester (Software Engineering, Software Engineering Lab).\n- Hold weekly office hours.\n- Set and grade assessments for assigned courses.\n- Supervise final-year projects as assigned."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Here is a handover plan you can adapt for your six-month leave as a CSE Lecturer.\n\n1. Teaching (Software Engineering and Software Engineering Lab)\n- Name a covering lecturer for each course for every trimester of your leave.\n- Share the current syllabus, lecture slides, lab sheets, and the teaching calendar.\n- Provide a short note on where each cohort is up to and any known issues with specific topics or students.\n- Confirm access to the learning management system, course materials, and grade books.\n\n2. Office hours\n- Assign a colleague to hold weekly office hours, or set up a rota among several colleagues.\n- Post the new contact arrangements on the course pages and in the first lecture or email to students.\n\n3. Assessments\n- List all upcoming assessments, their due dates, and marking deadlines.\n- Hand over assessment briefs, model answers, and marking rubrics.\n- Clarify who sets new assessments and who grades those already in progress.\n- Agree on moderation procedures so grading stays consistent.\n\n4. Final-year project supervision\n- List each supervisee with project title, stage, and next milestones.\n- Share progress notes, meeting history, and any ethics or approval paperwork.\n- Assign a replacement supervisor and introduce them to each student, ideally before you leave.\n- Agree on how students should raise urgent issues during your absence.\n\n5. Administrative handover\n- Provide a single document or shared folder with all of the above.\n- Update email auto-replies with the names of the people to contact.\n- Confirm your sign-off date and a plan for a brief check-in if needed.\n\nIf you tell me your course schedule, colleagues' names, and assessment dates, I can turn this into a detailed timeline."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thanks, that's a good start. The main thing I'd add is that I'm not the only person who'll need a clear handover, so please check the course schedule and assessment dates with me before you finalize the timeline."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Happy to hold off on finalizing the timeline until we've checked the details together. Here's what I'll need from you before I build it:\n\n1. Course schedule: the trimester dates, teaching weeks, and any breaks for each of Software Engineering and Software Engineering Lab.\n2. Assessment dates: due dates, release dates, and marking deadlines for every assessment still in progress or scheduled during your leave.\n3. Leave dates: your exact departure and return dates, so we can map coverage to each trimester.\n4. Colleagues: who is available to cover teaching, office hours, grading, and supervision, and any constraints they have.\n5. Final-year supervisees: how many students you supervise and their project stages.\n\nOnce you send these, I'll draft a week-by-week timeline and flag any clashes, such as assessments falling right after a handover or a colleague covering two courses at once. I'll then check each point with you before anything is finalized, so everyone who needs to act has a clear, confirmed plan."
+  },
+  {
+   "speaker": "employee",
+   "text": "Sure, I can check the schedule and assessment dates with you. For the timeline, I'd also need to know who is covering each course and whether there is a regular weekly meeting I'd need to hand over."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thanks. Yes, both details will help. For the timeline, please tell me: 1) who is covering Software Engineering and who is covering Software Engineering Lab, or whether you still need to assign them; 2) whether one person will cover both courses, since that could create workload or clash issues; and 3) any regular weekly meeting you attend, such as a module team meeting, a programme committee, a supervision group, or a project review, with its day, time, purpose, and whether it has an agenda or minutes. For each meeting, I can help you draft a handover note covering what is discussed, your open actions, and who should attend or take over. Once you send the course schedule, assessment dates, and these details, I'll draft a week-by-week timeline and flag any gaps, then check each point with you before we finalize it."
+  },
+  {
+   "speaker": "employee",
+   "text": "Software Engineering and Software Engineering Lab don't have covering lecturers yet, so that's still open. I also have a regular Thursday check-in with one final-year thesis group, which is short and not part of my supervision load, so it will need someone to pick it up."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thanks, that helps. Since neither Software Engineering nor Software Engineering Lab has a covering lecturer yet, that's the most urgent gap. Please let me know whether you have anyone in mind, or whether the department will assign them. If one person ends up covering both courses, I'll check their workload against the assessment dates.\n\nFor the Thursday thesis check-in, it's a good idea to give the group and the replacement as much notice as possible. To draft a handover note, I'll need:\n1. The time, location or format (in person or online), and typical length of the meeting.\n2. What the group usually covers, such as progress updates, writing feedback, or deadlines.\n3. Any open actions, shared documents, or messages you're following up on.\n4. Whether the students expect the same person each week, or whether a substitute would be acceptable.\n5. Who should be told about the change and when.\n\nOnce I have the course schedule, assessment dates, and the names of the people covering each course, I'll draft a week-by-week timeline and flag any clashes. I'll check each point with you before we finalise anything."
+  },
+  {
+   "speaker": "employee",
+   "text": "It's a short Thursday check-in, usually in person, and the group mostly goes through progress, any writing feedback, and upcoming deadlines. I don't have a list of open actions with me right now, so I'll need to pull that together before I hand it over. The students would be fine with a substitute as long as they know who it is ahead of time."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thanks, that's useful. Since the check-in is short, in person, and mainly covers progress, writing feedback, and upcoming deadlines, a substitute should be easy to arrange as long as the students hear about them early. Here's a suggested handover note outline:\n\n1. Meeting details: Thursday, time, room, and length.\n2. Purpose: progress updates, writing feedback, and upcoming deadlines.\n3. Open actions: pull together a list of each student's current status, feedback given, and any pending items once you have a moment.\n4. Substitute: name the replacement, share their contact details, and confirm they're happy to take the session.\n5. Communication: tell the group the substitute's name and the start date before you leave, ideally in writing.\n\nWhen you have the open actions list, send it over with the course schedule, assessment dates, and the names of the Software Engineering and Software Engineering Lab covers if they're confirmed. I'll then draft the week-by-week timeline and flag any clashes, and check each point with you before we finalise anything. The two teaching covers remain the most urgent item, so it's worth raising those with your department soon."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thanks, that's clear. I'll pull the open actions list together for the thesis group this week and send it over with the course schedule and assessment dates. Is there someone in the department I should ask about the two teaching covers?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Yes, I'd start with your Head of Department or Head of School, since they usually approve teaching cover and can see the wider workload. If your department has a programme coordinator or module leader for Software Engineering and Software Engineering Lab, they're also a good first contact, because they know which colleagues have capacity and which courses are already in the schedule. Your HR or academic administration team can confirm the formal leave-cover process. When you email, it helps to include your leave dates, the two courses, the trimesters affected, and the date you need a decision by, so they can plan around it. Once you have the open actions list, the course schedule, and the assessment dates, send them over and I'll build the timeline."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Teach Software Engineering and Software Engineering Lab",
+   "detail": "Teach two undergraduate courses per trimester: Software Engineering and Software Engineering Lab.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on teaching two undergraduate courses per trimester.",
+   "key": null
+  },
+  {
+   "title": "Hold weekly office hours",
+   "detail": "Hold weekly office hours for students on assigned courses.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written weekly office hours line.",
+   "key": null
+  },
+  {
+   "title": "Set and grade assessments for assigned courses",
+   "detail": "Set and grade assessments for the courses assigned to the lecturer.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on setting and grading assessments.",
+   "key": null
+  },
+  {
+   "title": "Supervise final-year projects as assigned",
+   "detail": "Supervise final-year projects as assigned, including regular supervision meetings with students.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on supervising final-year projects as assigned.",
+   "key": null
+  },
+  {
+   "title": "Thursday check-in with final-year thesis group",
+   "detail": "Short regular Thursday check-in, usually in person, with one final-year thesis group. Covers progress, writing feedback and upcoming deadlines. Not part of supervision load.",
+   "quote": "a regular Thursday check-in with one final-year thesis group, which is short",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Describes the same weekly Thursday check-in with one final-year thesis group that is not counted in supervision load.",
+   "key": "thesis_checkin"
+  },
+  {
+   "title": "Prepare open actions list for thesis group",
+   "detail": "Compile a list of each student's current status, feedback given and pending items for the thesis group before handover.",
+   "quote": "I'll pull the open actions list together for the thesis group this week",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Compiling an open actions list for a thesis group is not the same work as the weekly Thursday check-in meeting, and it is not in the written job description.",
+   "key": null
+  }
+ ]
+}

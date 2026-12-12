@@ -163,3 +163,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** The Role Map and the interview are now read-only once the plan is approved: if a screen needs to edit them later, it must go through the plan or the change requests.
 - **Next person, start here:** `docs/frontend-research.md` lists the web-side findings (action queue for HR, phone width, accessibility). Rafiq's overview offers "Approve Mahmud's cover plan" although the maker cannot approve it.
 - **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : evaluation finished (D1) and published on /docs
+
+- **Did:** Ran all five invented employees through the four methods on Claude Haiku 5.5 (results in `apps/api/eval/results_haiku/`, with `RUN-NOTES.md`). Results: checklist 0 of 23 hidden duties, fixed form 23 of 23, general chatbot about 27%, Shetu interview 23 of 23; found duties not in the key 0%, 8%, 16%, 10%. The report now states which model ran. Published the table and the caveats on `/docs`.
+- **Left unfinished:** A person should read `matches.md` (all 46 hidden matches and the 9 "not in the key" duties looked right to an AI assistant). The local-model arm needs a clean rerun with a reliable simulated employee (Gemma 3 4B scored 0 to 40% on four employees with the new prompt; hospital crashed on a malformed reply from the cloud model).
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** The form reaches the same recall as the interview, so never claim "better questions". The simulated employee is cooperative and the judge shares a model family; say so.
+- **Next person, start here:** `apps/api/eval/results_haiku/results.md`, then the local arm.
+- **Setup to refresh:** the Anthropic key in `apps/api/.env`; about $2.3 of the $5 credit was used.

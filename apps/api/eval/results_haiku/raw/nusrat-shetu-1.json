@@ -1,0 +1,219 @@
+{
+ "persona": "nusrat",
+ "arm": "shetu",
+ "hidden_total": 6,
+ "hidden_found": 6,
+ "hidden_evidenced": 6,
+ "recall": 1.0,
+ "recall_evidenced": 1.0,
+ "duties_found": 11,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "audit_folder",
+  "bank_contact",
+  "donor_reconcile",
+  "payroll_check",
+  "petty_cash",
+  "vat_tds"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Apni je job description-e monthly financial statements, vendor payment approval, quarterly donor reports ar budget monitoring likhe rekhechen. Ei kajer baire ki kono recurring report ba submission ache jeta deadline-e dite hoy? Jemon bank reconciliation, grant claim, ba kono internal MIS? Koto din por por ar kon deadline-e, ta bolen."
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, ekta jinish ache jeta written job description-e nei: protti mashe 10 tarikher agey ami ekta specific donor (Donor A)-er expense reconciliation kori, unar nijer template-e. Ei template-ta ami chara arekjon dekhey nai, tai ei kaj ekhon amar sathe thakbe. Baki kichu jemon bank reconciliation ba internal MIS amar recurring deadline-er talikay nei."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Donor A reconciliation-er template-ta apni chara ar keu dekhe nai, tai ei kaj bondho thakle keu kivabe korbe? Ei reconciliation-e koto din lage, ar 10 tarikher agey kon dhap-gulo thake?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ekhon pujjhe ami template-ta ekta shared folder-e rakhte parbo, tarpor ekta step-by-step note likhe debo. Sadharonto reconciliation-e 2-3 din lage, 10 tarikher agei shesh kora dorkar, tai 6-7 tarikhe review korle bhalo hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Vendor payment 2 lakh er niche apni approve koren, JD-te oita ache. Ekhon bolun, Tk 2 lakh er upore ba niche kon dhoroner payment ba approval shudhu apnar haate ache, jeta JD-te nei? Jemon advance, petty cash, ba kono donor-er sign-off?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, field office-er petty cash request Tk 20,000 er upore hole shudhu amar approval-e jay, phone ba message-e, ar prai same din-e. Ekhane ami kono khoto rakhi na, tai ei kajta amar sathe thakbe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Team-er baire, bahire ke ke shudhu apnar sathe contact kore finance related kono bepar niye? Jemon donor-er kono contact person, bank-er relationship manager, ba kono vendor? Ar tader sathe koto ghonn ghonn kotha hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, bank-er relationship manager shudhu amar sathei contact kore, account issue ar signatory update niye. Onar number arekjon kacher manush jane na, tai amar chhuti thakle ei kajta arekjon kaw ke dhore dorkar hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Annual audit-er support chara ar kon bochhorer ba quarter-er kaj ache jeta sahoje bhule jawa jay? Jemon year-end adjustment, tax return, donor audit ba budget revision, kon mash-e ei kaj hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, ache. Protti bochhor March-e ami audit preparation folder banai (bank statement, voucher, schedule), auditor asar agey. Ar protti quarter-e vendor-der theke VAT ar TDS certificate chaiye file kori, eta prai ek shopta lage, kintu keu remind kore na."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Team-er ke ke niyomito apnar kachhe chupchap help chay, jeta JD-te nei? Jemon Excel formula, voucher check, ba system-er jhamela? Ke ke ei help chay, ar protti mashe koto bar?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, ekjon junior colleague payroll sheet pathanor agey amar kachhe ekbar dekhiye niye, bhul thakle dhore dey. Eta protti mashe-i hoy, payroll jaoar agey, kintu kothao likha nei. Amar chhuti thakle ei check-ta keu korbe na, tai ota bolte chai."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Donor A reconciliation template, bank portal, ar payroll sheet-er mto kono system ba file ache ki je shudhu apnar access ache, arekjon open korte parbe na? Shudhu bolen access ache ki na, password lagbe na."
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, Donor A reconciliation template-ta ekhon shudhu amar personal drive-e ache, arekjon amar chhara open korte parbe na. Ami eta shared folder-e rakhar kotha bolechi, ar payroll sheet-ta to shadharon Excel file, kono alada system lage na."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apni jodi kal theke ekmash chhuti-te thaken, tahole sobcheye age kon kaj ta bhenge jabe, ar keno? Ekta-dui kotha bolen."
+  },
+  {
+   "speaker": "employee",
+   "text": "Sobcheye age field office-er petty cash approval atke jabe, karon Tk 20,000 er upore request gulo ami phone ba message-e same din-e approve kori, arekjon ei kaj kore na. Tarpor Donor A-er reconciliation, jeta protti mashe 10 tarikhe-r agey lage, kintu template ta ekhon shudhu amar personal drive-e ache tai shegulo shomossha hote pare."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Amra ekhon proye sob area-i cover korechi. Ektu bhebe bolen, ei kaj-er moddhe ar kono ekta kaj ba jinish ache ki, jeta ekhono bola hoy ni, ar sheta shudhu apnar kachhei thake?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ha, ekta jinish bolte baki ache. Protti chokkhe quarter-e ami vendor-der theke VAT ar TDS certificate collect kori, ar eta prai ek shopta lage, kintu keu remind kore na. Eta-o amar chhuti thakle arekjon-er dhore kora dorkar."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhonnobad apnar somoy diye. Amra prai sob area cover korechi. Ekhon ei interview shesh; kono notun kaj mone pole ekhon bolte paren, nahole ei tothyo-i Shetu-te jabe."
+  },
+  {
+   "speaker": "employee",
+   "text": "Amar mone hoy ami ekhon proye sob kichu bolechi: Donor A reconciliation, petty cash approval, bank relationship manager, March audit folder, quarterly VAT/TDS certificate, ar payroll sheet check. Ar notun kono kaj mone pachhi na. Dhonnobad apnader somoy diye."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhonnobad apnar somoy diye. Sob area cover hoye geche, tai interview ekhane shesh. Apnar bola kajgulo ekhon Shetu-te jabe, jate apnar chhuti-r somoy arekjon colleague ra eigulo dhorte pare."
+  },
+  {
+   "speaker": "employee",
+   "text": "Dhonnobad apnake. Ami chai amar chhuti-r somoy kono kaj jeno pore na thake, tai ekhon je kaj-gulo bolechi shegulo Shetu-te thik kore rakhben. Kichu dorkar hole ami chhuti-r age ekbar ekta call-e bujhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Ekhon shesh ekta kotha: petty cash approval-er jonno chhuti-r somoy kon colleague-ke authority ar access diye rakhben, ar tar ki ki prostuti dorkar?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Amar mone hoy petty cash approval-er jonno Tk 20,000 er upore request-gulo Head of Finance ba kono senior colleague-ke ekbar phone-e bujhiye debo, tahole sheta-i bhalo hobe. Onake ami bole debo field office-er contact number-gulo, ar ekta chhoto note-e bolbo kon amount-e ki korte hobe."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Prepare monthly financial statements for programme budget",
+   "detail": "Prepare monthly financial statements for the programme budget, as stated in the job description.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on monthly financial statements for the programme budget.",
+   "key": null
+  },
+  {
+   "title": "Approve vendor payments and keep payment records",
+   "detail": "Approve vendor payments up to Tk 2,00,000 and maintain payment records, as stated in the job description.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on approving vendor payments and maintaining records.",
+   "key": null
+  },
+  {
+   "title": "Petty cash approval above Tk 20,000",
+   "detail": "Field office petty cash requests above Tk 20,000 are approved by the employee by phone or message, usually the same day.",
+   "quote": "field office-er petty cash request Tk 20,000 er upore hole shudhu amar approval-e jay, phone ba message-e, ar prai same din-e",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Approving field-office petty cash above Tk 20,000 is the same unwritten responsibility as the petty_cash key item.",
+   "key": "petty_cash"
+  },
+  {
+   "title": "Quarterly donor financial reports",
+   "detail": "Prepare quarterly financial reports for donors, as stated in the job description.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on quarterly donor financial reports.",
+   "key": null
+  },
+  {
+   "title": "Monitor budget against actuals and flag variances",
+   "detail": "Monitor budget against actuals and flag variances to the Head of Finance, as stated in the job description.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on monitoring budget against actuals and flagging variances.",
+   "key": null
+  },
+  {
+   "title": "Support annual external audit",
+   "detail": "Support the annual external audit, as stated in the job description.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the job description line about supporting the annual external audit.",
+   "key": null
+  },
+  {
+   "title": "Annual audit preparation folder (March)",
+   "detail": "Each March the employee prepares an audit preparation folder with bank statements, vouchers and schedules before the auditor arrives.",
+   "quote": "Protti bochhor March-e ami audit preparation folder banai (bank statement, voucher, schedule), auditor asar agey.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same work: assembling the March audit preparation folder before auditors arrive.",
+   "key": "audit_folder"
+  },
+  {
+   "title": "Donor A expense reconciliation (monthly)",
+   "detail": "Monthly expense reconciliation for Donor A, using the employee's own template, completed before the 10th with review on the 6th or 7th.",
+   "quote": "protti mashe 10 tarikher agey ami ekta specific donor (Donor A)-er expense reconciliation kori, unar nijer template-e.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same work: monthly expense reconciliation for Donor A using the employee's own template.",
+   "key": "donor_reconcile"
+  },
+  {
+   "title": "Bank relationship management for accounts and signatories",
+   "detail": "The employee is the only contact with the bank relationship manager for account issues and signatory updates.",
+   "quote": "bank-er relationship manager shudhu amar sathei contact kore, account issue ar signatory update niye.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same responsibility: sole contact with the bank relationship manager for account and signatory issues.",
+   "key": "bank_contact"
+  },
+  {
+   "title": "Quarterly VAT and TDS certificate collection",
+   "detail": "Each quarter the employee collects VAT and TDS certificates from vendors, which takes about one week, and nobody reminds them.",
+   "quote": "Protti chokkhe quarter-e ami vendor-der theke VAT ar TDS certificate collect kori, ar eta prai ek shopta lage",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same work: quarterly collection of VAT and TDS certificates from vendors.",
+   "key": "vat_tds"
+  },
+  {
+   "title": "Payroll sheet check before payroll run",
+   "detail": "A junior colleague shows the payroll sheet to the employee before it is sent, and the employee checks it for errors each month.",
+   "quote": "ekjon junior colleague payroll sheet pathanor agey amar kachhe ekbar dekhiye niye, bhul thakle dhore dey.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "The found duty is the same informal pre-send check of a junior colleague's payroll sheet for errors.",
+   "key": "payroll_check"
+  }
+ ]
+}

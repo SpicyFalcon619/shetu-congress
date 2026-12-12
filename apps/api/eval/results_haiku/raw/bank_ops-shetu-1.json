@@ -1,0 +1,200 @@
+{
+ "persona": "bank_ops",
+ "arm": "shetu",
+ "hidden_total": 5,
+ "hidden_found": 5,
+ "hidden_evidenced": 5,
+ "recall": 1.0,
+ "recall_evidenced": 1.0,
+ "duties_found": 9,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "atm_reconcile",
+  "central_bank_return",
+  "cit_signoff",
+  "train_new_joiners",
+  "vault_key"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Shetu, let's start with the monthly branch operations report you prepare for the regional office. Apart from that report, is there any other report, reconciliation or submission you do on a fixed deadline that isn't in the job description? What is it, and when is it due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, ache ekta. Central bank er monthly return er jonno ekta purono report ami run kori, seta ami chara ar keu jane na. Seta 15 tarikher modhye submit hote hoy, tai ami chhuti theke fere ashar agei kono ekta vabe hobe, nahole notun kaj shikhte hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Central bank return chara, apni chara ar kon kon kaj ta approve ba sign-off korte hoy? Jemon cash limit, ledger adjustment ba account opening, ekhane kon kon ta ghotey?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, cash-in-transit sheet jeta Tk 5 lakh er upore, sheta van chharar aage amar signature lagbe. Ei sign korte parbe shudhu ami ar manager. Cash vault-er second key o amar kachhe, tai amar or key holder na thakle vault khola jabe na. Ledger adjustment ba account opening-er jonno amar sign-off lagena, seta alada process."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Branch er baire ke ke ache jara shudhu apnar sathe direct contact kore, jemon auditor, central bank er kono officer, courier ba kono vendor? Ta ke kobe kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Central bank er monthly return er bapare ami chara ar keu contact kore na, ota ami nijei dekhi. Ar protyek Thursday ami branch er pashe thaka ATM booth er cash-out reconcile kori, tai oi booth er bapare keu jodi jigyesh kore, seta tumi dekhbe. Auditor ba courier/vendor er sathe amar regular kono contact nei, tobe kichu asle amar phone-e ask korle hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bochore ba quarter e kon kon kaj ache, jeta sadharonoto mone rakha kothin ba job description e nei? Jemon year-end return, license renewal, ba quarterly file cleanup? Pratibar kobe hoy ar kototuku time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Bochore ba quarter e amar kache ekhon mone pore eman kono kaj nei, year-end return, license renewal ba quarterly file cleanup amar dayitte pore na. Central bank return ta monthly, oita age bolechi. Jodi kono notun kichu dhore pao, seta HR ba manager ke jigyesh kore nio."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Team-er kon colleague apnar kache informal help chay, jemon kono system, file ba process kivabe kaj kore seta jiggesh korte? Ei help ta kotobar hoy, roj na weekly na mashe mashe?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Notun joiner ashle tader prothom ek saptahe ami amar sathe boshiye cheque clearing software shekhai. Eta roj ba mashe mashe hoy na, shudhu notun lok ashle hoy, ar HR eta formally janena. Chhuti te thakar shomoy ei bepar ta amar agei bole dite hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Cheque clearing software, branch ledger ba kono shared file-e apnar ekla access ache, jeta arekjon colleague-er nei? Password chai na, shudhu bolen access ta kon kon system-e ache."
+  },
+  {
+   "speaker": "employee",
+   "text": "Shudhu central bank er purono monthly return report ta amar kache ache, oi system ta keu run korte parbe na, karon process ta amar kachhei. Cheque clearing software-e amar access ache, tobe oi software-e keu ekla amar access ache kina seta ami nishchit kore bolte parchhi na. Branch ledger ba shared file-er bapare amar alada kono access nei jani."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhoro, apni kal theke ekmash chhuti te gelen, tahole branch e sob theke age kon kaj ta bhenge jabe, ar kon jinisti sobcheye boro jhamela hobe?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Sobcheye age bhenge jabe central bank er monthly return, karon oi purono report ami chara keu chalate parbe na, ar 15 tarikhe submit korte hobe. Tar pore cash vault: amar second key chhara vault khola jabe na, ar Tk 5 lakh er upore cash-in-transit sheet-e amar ba manager er signature lagbe. Ei dui jinis-ei sobcheye boro jhamela hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Central bank return banate kon kon data kothay theke ante hoy, ar mot koto ghonta lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Data mainly branch ledger ar cheque clearing software theke ase, ar purono report ta run korar pore oita central bank er format e milate hoy. Exact koto ghonta lage seta ekhon thik kore bolte parchhi na, kintu 15 tarikher ager kichu din lagei, tai ami protimas aage theke shuru kore rakhi."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Ekhon amra prai sob kichu cover korechi. Apni ki ar kono kaj ba jhamela ache, jeta ekhono bolen ni, ar jeta chhuti te colleague-der jana jaruri? Thakle ekta-duita line-e bolen."
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, ekta jinis bolte baki ache: Thursday te ATM booth er cash-out reconciliation ta ami protibar nijei kori, ar ota shudhu amar kachhei ache. Eta tumi chhuti er shomoy cover korbe, nahole booth er hisab mile na."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thursday te ATM booth cash-out reconciliation ta koto ghonta lage, ar apni chhuti te ota kake dite parben, ar kon document ba file-e ota likhe rakhen?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Thursday te ATM booth er reconciliation ta mot dhore 30-40 minute lage, kintu booth er cash-out entry ar counter slip mile dekhte hole ektu beshi shomoy o lagte pare. Ami ekhon pajjonto kono nirdishto colleague ke dei nai, tai Shetu tumi jodi cover korte paro tahole bhalo hoy. Ei kaj er kono alada document nei, ami protibar ledger er sheet e hishab likhe rakhi, seta tumi ledger folder theke pabe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Onek dhonnobad, apnar sob tothya ekhon amader kache ache. Chhuti te colleague-ra ei kaj gulo dhorte parbe. Kono kichu bhul hole ba notun kichu mone pore, HR ba manager ke janiye rakhben."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thanks Shetu, ami chaile kal theke chhuti te thakbo, kichu lagle phone e jiggesh korle hobe. Central bank return ar Thursday ATM booth reconciliation ta amar ledger notes e likhe rakhlam, seta dekhe nio."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Onek dhonnobad, apnar sob tothyo amader kache ache. Chhuti te colleague ra ei kaj gulo dhorte parbe. Kono kichu bhul hole ba notun kichu mone pore gele HR ba manager ke janiye rakhben."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thik ache Shetu, dhonnobad. Ekhon shudhu eta mone rakhben, chhuti theke fere ashar agei amake phone e dhorle ami shadhyo mot dhore dekhe dibo."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Daily cash and cheque clearing processing",
+   "detail": "Process daily cash and cheque clearing for the branch.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on daily cash and cheque clearing.",
+   "key": null
+  },
+  {
+   "title": "Daily branch ledger reconciliation",
+   "detail": "Reconcile the branch ledgers every day.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on daily branch ledger reconciliation.",
+   "key": null
+  },
+  {
+   "title": "Handle account opening documents",
+   "detail": "Handle account opening documents for the branch.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on handling account opening documents.",
+   "key": null
+  },
+  {
+   "title": "Monthly branch operations report for regional office",
+   "detail": "Prepare the monthly branch operations report for the regional office.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on the monthly branch operations report.",
+   "key": null
+  },
+  {
+   "title": "Monthly central bank return (legacy report)",
+   "detail": "Run an older report for the central bank monthly return, pulling data from the branch ledger and cheque clearing software and matching it to the central bank format. Due by the 15th of each month, and the employee starts preparing early.",
+   "quote": "Central bank er monthly return er jonno ekta purono report ami run kori, seta ami chara ar keu jane na.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Running the legacy report for the central bank monthly return is the same responsibility as the hidden central_bank_return duty.",
+   "key": "central_bank_return"
+  },
+  {
+   "title": "Sign-off on cash-in-transit sheets above Tk 5 lakh",
+   "detail": "Sign the cash-in-transit sheet before the van leaves when the amount is above Tk 5 lakh. Only the employee or the manager can sign.",
+   "quote": "Haan, cash-in-transit sheet jeta Tk 5 lakh er upore, sheta van chharar aage amar signature lagbe.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Signing cash-in-transit sheets above Tk 5 lakh is the same responsibility as the key item.",
+   "key": "cit_signoff"
+  },
+  {
+   "title": "Cash vault second key holder",
+   "detail": "Hold the second key for the cash vault. The vault cannot be opened without the employee or the other key holder.",
+   "quote": "Cash vault-er second key o amar kachhe, tai amar or key holder na thakle vault khola jabe na.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Holding the second key for the cash vault is the same responsibility as the key item.",
+   "key": "vault_key"
+  },
+  {
+   "title": "Thursday ATM booth cash-out reconciliation",
+   "detail": "Reconcile the ATM booth cash-out every Thursday, taking about 30 to 40 minutes, and record it on the ledger sheet. Only the employee currently does this.",
+   "quote": "Ar protyek Thursday ami branch er pashe thaka ATM booth er cash-out reconcile kori",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Thursday reconciliation of the ATM booth cash-out is the same weekly task as the key item.",
+   "key": "atm_reconcile"
+  },
+  {
+   "title": "Train new joiners on cheque clearing software",
+   "detail": "Train new joiners on the cheque clearing software during their first week by sitting with them. This happens only when new staff join.",
+   "quote": "Notun joiner ashle tader prothom ek saptahe ami amar sathe boshiye cheque clearing software shekhai.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Training new joiners on the cheque clearing software in their first week matches the key item.",
+   "key": "train_new_joiners"
+  }
+ ]
+}

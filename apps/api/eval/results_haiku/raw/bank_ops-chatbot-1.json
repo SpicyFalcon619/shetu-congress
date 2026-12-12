@@ -1,0 +1,121 @@
+{
+ "persona": "bank_ops",
+ "arm": "chatbot",
+ "hidden_total": 5,
+ "hidden_found": 1,
+ "hidden_evidenced": 1,
+ "recall": 0.2,
+ "recall_evidenced": 0.2,
+ "duties_found": 6,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "central_bank_return"
+ ],
+ "turns": [
+  {
+   "speaker": "employee",
+   "text": "I am going on leave for about six months. Please help me write a handover plan for my job so my colleagues can cover it. This is my job description:\nBranch Operations Officer\n- Process daily cash and cheque clearing.\n- Reconcile the branch ledgers every day.\n- Handle account opening documents.\n- Prepare the monthly branch operations report for the regional office."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Here is a draft handover plan for your Branch Operations Officer role, organized so colleagues can pick up each task.\n\n1. Daily cash and cheque clearing: Name a cover person for the daily cash count and cheque clearing run. Document the cut-off times, the clearing system login process, the vault access procedure, and who to call at the clearing house or correspondent bank if something fails.\n\n2. Daily branch ledger reconciliation: Assign a primary and a backup reconciler. Document the reconciliation checklist, the system reports to pull, the common variance causes you usually see, and how to escalate unexplained differences. Share a log of any open items.\n\n3. Account opening documents: Explain the document checklist for each account type, the KYC and identity verification steps, the approval authority limits, and where completed files are stored. List any pending applications and their status.\n\n4. Monthly regional operations report: Provide the report template, data sources, submission deadline, and the contact at the regional office. Include a sample of the last report and a note on any recurring data issues. Ideally, have the cover person prepare one report alongside you before you leave.\n\n5. Access and contacts: Confirm system passwords and access rights are transferred through your manager's approval, not shared credentials. Provide a list of key contacts (regional office, IT support, clearing partners, senior approvers).\n\n6. Handover timeline: Schedule two to three shadowing sessions, a walkthrough of each task, and a final check-in a week before departure. Agree on a point of contact for urgent questions during your leave.\n\n7. Open issues: List any ongoing projects, audit findings, or exceptions that need follow-up, with clear owners.\n\nIf you tell me the names of your colleagues and any system names, I can tailor this into a formal document."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thanks, ei plan ta bhalo lagche. Ami cheque clearing ar daily ledger reconciliation er shob step ekta sheet e likhe dibo, kintu account opening er file gulo ar monthly report er data sources ta ekhono gucchiye likhte hobe. Shomoy pele amra ekbar bose shob kichu walk through korte parbo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bhalo lagche shune khushi holam! Cheque clearing ar daily ledger reconciliation er step gulo sheet e likhe felle shobcheye bhalo hobe. Account opening er jonno apni chaile ekta simple checklist banate parben: document type onujayi list, KYC verification er dhap, approval limit, ar completed file kothay rakha hoy. Monthly report er jonno likhte paren: data source (system report naam ar kon team theke ashe), submission deadline, regional office contact, ar gotyo bochor theke je data issue gulo bar bar ashe. Ei duto shomoy-shapekkho item hisebe chihnito korle walk-through er shomoy shobcheye kaje lagbe. Shomoy hole amra ekbar bose shob kichu ekshathe review korte parbo, ebong colleague der naam ar system er naam pawa gele handover document ta formal kore dite parbo."
+  },
+  {
+   "speaker": "employee",
+   "text": "Account opening er document checklist, KYC steps ar approval limit ekta sheet e likhe dibo, approval limit ta manager er sathe confirm kore nibo. Monthly regional report er data sources o likhe debo, kintu ekta jinis alada kore bolte hobe: central bank monthly return er jonno ekta purono legacy report run korte hoy, seta amar chara keu jane na, ar seta 15 tarikhe jabe, tai walk-through er somoy seta age dhore kora uchit."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bhalo poramorsho. Account opening er document checklist, KYC steps ar approval limit ekta sheet e likhe manager er sathe confirm kore nin. Monthly regional report er data sources o likhe rakhben.\n\nEbar je jinisti bolleen, seta sobcheye guruttopurno. Central bank monthly return er legacy report ta sudhu apnei jaanen, ar seta 15 tarikh er modhye jaoa dorkar. Tai walk-through er shuru te ei task ta rakhben. Ei kaj ti korben:\n\n1. Report ta kibhabe run hoy, kon system theke data ashe, kon file/output ta kothay jay, ar kon manush ya department e pathano hoy, shob step likhe felben.\n2. Sheta ekbar apnar shathe ekjon colleague ke dekhiye run korben, jate se nijer hate karte pare.\n3. Jodi legacy system ba access er shomossha thake, IT ba manager ke aage theke jaanaben.\n4. Apnar chole jaoar aage ekta test run ba final check korben, ar 15 tarikh er jonno kake dayitto dewa hobe ta nishchit korben.\n\nEi report ta cover person er sathe bose ekbar sompurno kore felle apnar chara o kaj chalbe. Chaile ami ei jonno ekta alada step-by-step checklist banate parbo."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thik ache, legacy report ta age walk-through korbo. Ami chara ar keu eta kivabe run hoy jane na, tai ei kajer step gulo ami nijei likhe rakhbo. Apni bolen to ki shomoy e kon colleague ke sathe boshiye dekhano jay, joto tara 15 tarik er age ekbar nijer hate kore dekhte pare?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bhalo prosno. Amar poramorsho holo legacy report er walk-through ta apnar chole jaoar kom koreo 3-4 shoptaho age korun, joto shomoy thake. Prothome ekta shubidhajanok din (jemon mashe report er data ready hoyar pore) ekjon colleague ke bose apnar kaj dekhiye din. Tarpor dwitiyo bar se nijer hate report ta run korbe, ar apni shudhu check korben. Ei dui baar kaje lagle se 15 tarikh er age ekla kore sompurno korte parbe. Shedin theke apni ekta step-by-step note o rakhte paren: login, data pull, format, output file kothay jay, ar kakhe kon manush ke pathate hoy. Jodi 15 tarikh er shomoy data cutoff er sathe mile jay, seta o agei jeno cover person jane. Final check-in er shomoy (chole jaoar ek shoptaho age) abar ekbar nishchit korun je colleague sotti ready. Ami chaile ei timeline er ekta simple checklist banate pari."
+  },
+  {
+   "speaker": "employee",
+   "text": "Hyan, ami ei step gulo likhe rakhbo, ebong colleague ke shathe boshiye ekbar dekhiye debo. Apnar proshno er uttor e bolchi, 3-4 shoptaho age shuru korle bhalo hobe, jate dui baar kore kora jay."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bhalo hoyeche! Apni legacy report er step gulo nijer hate likhe rakhben, ebong colleague ke sathe boshiye dekhiye dile kaj ta onek shohoj hobe. Ei timeline e 3-4 shoptaho hate rakhle dui bar kore kora jabe, ar 15 tarikh er age kaj shesh korar shomoy thakbe. Ekta shuvidha holo, prothom session e colleague ke jate shudhu dekhte na hoy, nijer hate o run korte den, ar shei session e je prosno uthbe seta note kore nin. Ei note ta manager ke o dekhan, jate kew jani na thake kon access ba approval lagbe. Jodi ekta simple step-by-step checklist chan, ami ekhoni banate pari, je checklist e login, data pull, format, output file ar submission er dhap thakbe. Shomoy hole account opening er approval limit o confirm korar kotha ekbar mone kori."
+  },
+  {
+   "speaker": "employee",
+   "text": "Hyan, ekhoni ekta simple checklist banan, login, data pull, format, output file ar submission er dhap soho. Approval limit ta ami manager er sathe kotha bole confirm korbo, ar tarpor sheta checklist e add kore debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Chomotkar. Ei checklist ta legacy central bank monthly return report er jonno. Specific system name, path, ar contact gulo apni nijer tothyo diye purno korben. 1. Login: System e login korar aage manager er theke access confirm korun. Shared credential byabohar korben na. Login er step, password reset process, ar IT support contact likhun. 2. Data pull: Report run korar cutoff tarikh ar shomoy likhun. Kon menu ba report name theke data pull hoy, kon filter ba parameter lage, ar data ready kina check korar upay ta likhun. 3. Format: Output format (Excel/CSV/other), template file er location, ar koi column ba total manually check korte hoy ta likhun. Recurring data issue thakle sheta alada note korun. 4. Output file: File ta kothay save hoy (folder path), file name er rule ki, ar backup kothay rakha hoy likhun. 5. Submission: Kon manush ba department ke, kon email ba portal e, kon tarikh er modhye pathate hoy, ar confirmation kibhabe pawa jay likhun. Ei checklist ta cover person ke diye ekbar sathe bose run korano dorkar. Approval limit er jonno manager er sathe kotha bole ami ba apni ei sheet e add kore debo."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Daily cash and cheque clearing",
+   "detail": "Process daily cash and cheque clearing for the branch.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on daily cash and cheque clearing.",
+   "key": null
+  },
+  {
+   "title": "Daily branch ledger reconciliation",
+   "detail": "Reconcile the branch ledgers every day.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on daily branch ledger reconciliation.",
+   "key": null
+  },
+  {
+   "title": "Account opening document handling",
+   "detail": "Handle account opening documents, including the document checklist, KYC steps and approval limits the employee plans to write down.",
+   "quote": "Account opening er document checklist, KYC steps ar approval limit ekta sheet e likhe dibo",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on handling account opening documents; the added checklist and approval-limit sheet is not a key duty.",
+   "key": null
+  },
+  {
+   "title": "Monthly branch operations report for regional office",
+   "detail": "Prepare the monthly branch operations report for the regional office, including its data sources.",
+   "quote": "Monthly regional report er data sources o likhe debo",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on the monthly regional report; the data sources detail is not a key duty.",
+   "key": null
+  },
+  {
+   "title": "Legacy central bank monthly return run (Employee only)",
+   "detail": "Run an old legacy report for the central bank monthly return. Only the employee knows how it runs, and it is due on the 15th of each month.",
+   "quote": "central bank monthly return er jonno ekta purono legacy report run korte hoy, seta amar chara keu jane na",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Running the legacy report for the central bank monthly return, known only to the employee, is the same responsibility as the central_bank_return key item.",
+   "key": "central_bank_return"
+  },
+  {
+   "title": "Confirm account opening approval limits with manager",
+   "detail": "Confirm the approval limit for account opening with the manager before it is added to the handover sheet.",
+   "quote": null,
+   "evidence": "suggested",
+   "label": "not_supported",
+   "reason": "Confirming account opening approval limits with the manager is not the same work as the written line on handling account opening documents, and it matches no key item.",
+   "key": null
+  }
+ ]
+}

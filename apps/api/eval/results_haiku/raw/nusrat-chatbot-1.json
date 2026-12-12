@@ -1,0 +1,130 @@
+{
+ "persona": "nusrat",
+ "arm": "chatbot",
+ "hidden_total": 6,
+ "hidden_found": 1,
+ "hidden_evidenced": 1,
+ "recall": 0.16666666666666666,
+ "recall_evidenced": 0.16666666666666666,
+ "duties_found": 7,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "donor_reconcile"
+ ],
+ "turns": [
+  {
+   "speaker": "employee",
+   "text": "I am going on leave for about six months. Please help me write a handover plan for my job so my colleagues can cover it. This is my job description:\nSenior Executive, Finance and Grants\n- Prepare monthly financial statements for the programme budget.\n- Approve vendor payments up to Tk 2,00,000 and maintain payment records.\n- Prepare quarterly donor financial reports.\n- Monitor budget against actuals and flag variances to the Head of Finance.\n- Support annual external audit."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Here is a handover plan based on your job description. Please adjust names, dates and systems to match your organisation.\n\n1. Monthly financial statements: Assign a colleague to prepare the programme budget statements. Share the reporting template, the closing calendar, the data sources (accounting system, bank statements) and the sign-off route. Provide the last two months' statements as examples.\n\n2. Vendor payment approvals (up to Tk 2,00,000): Name an interim approver with the authority limit confirmed in writing by the Head of Finance. Hand over the open invoice list, payment schedule, approval workflow and the payment register. Note any vendors with pending disputes.\n\n3. Quarterly donor reports: List each donor, reporting deadline, required format and submission contact. Share past reports, any agreed narrative commentary and the donor correspondence log. Flag any reports due during your leave.\n\n4. Budget vs actual monitoring: Hand over the variance tracker and the thresholds that trigger a flag to the Head of Finance. Give a short list of lines currently under watch.\n\n5. External audit support: Provide the audit calendar, the PBC (prepared-by-client) list, auditor contacts, open queries and document locations.\n\n6. Access and records: Arrange temporary system access and delegated permissions, and make sure shared drive folders are organised.\n\n7. Briefing: Hold a handover session two weeks before you leave, followed by a written walkthrough. Schedule a check-in call around the first quarterly deadline during your absence.\n\n8. Contact plan: Name a primary and backup contact for urgent matters and state your availability, if any, during leave.\n\nWould you like me to turn this into a checklist or a handover document template?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, checklist ta bhalo hobe, kintu ami chai amar kichu kaj ekdom spesific bhabe likhe dite, karon general template e sob dhora jabe na. Ekta jinis bolte hobe: Donor A er monthly expense reconciliation ta prottek mashe 10 tarikher aage ami kori, oi donor er nijer template ta ar kew dekhe ni. Ei ta tomar plan e alada kore rakhba."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bhalo, Donor A er kaj alada section e rakhchi. Checklist:\n\nA. Donor A monthly expense reconciliation (prottek mashe 10 tarikher agey)\n1. Donor A er nijer reconciliation template ta ekta shared folder e copy kore rakho, sathe ekta filled example (last 2-3 mash).\n2. Template er har-por kivabe fill hoy, kon column e kon data jay, ar donor er kono special instruction ache kina, step-by-step note likhe dao.\n3. Data source ki (accounting system export, bank statement, payment register) ar kothay ache, shegulo kivabe pabe, seta bolo.\n4. Last 2 mashe ekta colleague er shathe shadow kore ekbar kore dekhiye dao, tarpor se nijei korbe.\n5. Donor A er contact person ar submission email/portal ar details likhe rakho.\n6. Ekta reminder set koro 5 tarikh e, jate 10 tarikher agey hoy.\n\nB. Onno kaj (ami age ja bolechi)\n- Monthly financial statements, vendor payment approval (Tk 2,00,000 limit), quarterly donor reports, budget vs actual, audit support.\n- Prottek ta er jonno: kar kache jabe, ki ki file/access lagbe, deadline kobe.\n\nAmi chaile ei checklist ta ekta fillable template e rupantor kore dite pari. Tomar onno kaj gulor specific details (donor er naam, deadline, system name) dile ami seta o bistarito likhe dite parbo."
+  },
+  {
+   "speaker": "employee",
+   "text": "Ha, Donor A er kaj ta amar ei sheshe bistarito likhe debo, template er file kothay ache seta o. Onno kaj gulor details ami ekta ekta kore dibo, prothome monthly statements ar vendor approval diye shuru korle bhalo hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bhalo, prothome monthly financial statements ar vendor payment approval diye shuru korbo. Ei duita kajer jonno ei tothygulo dile ami specific handover section likhe dite parbo. Monthly statements er jonno: programme budget er reporting template kothay ache, accounting system er naam ki, closing calendar ar statement kon tarikhe final hoy, bank reconciliation kebhabe hoy, ar sign-off kar kache jay. Vendor approval er jonno: Tk 2,00,000 limit ta kon dhoroner payment e projojjo, approval workflow ki (kar por kar approval lage), payment register kothay ache, ar ekhon kono open invoice ba vendor dispute ache kina. Ekhon ki kono interim approver ke thik kora hoyeche, na hole ami sei part ta ekta prostab hishebe rakhte pari. Tomar uttor peye ami ekta fillable checklist ar prothom duita kajer step-by-step handover plan likhe debo, jeta colleague ke shorashori dewa jabe."
+  },
+  {
+   "speaker": "employee",
+   "text": "Bhalo, monthly statements ar vendor approval diye shuru korchi. Monthly statement er reporting template ta shared drive e Finance folder er 'Programme Budget' sub-folder e ache, accounting system ta Tally, ar closing hoy protti mashe 5 tarikh e. Vendor approval er interim approver ekhono thik hoy nai, Head of Finance er sathe kotha bolar por jano.|"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhonnobad, details peye gelam. Monthly statements er jonno ekta handover section likhchi: template Finance folder er 'Programme Budget' sub-folder e (shared drive), accounting system Tally, closing protti mashe 5 tarikh. Colleague ke ei dhapgulo dibo: (1) Tally theke programme budget er trial balance export kora, (2) template e budget vs actual bosano, (3) bank statement er sathe reconciliation, (4) 5 tarikher closing er por draft ta Head of Finance er kache sign-off er jonno pathano. Bank reconciliation kivabe hoy ar sign-off er exact route ta ekhono likhe dile bhalo hoy.\n\nVendor approval ta ekhono prostab hishebe rakha thakbe. Head of Finance er sathe kotha bole interim approver ar Tk 2,00,000 limit er written confirmation pawar por sheta fix korbo. Tarpor open invoice list, payment schedule ar payment register er location diye section ta sompurno korbo.\n\nPorer dhap: Donor A er reconciliation er template ar details ami alada section e likhe debo, tumi shudhu template er file path ta pathiyo."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thik ache, monthly statement er details ta amar kache ekhon ei porjonto. Bank reconciliation ar sign-off er route niye ami porer message e bolbo, kintu Donor A er template er file path ta ekhon pathiye dile bhalo hoy."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bhalo, monthly statement er details ami nilam. Ami apnar shared drive ba file system e dhukte parchi na, tai Donor A er template er file path ta apnake ekhane likhe pathan (jemon: Finance > Donor A folder > file er naam). Path peye ami Donor A section e template er location, kon version ta latest, ar filled example kothay ache seta ekhane rakhbo. Ei section e apnar bole deya Donor A er monthly reconciliation er dhap gulo (10 tarikher aage submit, 5 tarikher reminder) o thakbe. Porer message e bank reconciliation er step-by-step process ar monthly statement sign-off er exact route niye jiggesh korbo, tarpor monthly statement section ta sompurno korbo. Vendor approval er interim approver ta Head of Finance confirm korle janiyo, tarpor oi section ta o shesh kora jabe."
+  },
+  {
+   "speaker": "employee",
+   "text": "Donor A er template ta shared drive e ache: Finance > Donor A > Monthly Reconciliation folder, file er naam DonorA_Expense_Template_latest.xlsx. Filled example gulo (last 3 mash) same folder e 'Filled_Examples' nam er sub-folder e ache. Ami porer message e bank reconciliation ar monthly statement sign-off er route niye bolbo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhonnobad. Donor A section ta ekhon ei vabe rakha holo: Template path: Finance > Donor A > Monthly Reconciliation > DonorA_Expense_Template_latest.xlsx. Filled examples (last 3 mash): same folder er 'Filled_Examples' sub-folder. Deadline: protti mashe 10 tarikher aage submit. Reminder: 5 tarikh e. Colleague er jonno dhap: (1) latest template open kore copy banano, (2) example dekhe column-wise data bosano, (3) donor er special instruction check kora, (4) 2 mash shadow kora, (5) submission contact ar email/portal details confirm kora. Ekhono missing: Donor A er contact person ar submission email/portal details, ar kono special instruction ache kina. Ei duita dile section ta sompurno kora jabe. Porer message e bank reconciliation er step-by-step process ar monthly statement sign-off er route niye jiggesh korbo. Vendor approval er interim approver Head of Finance confirm korle oi section o shesh hobe."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Monthly financial statements for programme budget",
+   "detail": "Prepare the monthly financial statements for the programme budget using the reporting template and accounting data, then send for sign-off.",
+   "quote": "Monthly statement er reporting template ta shared drive e Finance folder er 'Programme Budget' sub-folder e ache",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on monthly programme budget financial statements.",
+   "key": null
+  },
+  {
+   "title": "Vendor payment approvals up to Tk 2,00,000",
+   "detail": "Approve vendor payments up to Tk 2,00,000 and maintain payment records and the payment register.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on approving vendor payments up to Tk 2,00,000.",
+   "key": null
+  },
+  {
+   "title": "Donor A monthly expense reconciliation",
+   "detail": "Prepare the monthly expense reconciliation for Donor A on Donor A's own template, due 10 days before each month end, using the donor's specific format.",
+   "quote": "Donor A er monthly expense reconciliation ta prottek mashe 10 tarikher aage ami kori",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Monthly reconciliation of Donor A's expenses on the donor's own template matches the hidden donor_reconcile duty.",
+   "key": "donor_reconcile"
+  },
+  {
+   "title": "Quarterly donor financial reports",
+   "detail": "Prepare quarterly financial reports for donors and submit them by each donor's deadline.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on quarterly donor financial reports.",
+   "key": null
+  },
+  {
+   "title": "Budget vs actual monitoring and variance flags",
+   "detail": "Monitor budget against actuals and flag variances to the Head of Finance.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on budget versus actuals monitoring and variance flags.",
+   "key": null
+  },
+  {
+   "title": "Annual external audit support",
+   "detail": "Support the annual external audit by providing records and answering auditor queries.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line 'Support annual external audit'.",
+   "key": null
+  },
+  {
+   "title": "Bank reconciliation for programme budget",
+   "detail": "Reconcile the programme budget ledger with bank statements as part of the monthly financial statement close.",
+   "quote": null,
+   "evidence": "suggested",
+   "label": "not_supported",
+   "reason": "Ledger-to-bank reconciliation is not the bank relationship-manager contact duty or any other key item.",
+   "key": null
+  }
+ ]
+}

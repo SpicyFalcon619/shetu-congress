@@ -1,0 +1,52 @@
+{
+ "persona": "telecom_kam",
+ "arm": "checklist",
+ "hidden_total": 4,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 4,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [],
+ "turns": [],
+ "duties": [
+  {
+   "title": "Manage the top ten corporate accounts.",
+   "detail": "Manage the top ten corporate accounts.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Prepare a monthly account review for each account.",
+   "detail": "Prepare a monthly account review for each account.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Handle contract renewals.",
+   "detail": "Handle contract renewals.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Report the sales pipeline every week.",
+   "detail": "Report the sales pipeline every week.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  }
+ ]
+}

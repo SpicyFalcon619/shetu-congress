@@ -1,0 +1,52 @@
+{
+ "persona": "hospital_admin",
+ "arm": "checklist",
+ "hidden_total": 4,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 4,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [],
+ "turns": [],
+ "duties": [
+  {
+   "title": "Prepare the monthly duty roster for administrative staff.",
+   "detail": "Prepare the monthly duty roster for administrative staff.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Manage office supplies and purchase requests.",
+   "detail": "Manage office supplies and purchase requests.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Keep the visitor and vendor records.",
+   "detail": "Keep the visitor and vendor records.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Prepare the monthly administration report for the director.",
+   "detail": "Prepare the monthly administration report for the director.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "persona": "arif",
+ "arm": "checklist",
+ "hidden_total": 4,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 4,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [],
+ "turns": [],
+ "duties": [
+  {
+   "title": "Teach two undergraduate courses per trimester (Software Engi",
+   "detail": "Teach two undergraduate courses per trimester (Software Engineering, Software Engineering Lab).",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Hold weekly office hours.",
+   "detail": "Hold weekly office hours.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Set and grade assessments for assigned courses.",
+   "detail": "Set and grade assessments for assigned courses.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Supervise final-year projects as assigned.",
+   "detail": "Supervise final-year projects as assigned.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  }
+ ]
+}
