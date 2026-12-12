@@ -39,7 +39,32 @@ test("the employee starts the interview and Shetu asks the first question", asyn
   await signIn(page, "nusrat");
   await page.goto("/leaves/leave-nusrat");
   await page.getByRole("button", { name: "Start the interview" }).click();
-  await expect(page.getByLabel(/your answer/i)).toBeVisible();
+  const answer = page.getByLabel(/your answer/i);
+  await expect(answer).toBeVisible();
+  const match = page.getByRole("radio", { name: "Match me" });
+  const english = page.getByRole("radio", { name: "English" });
+  await match.press("ArrowRight");
+  await expect(english).toBeChecked();
+  await expect(english).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(match).toBeChecked();
+
+  await answer.fill("আমি কাজ করি");
+  for (const composition of [{ isComposing: true }, { keyCode: 229 }]) {
+    const uncancelled = await answer.evaluate(
+      (el, init) =>
+        el.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...init }),
+        ),
+      composition,
+    );
+    expect(uncancelled).toBe(true);
+  }
+  await expect(answer).toHaveValue("আমি কাজ করি");
+  await answer.press("Shift+Enter");
+  await expect(answer).toHaveValue("আমি কাজ করি\n");
+  await answer.press("Enter");
+  await expect(answer).toHaveValue("");
 });
 
 test("a manager starts a new leave without giving a reason", async ({ page }) => {

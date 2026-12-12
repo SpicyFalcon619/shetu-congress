@@ -50,22 +50,27 @@ function LanguageSwitch({
         {LANGUAGES.map((l) => {
           const on = l.id === value;
           return (
-            <button
+            <label
               key={l.id}
-              type="button"
-              role="radio"
-              aria-checked={on}
               title={l.hint}
-              disabled={busy}
-              onClick={() => !on && onChange(l.id)}
               className={clsx(
-                "border-r border-line-strong px-2.5 py-1 text-xs last:border-r-0 disabled:cursor-wait",
+                "border-r border-line-strong px-2.5 py-1 text-xs last:border-r-0 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-crimson",
+                busy ? "cursor-wait" : "cursor-pointer",
                 l.id === "bangla" && "font-bangla",
                 on ? "bg-sunk font-semibold text-ink" : "bg-panel text-muted-foreground hover:text-ink",
               )}
             >
+              <input
+                type="radio"
+                name="interview-language"
+                className="sr-only"
+                value={l.id}
+                checked={on}
+                aria-disabled={busy}
+                onChange={() => !busy && onChange(l.id)}
+              />
               {l.label}
-            </button>
+            </label>
           );
         })}
       </div>
@@ -213,6 +218,8 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => {
+                  // Some IMEs end composition just before the confirming Enter (key code 229).
+                  if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
                     send();
