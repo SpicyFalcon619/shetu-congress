@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 
 from eval.personas import LANGUAGE_STYLE, PERSONAS, Persona
 from shetu_api.ai import tasks
-from shetu_api.ai.gateway import AIError, Gateway, build_provider
+from shetu_api.ai.gateway import TOKEN_USE, AIError, Gateway, build_provider
 from shetu_api.ai.schemas import ExtractedDuty
 from shetu_api.config import get_settings
 from shetu_api.domain.rules import quote_is_grounded
@@ -553,6 +553,11 @@ def main() -> None:
                         f"found {result['duties_found']}, unsupported {result['not_supported']} "
                         f"({time.time() - t0:.0f}s)"
                     )
+                    if TOKEN_USE["input"] or TOKEN_USE["output"]:
+                        print(
+                            f"    Anthropic tokens so far: {TOKEN_USE['input']:,} in, "
+                            f"{TOKEN_USE['output']:,} out"
+                        )
     report()
 
 
