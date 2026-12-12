@@ -1,9 +1,12 @@
 """Mandatory annual leave: who has scheduled or taken enough leave this year?
 
-Banks in Bangladesh must make staff in sensitive roles take a block of leave every year, so that
-someone else does the work and irregularities can surface (Bangladesh Bank, BRPD Circular 15 of
-2018). This module only counts. The number of days is a setting, not a fixed fact: confirm it
-against the circular before quoting it (project task E3).
+Banks in Bangladesh are covered by Bangladesh Bank's BRPD Circular No. 15 of 25 October 2018,
+"Regarding Employee Transfer and Mandatory Annual Leave" (the title is confirmed on bb.org.bd; the
+circular is published in Bangla only). The idea is that someone else does the work during the leave
+so irregularities can surface. News reports say 10 days, but the exact number of days, which staff
+it covers and whether the days must be one block are NOT yet confirmed from the circular's text
+(project task E3), so do not quote them. This module only counts. The number of days is a setting,
+not a fixed fact.
 
 Pure functions, no database. Nothing here asks why anyone is away.
 """
