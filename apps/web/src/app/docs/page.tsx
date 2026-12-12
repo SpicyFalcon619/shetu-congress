@@ -241,7 +241,7 @@ export default function DocsPage() {
             <li>
               <a
                 className="underline underline-offset-2"
-                href="https://github.com/SpicyFalcon619/shetu-congress"
+                href="https://github.com/team-anomaly-ai/shetu-congress"
               >
                 Source code and documentation
               </a>

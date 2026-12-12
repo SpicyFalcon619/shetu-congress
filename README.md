@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SpicyFalcon619/shetu-congress/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/SpicyFalcon619/shetu-congress/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/team-anomaly-ai/shetu-congress/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/team-anomaly-ai/shetu-congress/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white">
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white">
@@ -288,7 +288,7 @@ A request flows through a route (permission check), a service (load data, call t
 ### Quick start
 
 ```bash
-git clone https://github.com/SpicyFalcon619/shetu-congress.git
+git clone https://github.com/team-anomaly-ai/shetu-congress.git
 cd shetu-congress
 
 # Configure (the defaults work with no API key, using recorded AI replies)

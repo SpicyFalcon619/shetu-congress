@@ -110,3 +110,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** A hosted embedder receives the leave's passages (synthetic in the demo). Cosine scores differ per model, so never reuse 0.5 for another model without measuring. At 0.45 one of 18 off-topic questions slipped through retrieval (the model's cite-or-refuse check would still catch it).
 - **Next person, start here:** `uv run python -m eval.retrieval_eval --shipped` (Ollama with bge-m3 running), then the same with `openrouter` once the key is in `apps/api/.env`.
 - **Setup to refresh:** `ollama pull bge-m3` for the local embedder.
+
+### 2026-12-12: Ahmad Maruf Hossain : repository moved to the team organization
+
+- **Did:** Created the GitHub organization `team-anomaly-ai` and moved the repository to it (`https://github.com/team-anomaly-ai/shetu-congress`). History, collaborators and the public visibility are unchanged; the old address redirects. Invited Hasan (owner), Tonni (owner, invitation pending), Nazha, Rizvy and Sabin (members). Updated the repository address in `README.md`, `docs/deployment.md` and the `/docs` page.
+- **Left unfinished:** Check that Vercel and Render still deploy from the new location (reconnect the GitHub app to the organization if a deploy stops). Everyone should run `git remote set-url origin https://github.com/team-anomaly-ai/shetu-congress.git`. Tonni, Nazha, Rizvy and Sabin must accept their invitations. Update the repository link on the competition portal in the final portal pass.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** Auto-deploy could stop if the Vercel or Render GitHub integration is not installed on the organization.
+- **Next person, start here:** Confirm the latest commit on `main` reached both the live web app and the API.
+- **Setup to refresh:** the git remote (above).

@@ -20,7 +20,7 @@ The schema is created by Alembic when the API starts; nothing needs to be run in
 
 ## 2. API: Render
 
-1. At [render.com](https://render.com) choose **New → Web Service** and select `SpicyFalcon619/shetu-congress` (or paste the public repository URL).
+1. At [render.com](https://render.com) choose **New → Web Service** and select `team-anomaly-ai/shetu-congress` (or paste the public repository URL).
 2. Settings:
 
    | Field | Value |
