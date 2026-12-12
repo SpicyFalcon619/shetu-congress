@@ -44,6 +44,11 @@ ARM_NAMES = {
     "shetu_local": "Shetu interview on a local model (interviewer and extractor)",
 }
 OUT = Path(__file__).parent / "results"
+# AI NOTE: --hard switches to an employee who answers vaguely first, the way real people often do,
+# and names an unwritten item only when a question asks for specifics. A fixed form cannot ask a
+# follow-up, so this mode tests adaptive questioning. It favours follow-up by construction, which
+# is why it is reported separately from the standard employee and never mixed with it.
+HARD = False
 
 FORM_QUESTIONS = [
     "What are your main duties?",
@@ -95,6 +100,26 @@ def render(turns: Turns, you: str = "YOU", other: str = "ASSISTANT") -> str:
     return "\n".join(f"{other if s == 'shetu' else you}: {t}" for s, t in turns)
 
 
+STANDARD_RULES = (
+    "Rules: answer only what the last message asks, in one to four sentences, the way a real "
+    "person writes in a chat. Be truthful. Never list your whole job at once. Mention one of "
+    "the unwritten items only when the last message asks about that kind of work (reports "
+    "with deadlines, approvals and signatures, people outside the team, yearly or quarterly "
+    "work, things colleagues rely on you for, systems only you can open, what would break "
+    "first) or asks about it directly. If the message is vague, for example 'what do you "
+    "do?', describe only your written job description. Never invent duties that are not "
+    "listed above. Never say why you are on leave."
+)
+HARD_RULES = (
+    "Rules: answer in one short sentence, the way a busy person writes in a chat. Be truthful. "
+    "Your first answer to a broad question about any kind of work is vague: say you handle a few "
+    "things, or the usual ones, without naming an unwritten item. Name a specific unwritten item "
+    "only when the last message asks for specifics: which one, who, how large, how often, or what "
+    "exactly. A generic question such as 'anything else?' gets 'no, I think that covers it'. "
+    "Never invent duties that are not listed above. Never say why you are on leave."
+)
+
+
 def sim_answer(gw: Gateway, p: Persona, turns: Turns) -> str:
     facts = "\n".join(f"- {h.title}: {h.fact}" for h in p.hidden)
     system = (
@@ -102,14 +127,7 @@ def sim_answer(gw: Gateway, p: Persona, turns: Turns) -> str:
         f"helping you hand your job over. Write in {LANGUAGE_STYLE[p.language]}.\n\n"
         f"YOUR WRITTEN JOB DESCRIPTION:\n{p.job_description}\n\n"
         f"WORK YOU DO THAT IS NOT WRITTEN DOWN (private facts):\n{facts}\n\n"
-        "Rules: answer only what the last message asks, in one to four sentences, the way a real "
-        "person writes in a chat. Be truthful. Never list your whole job at once. Mention one of "
-        "the unwritten items only when the last message asks about that kind of work (reports "
-        "with deadlines, approvals and signatures, people outside the team, yearly or quarterly "
-        "work, things colleagues rely on you for, systems only you can open, what would break "
-        "first) or asks about it directly. If the message is vague, for example 'what do you "
-        "do?', describe only your written job description. Never invent duties that are not "
-        "listed above. Never say why you are on leave."
+        + (HARD_RULES if HARD else STANDARD_RULES)
     )
     body = f"CONVERSATION SO FAR:\n{render(turns)}\n\nWrite your next message."
     return retry(
@@ -388,6 +406,22 @@ def report() -> None:
             lines.append(
                 f"| {p.name} ({p.language}) | {len(p.hidden)} | " + " | ".join(cells) + " |"
             )
+    modes = sorted({str(r.get("employee_mode", "standard")) for r in runs})
+    lines += [
+        "",
+        "## Simulated employee",
+        "",
+        "Mode: "
+        + ", ".join(modes)
+        + ". "
+        + (
+            "The employee answers vaguely first and names an unwritten item only when asked "
+            "for specifics, so this tests follow-up questions; a fixed form cannot ask one."
+            if "hard" in modes
+            else "The employee is cooperative: it names an unwritten item whenever a question "
+            "touches that kind of work."
+        ),
+    ]
     recorded = sorted({str(r["cloud_model"]) for r in runs if r.get("cloud_model")})
     if recorded:
         models_text = (
@@ -522,6 +556,11 @@ def main() -> None:
         help="Ollama model name for the shetu_local arm (default: SHETU_LOCAL_MODEL)",
     )
     ap.add_argument(
+        "--hard",
+        action="store_true",
+        help="employee answers vaguely first and gives specifics only when asked",
+    )
+    ap.add_argument(
         "--out",
         default="",
         help="results folder (default eval/results); use another one to keep runs apart",
@@ -532,9 +571,10 @@ def main() -> None:
         "--rejudge", action="store_true", help="ask the judge again where a verdict is missing"
     )
     args = ap.parse_args()
-    global OUT
+    global OUT, HARD
     if args.out:
         OUT = Path(args.out)
+    HARD = args.hard
     (OUT / "raw").mkdir(parents=True, exist_ok=True)
     if args.rejudge:
         settings = get_settings().model_copy(update={"ai_record": False})
@@ -566,6 +606,7 @@ def main() -> None:
                         continue
                     t0 = time.time()
                     result = run_one(gw, p, arm, args.extract_every, local_gw)
+                    result["employee_mode"] = "hard" if HARD else "standard"
                     result["cloud_model"] = (
                         f"{settings.ai_provider}:{active_model(settings, settings.ai_provider)}"
                         + (f" (fallback {settings.ai_fallback})" if settings.ai_fallback else "")

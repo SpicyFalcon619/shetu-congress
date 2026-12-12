@@ -171,7 +171,7 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Stubbed or fake:** Nothing.
 - **Broken or risky:** The form reaches the same recall as the interview, so never claim "better questions". The simulated employee is cooperative and the judge shares a model family; say so.
 - **Next person, start here:** `apps/api/eval/results_haiku/results.md`, then the local arm.
-- **Setup to refresh:** the Anthropic key in `apps/api/.env`; about $2.3 of the $5 credit was used.
+- **Setup to refresh:** the Anthropic key in `apps/api/.env`. The console showed about $0.27 spent of the $5 credit after the evaluation (an earlier note here said $2.3: wrong).
 
 ### 2026-12-12: Ahmad Maruf Hossain : the cover page names the real approver; path to a pilot
 

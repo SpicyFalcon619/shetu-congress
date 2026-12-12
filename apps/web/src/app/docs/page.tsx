@@ -260,9 +260,11 @@ export default function DocsPage() {
           </div>
           <ul className="grid list-disc gap-2 pl-5">
             <li>
-              A plain fixed form found as many hidden duties as the Shetu interview. In this simulation the
-              questions were not the difference. What Shetu adds is the evidence on every duty, the twelve
-              rules, the separate approver and the audit trail, which a simulation like this does not measure.
+              A plain fixed form found as many hidden duties as the Shetu interview. The form asks about the
+              same areas the interviewer probes, so it is a strong baseline, not a naive one. In this
+              simulation the questions were not the difference. What Shetu adds is the evidence on every duty,
+              the twelve rules, the separate approver and the audit trail, which a simulation like this does
+              not measure.
             </li>
             <li>
               The simulated employee is cooperative and the judge is a model from the same family, so these
