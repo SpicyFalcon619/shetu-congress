@@ -1,12 +1,13 @@
 """Mandatory annual leave: who has scheduled or taken enough leave this year?
 
-Banks in Bangladesh are covered by Bangladesh Bank's BRPD Circular No. 15 of 25 October 2018,
-"Regarding Employee Transfer and Mandatory Annual Leave" (the title is confirmed on bb.org.bd; the
-circular is published in Bangla only). The idea is that someone else does the work during the leave
-so irregularities can surface. News reports say 10 days, but the exact number of days, which staff
-it covers and whether the days must be one block are NOT yet confirmed from the circular's text
-(project task E3), so do not quote them. This module only counts. The number of days is a setting,
-not a fixed fact.
+Bangladesh Bank's BRPD Circular No. 15 of 25 October 2018 ("Regarding Employee Transfer and
+Mandatory Annual Leave", published in Bangla only, read in full on 12 Dec 2026, task E3) tells every
+scheduled bank to give employees working in branches 10 days of uninterrupted leave once a year.
+Anyone who takes recreation leave that year is not entitled to it that year. During the leave the
+branch reviews that person's previous year of work, so someone else does the work and irregularities
+can surface. The circular covers branch employees in general, not only sensitive roles, and it does
+not say whether the 10 days are calendar or working days; this module counts calendar days. It does
+not model the recreation-leave exception. This module only counts. The number of days is a setting.
 
 Pure functions, no database. Nothing here asks why anyone is away.
 """

@@ -137,3 +137,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** If a push stops deploying, check Vercel (Settings, Git) and Render (Settings, Build, Source).
 - **Next person, start here:** nothing about hosting is open.
 - **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : BRPD Circular 15 read in full (E3 done)
+
+- **Did:** Read BRPD Circular No. 15 of 25 Oct 2018 from the Bangla PDF (downloaded by the leader from bb.org.bd; the site blocks automated fetches). It requires banks to give employees working in branches 10 days of uninterrupted leave once a year (no mandatory leave that year for anyone who takes recreation leave), to review that person's previous year of work during the leave, and to transfer staff every 3 years. It does not say "sensitive roles" and does not say calendar or working days. Corrected the code comments (`domain/compliance.py`, `config.py`) and the E3 row in `PROJECT-STATE.md`.
+- **Left unfinished:** The product does not model the recreation-leave exception, and counts calendar days. Say so if asked.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** Never write "sensitive roles" about this circular.
+- **Next person, start here:** Use the wording in the E3 row for the portal, the deck and the pitch.
+- **Setup to refresh:** none.

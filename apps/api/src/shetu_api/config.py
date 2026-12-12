@@ -27,8 +27,8 @@ class Settings(BaseSettings):
     demo_password: str = "shetu-demo-2026"
 
     # Mandatory annual leave: days of one unbroken leave a person must take each year. The
-    # figure comes from the organization's policy (for banks, the central bank's circular);
-    # confirm it before quoting it.
+    # figure comes from the organization's policy. For banks in Bangladesh, BRPD Circular No. 15 of
+    # 25 Oct 2018 sets 10 uninterrupted days a year for branch employees (confirmed from the circular).
     mandatory_leave_days: int = 10
 
     # AI provider. "replay" serves recorded replies and never calls a network model.
