@@ -207,8 +207,24 @@ test("a cover colleague opens their signed link with no account and asks the han
   await phone.getByRole("button", { name: "Ask" }).click();
   await expect(phone.getByText(/Role Map · Bank reconciliation/)).toBeVisible();
 
+  const coverApi = "**/api/v1/cover/*";
+  await phone.route(coverApi, (route) => route.abort("failed"), { times: 1 });
+  await phone.reload();
+  const unavailable = phone.getByRole("heading", { name: "Could not load the cover plan" });
+  await expect(unavailable).toBeVisible();
+  await expect(phone.getByText("Synthetic demo data", { exact: true })).toBeVisible();
+  await expect(phone.getByText("This link is no longer active")).toHaveCount(0);
+  await phone.route(coverApi, (route) => route.fulfill({ status: 503, json: {} }), { times: 1 });
+  const retry = phone.getByRole("button", { name: "Try again" });
+  await Promise.all([phone.waitForResponse((response) => response.status() === 503), retry.click()]);
+  await expect(unavailable).toBeVisible();
+  await retry.click();
+  await expect(phone.getByRole("heading", { name: /covering for Farhana/ })).toBeVisible();
+
   await phone.goto("/cover/forged.link.1.x");
   await expect(phone.getByRole("heading", { level: 1, name: "This link is no longer active" })).toBeVisible();
+  await expect(phone.getByText("Synthetic demo data", { exact: true })).toBeVisible();
+  await expect(retry).toHaveCount(0);
   await fresh.close();
 });
 

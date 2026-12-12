@@ -6,7 +6,7 @@ import { Suspense } from "react";
 
 import { ArchLogo } from "@/components/arch-logo";
 import { AskPanel } from "@/components/leave/ask-handover";
-import { Panel, PanelHeader } from "@/components/shared";
+import { Button, Panel, PanelHeader } from "@/components/shared";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api, unwrap } from "@/lib/api/client";
 import { formatDate, formatTaka } from "@/lib/format";
@@ -24,10 +24,18 @@ function CoverView() {
   const { token } = useParams<{ token: string }>();
   const brief = useQuery({
     queryKey: ["cover", token],
-    queryFn: () => unwrap(api.GET("/api/v1/cover/{token}", { params: { path: { token } } })),
+    queryFn: async () => {
+      const { data, response } = await api.GET("/api/v1/cover/{token}", { params: { path: { token } } });
+      // Only the cover endpoint's 404 confirms that the link is inactive.
+      if (response.status === 404) return null;
+      if (!response.ok || !data) throw new Error("Could not load the cover plan.");
+      return data;
+    },
+    // A paused offline query would otherwise leave the loading skeleton on screen.
+    networkMode: "always",
     retry: false,
   });
-  const b = brief.data;
+  const b = brief.isError ? undefined : brief.data;
   const employee = b?.employee_name.split(" ")[0] ?? "";
 
   return (
@@ -38,7 +46,9 @@ function CoverView() {
             <ArchLogo className="h-6 w-auto" />
             <span className="font-semibold">Shetu</span>
           </span>
-          {b && <span className="truncate text-xs text-muted-foreground">{b.organization}</span>}
+          <span className="truncate text-xs text-muted-foreground">
+            {b ? b.organization : "Synthetic demo data"}
+          </span>
         </div>
       </header>
 
@@ -48,6 +58,18 @@ function CoverView() {
             <Skeleton className="h-8 w-2/3" />
             <Skeleton className="h-40" />
           </div>
+        ) : brief.isError ? (
+          <Panel>
+            <div className="px-5 py-10 text-center">
+              <h1 className="font-medium">Could not load the cover plan</h1>
+              <p className="mx-auto mt-1 mb-4 max-w-sm text-[13px] text-muted-foreground">
+                Check your connection or try again in a moment.
+              </p>
+              <Button onClick={() => void brief.refetch()} busy={brief.isFetching}>
+                Try again
+              </Button>
+            </div>
+          </Panel>
         ) : !b ? (
           <Panel>
             <div className="px-5 py-10 text-center">

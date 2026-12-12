@@ -34,14 +34,14 @@ Judging criteria: Innovation 20, Technical execution 20, Business model and glob
 - During leave: "Ask the handover" (BM25 retrieval, cited answers or a refusal logged for the manager); changes in plain words; cover colleagues get a signed link and need no account.
 - Return: return check and a lighter start; the leave cannot close until it fits.
 - Safety: sign-in with signed sessions, AI call limits per person, an audit log, synthetic data labelled on every screen.
-- Quality: 51 API tests, 9 browser tests, CI on every push.
+- Quality: 15 browser tests passed locally on 12 Dec. Current API suite count pending verification. CI runs on every push.
 - The API is kept awake by an uptime monitor.
 
 ## Tasks
 
 Anyone can take any row. Set a row to `In progress` with your name and the date before you start, and to `Done` when it is finished. Status words: `Not started`, `In progress`, `Done`. Task IDs are stable; never reuse one.
 
-The front-end rows (U1 to U9) wait for the front-end research: see `docs/FRONTEND-BRIEF.md`. Do not restyle screens until `docs/frontend-research.md` exists. Functional fixes and new functional pages are fine.
+Tonni approved only the six P0 corrections in U12 to U17 from `docs/frontend-research.md`. Broader redesign approval is pending. See the 12 Dec handoff for verification limits.
 
 | ID | Area | Task | Needed by | Status | Claimed by | Notes |
 |---|---|---|---|---|---|---|
@@ -71,13 +71,13 @@ The front-end rows (U1 to U9) wait for the front-end research: see `docs/FRONTEN
 | U8 | Front end | Rewrite small texts in plain words: empty states, button labels, errors, Bangla strings | 13 Dec | Not started | | |
 | U9 | Front end | Three five-minute sessions with people who have never seen Shetu; note where they hesitate (also evidence for E2) | 14 Dec | Not started | | |
 | U10 | Front end | Device QA: test the interview, cover plan and the cover colleague page on a laptop, a projector size, a tablet and two real phones (Android and iPhone), in Chrome, Edge and Safari; list and fix what breaks | 16 Dec | Not started | | Our mentor asked for this specifically |
-| U11 | Front end | Research the redesign before implementation; audit the screens and accessibility, and write `docs/frontend-research.md` | 13 Dec | In progress | Tonni, 12 Dec | Research document and 33-scan axe evidence ready for review. Participant sessions and physical-phone observations expected 13 Dec; Safari and actual-projector checks remain unverified. All five web checks pass, including 11 browser tests. U1 to U10 implementation awaits Tonni's explicit approval |
+| U11 | Front end | Research the redesign before implementation; audit the screens and accessibility, and write `docs/frontend-research.md` | 13 Dec | In progress | Tonni, 12 Dec | Research and original 33-scan baseline published. P0 follow-up in U12 to U17. Participant sessions and physical-phone observations expected 13 Dec. Safari and actual projector checks pending. |
 | U12 | Front end | Overview approval queue and R12 | P0 | Done | Tonni, 12 Dec | R12 checked as Rafiq and Farzana, including removal after approval. All five checks passed, 11 browser tests. |
 | U13 | Front end | Interview language keyboard controls and IME submission | P0 | Done | Tonni, 12 Dec | All five checks passed. Arrow keys, simulated IME Enter, Shift+Enter and plain Enter covered. Physical IME pending. |
 | U14 | Front end | Full-screen interview focus containment and restoration | P0 | Done | Tonni, 12 Dec | Shared dialog tested for initial focus, Tab, Shift+Tab, Escape, close button and draft retention. All five checks passed, 12 browser tests. |
 | U15 | Front end | Overview and leaves width at 320, 360, 390 and 768px | P0 | Done | Tonni, 12 Dec | All five checks passed, 15 browser tests. Both routes fit at all four widths as Rafiq, Nusrat and Farzana in Chrome. Physical devices pending. |
 | U16 | Front end | Nine axe findings in the frontend baseline | P0 | Done | Tonni, 12 Dec | Nine rules addressed. Repeat axe on 11 states at 1440, 1280 and 390px found zero violations in 33 scans. Manual contrast checks pending in 12 scans. All five web checks passed. |
-| U17 | Front end | Cover link errors and synthetic notice | P0 | In progress | Tonni, 12 Dec | Verification pending |
+| U17 | Front end | Cover link errors and synthetic notice | P0 | Done | Tonni, 12 Dec | Inactive links have a heading and synthetic notice. Network and 503 failures offer retry. All five checks passed, 15 browser tests. Final axe run found zero violations in 36 scans. Manual contrast review pending. |
 | A5 | Pitch | Name the first pilot after the Congress, honestly: one team to approach (a university department, an NGO finance team or one bank branch), who asked, when, and what was agreed. Do not claim a pilot that is not agreed | 14 Dec | Not started | | Our mentor asked for 2 to 3 lines on this in the submission |
 | S1 | Pitch | Rebuild the deck around what is new (rules, maker-checker, return guard) and name the rival handover tools | 14 Dec | Not started | | |
 | S2 | Pitch | Write the 3-minute pitch, choose the presenter and the Bangla and English mix, rehearse | 24 Dec | Not started | | |
