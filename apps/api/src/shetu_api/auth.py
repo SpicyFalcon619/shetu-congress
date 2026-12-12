@@ -85,10 +85,15 @@ def is_cover_on(session: Session, leave: Leave, person: Person) -> bool:
     )
 
 
+def is_hr_of(person: Person, leave: Leave) -> bool:
+    """SECURITY: HR sees and approves only inside its own organization, never across tenants."""
+    return person.role == Role.HR and person.organization == leave.employee.organization
+
+
 def can_view(session: Session, leave: Leave, person: Person) -> bool:
     return (
         person.id in (leave.employee_id, leave.manager_id)
-        or person.role == Role.HR
+        or is_hr_of(person, leave)
         or is_cover_on(session, leave, person)
     )
 

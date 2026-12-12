@@ -14,9 +14,9 @@ from shetu_api import quota, services
 from shetu_api.ai import tasks
 from shetu_api.ai.gateway import AIError, Gateway, get_embedder, get_gateway
 from shetu_api.ai.schemas import ReturnExplanation
-from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, issue_token, require
+from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, is_hr_of, issue_token, require
 from shetu_api.config import get_settings
-from shetu_api.cover_links import brief, held_duties, outbox, verify_cover_token
+from shetu_api.cover_links import approver_name, brief, held_duties, outbox, verify_cover_token
 from shetu_api.models import (
     AuditEvent,
     ChangeRequest,
@@ -89,9 +89,29 @@ def _employee(leave: Leave, me: Person) -> None:
 def _approver(leave: Leave, me: Person) -> None:
     """R9 and R12: the leave's manager or HR approves, never the person who prepared the plan."""
     require(
-        me.id == leave.manager_id or me.role == Role.HR,
+        me.id == leave.manager_id or is_hr_of(me, leave),
         "Only this leave's manager or HR can approve a plan.",
     )
+
+
+def _planning(leave: Leave) -> None:
+    """The Role Map and the interview belong to the planning stage; later changes go through the
+    plan or the change requests, which are audited and re-checked by the rules."""
+    if leave.status != LeaveStatus.PLANNING:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, "This can only be changed before the cover plan is approved."
+        )
+
+
+def _plan_open(leave: Leave) -> None:
+    """The cover plan can be changed until the leave is at its return stage."""
+    if leave.status not in (LeaveStatus.PLANNING, LeaveStatus.ACTIVE):
+        raise HTTPException(status.HTTP_409_CONFLICT, "The cover plan is closed for changes.")
+
+
+def _demo_only() -> None:
+    if not get_settings().demo_mode:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Not found.")
 
 
 # --- people and leaves ---------------------------------------------------------------------------
@@ -99,6 +119,7 @@ def _approver(leave: Leave, me: Person) -> None:
 
 @router.get("/personas", response_model=list[PersonOut], tags=["People"])
 def personas(session: SessionDep) -> list[Person]:
+    _demo_only()  # SECURITY: the list of everyone is a demo convenience, not for a real deployment
     return list(
         session.scalars(select(Person).order_by(Person.organization, Person.role, Person.name))
     )
@@ -107,6 +128,11 @@ def personas(session: SessionDep) -> list[Person]:
 @router.post("/session", response_model=SessionOut, tags=["People"])
 def sign_in(body: SessionIn, session: SessionDep) -> SessionOut:
     """Sign in with a username and password. Returns a signed token for `Authorization: Bearer`."""
+    if not get_settings().demo_mode:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Sign-in with the demo password is switched off. Use the organization's own sign-in.",
+        )
     person = session.get(Person, body.username.strip().lower())
     password_ok = hmac.compare_digest(body.password.encode(), get_settings().demo_password.encode())
     if person is None or not password_ok:
@@ -174,6 +200,7 @@ def create_leave(body: LeaveIn, session: SessionDep, me: Me) -> LeaveDetail:
 @router.post("/demo/reset", status_code=status.HTTP_204_NO_CONTENT, tags=["Demo"])
 def demo_reset(session: SessionDep, me: Me) -> None:
     """HR only: delete every leave and restore the synthetic demo data."""
+    _demo_only()
     require(me.role == Role.HR, "Only HR can reset the demo.")
     reset(session)
     session.commit()
@@ -191,7 +218,8 @@ def get_leave(leave_id: str, session: SessionDep, me: Me) -> LeaveDetail:
 def audit_log(leave_id: str, session: SessionDep, me: Me) -> list[AuditEvent]:
     leave = _leave(session, leave_id)
     require(
-        me.id == leave.manager_id or me.role == Role.HR, "Only the manager or HR can read the log."
+        me.id == leave.manager_id or is_hr_of(me, leave),
+        "Only the manager or HR can read the log.",
     )
     return list(
         session.scalars(
@@ -217,6 +245,7 @@ def mandatory_leave(session: SessionDep, me: Me, year: int | None = None) -> Man
 def interview_start(leave_id: str, session: SessionDep, me: Me, gw: GatewayDep) -> LeaveDetail:
     leave = _leave(session, leave_id)
     _employee(leave, me)
+    _planning(leave)
     check_ai_quota(me.id)
     _ai(services.start_interview, session, gw, leave)
     return services.leave_detail(session, leave)
@@ -228,6 +257,7 @@ def interview_reply(
 ) -> LeaveDetail:
     leave = _leave(session, leave_id)
     _employee(leave, me)
+    _planning(leave)
     check_ai_quota(me.id)
     _ai(services.reply_interview, session, gw, leave, body.text)
     return services.leave_detail(session, leave)
@@ -240,6 +270,7 @@ def interview_language(
     """Choose the language Shetu asks in. An unanswered question is asked again in it."""
     leave = _leave(session, leave_id)
     _employee(leave, me)
+    _planning(leave)
     if leave.turns and leave.turns[-1].speaker == Speaker.SHETU:
         check_ai_quota(me.id)
     _ai(services.set_interview_language, session, gw, leave, body.language)
@@ -256,6 +287,7 @@ def patch_duty(duty_id: str, body: DutyPatch, session: SessionDep, me: Me) -> Le
     manager_only_signing = me.id == duty.leave.manager_id and set(changes) == {"signing_needed"}
     if not manager_only_signing:
         _employee(duty.leave, me)
+    _planning(duty.leave)
     for field, value in changes.items():
         setattr(duty, field, value)
     if body.signing_needed == 0:
@@ -273,6 +305,7 @@ def delete_duty(duty_id: str, session: SessionDep, me: Me) -> LeaveDetail:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Duty not found.")
     leave = duty.leave
     _employee(leave, me)
+    _planning(leave)
     session.delete(duty)
     session.commit()
     return services.leave_detail(session, leave)
@@ -298,7 +331,10 @@ def put_availability(
 ) -> LeaveDetail:
     leave = _leave(session, leave_id)
     _manager(leave, me)
+    _plan_open(leave)
     require(person_id != leave.employee_id, "The person on leave has no spare hours to give.")
+    if person_id not in {p.id for p in services.team(session, leave)}:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Choose someone from this team.")
     services.set_availability(session, leave, person_id, body.hours_per_week, me)
     return services.leave_detail(session, leave)
 
@@ -314,6 +350,13 @@ def patch_assignment(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Assignment not found.")
     leave = a.duty.leave
     _manager(leave, me)
+    _plan_open(leave)
+    if body.cover_person_id is not None and body.cover_person_id not in {
+        p.id for p in services.team(session, leave)
+    }:
+        # SECURITY: cover comes from this team only, never from another organization or the
+        # person on leave.
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Choose someone from this team.")
     a.cover_person_id, a.status = body.cover_person_id, AssignmentStatus.PROPOSED
     a.rationale = "Changed by the manager."
     services.audit(
@@ -332,6 +375,7 @@ def patch_assignment(
 def cover_approve(leave_id: str, session: SessionDep, me: Me) -> LeaveDetail:
     leave = _leave(session, leave_id)
     _approver(leave, me)
+    _plan_open(leave)
     failing = services.approve_plan(session, leave, me)
     if failing:
         raise HTTPException(
@@ -383,6 +427,7 @@ def change_decision(
 @router.post("/leaves/{leave_id}/demo/fast-forward", response_model=ReturnView, tags=["Return"])
 def demo_fast_forward(leave_id: str, session: SessionDep, me: Me) -> ReturnView:
     """Demo only: jump to the return day with scripted outcomes."""
+    _demo_only()
     leave = _leave(session, leave_id)
     _manager(leave, me)
     require(any(d.assignments for d in leave.duties), "Approve a cover plan first.")
@@ -419,6 +464,7 @@ def return_decision(item_id: str, body: ReturnDecision, session: SessionDep, me:
     if item is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Return item not found.")
     _employee(item.leave, me)
+    _returning(session, item.leave_id)
     services.decide_return(session, item, body.decision, me)
     session.refresh(item.leave)
     return services.return_view(item.leave)
@@ -583,7 +629,9 @@ def _cover(session: SessionDep, token: str) -> tuple[Leave, Person]:
 def leave_outbox(leave_id: str, session: SessionDep, me: Me) -> list[OutboxMessage]:
     """The messages Shetu would email each cover colleague once the plan is approved."""
     leave = _leave(session, leave_id)
-    require(me.id == leave.manager_id or me.role == Role.HR, "Only the manager or HR can see this.")
+    require(
+        me.id == leave.manager_id or is_hr_of(me, leave), "Only the manager or HR can see this."
+    )
     return outbox(session, leave)
 
 
@@ -591,7 +639,7 @@ def leave_outbox(leave_id: str, session: SessionDep, me: Me) -> list[OutboxMessa
 def cover_brief(token: str, session: SessionDep) -> CoverBrief:
     """A cover colleague's own duties, through a signed link. No account needed."""
     leave, person = _cover(session, token)
-    return brief(leave, person)
+    return brief(leave, person, approver_name(session, leave))
 
 
 @router.post("/cover/{token}/ask", response_model=HandoverReply, tags=["Cover link"])

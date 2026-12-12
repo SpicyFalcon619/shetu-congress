@@ -1,0 +1,208 @@
+{
+ "persona": "telecom_kam",
+ "arm": "shetu",
+ "hidden_total": 4,
+ "hidden_found": 4,
+ "hidden_evidenced": 4,
+ "recall": 1.0,
+ "recall_evidenced": 1.0,
+ "duties_found": 10,
+ "not_supported": 2,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "cfo_line",
+  "discount_formula",
+  "dispute_tracker",
+  "steering_call"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Let's start with reporting. Apart from the weekly pipeline report and the monthly account reviews in your job description, which other reports, reconciliations or submissions do you send with a deadline? Tell me the name, who receives it, and when it is due."
+  },
+  {
+   "speaker": "employee",
+   "text": "Apart from the weekly pipeline report and the monthly account reviews, the one with a hard deadline is the quarterly volume discount calculation for our biggest account. I work out the discount each quarter using my own spreadsheet formula and agree the final number with finance before it goes through. It is due at the end of each quarter, so it will need covering while I am away."
+  },
+  {
+   "speaker": "shetu",
+   "text": "You mentioned the quarterly volume discount for your biggest account, which you work out in your own spreadsheet and agree with finance. Which person in finance do you agree the final number with, and what does your spreadsheet formula depend on, such as sales volumes, tier thresholds or a contract rate?"
+  },
+  {
+   "speaker": "employee",
+   "text": "It's usually Priya Nair in finance who signs off the final number with me, though she may not be the one who approves it in the system. The formula pulls monthly sales volumes for that account, applies the tier thresholds from the contract, and then uses a rate table I built, so I'd rather walk you through the spreadsheet than try to describe every step here."
+  },
+  {
+   "speaker": "shetu",
+   "text": "You said Priya may not be the one who approves the discount in the system. Who gives that final approval, and can anyone else release the quarterly number if you are away?"
+  },
+  {
+   "speaker": "employee",
+   "text": "I'm not sure who gives the final system approval, because I usually just send Priya the number and she takes it from there, so you would need to check that with finance directly. Nobody else has released it before, so it's worth agreeing a cover person with Priya before I leave."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apart from the quarterly volume discount, is there anything else that only you can sign off or approve, such as renewal terms, pricing exceptions or credit limits for your accounts?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, contract renewal terms are mine to put forward, but the sign-off goes through our commercial manager, not me personally, so nothing extra is pending there. I don't approve pricing exceptions or credit limits myself, so those would go through the usual route while I'm away."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Outside the company, which clients or partners contact only you, such as a procurement lead or a bank contact, and what do they usually need from you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "The one who contacts only me is the CFO of one of our biggest clients. He has my personal mobile and calls me directly for urgent service problems, including at night and on weekends. Nobody else on the team has that number, so someone will need to be briefed on how to handle those calls while I'm away."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apart from the quarterly volume discount, is there any work for your accounts that happens only once a year, such as annual contract reviews, year-end figures, or budget planning with clients? If so, roughly when does it fall and how long does it usually take?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, there's the annual contract review for our top accounts, which usually runs in the last quarter and takes a few weeks of back-and-forth with each client. I'm not planning to cover that in this handover unless you need it, since nothing is due during the leave period as far as I know."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apart from the formal duties in your job description, which colleagues quietly ask you for help, and what do they usually ask for?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the support team comes to me when a SIM activation dispute gets reopened, because I keep a personal spreadsheet tracking all of those disputes with clients and they need it to see the history. Nobody else has that tracker, so it would need to be shared before I go."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apart from your personal spreadsheets, is there any system, portal or shared file that only you can open for your accounts? Please tell me its name and whether anyone else on the team currently has access to it, without sharing any passwords."
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, the client portal for our top accounts is only set up under my login, and nobody else on the team has access to it right now. I can get IT to add a backup user before I leave, but I won't share any passwords here."
+  },
+  {
+   "speaker": "shetu",
+   "text": "If you were away from tomorrow, what would break first for your accounts, and who would notice it first?"
+  },
+  {
+   "speaker": "employee",
+   "text": "The first thing to break would probably be the after-hours calls from our biggest client's CFO, since he calls my personal mobile directly and nobody else has that number, so someone would notice straight away. After that, the quarterly discount would be the next risk because it is due at quarter end and only my spreadsheet and my agreement with Priya Nair cover it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else about your accounts that a colleague covering for you would need to know, or any duty we have not discussed yet?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, one more thing: I attend the steering call for one of our clients on the first Monday of every month, and it is not on the team's calendar invite list, so whoever covers will need to know to join it. I think that covers everything I can think of, but I'll go through my notes once more before I leave."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Who will you ask to cover the monthly client steering call on the first Monday, and how long does that call usually last?"
+  },
+  {
+   "speaker": "employee",
+   "text": "I haven't really agreed a cover person for that yet, so I'd need to check with my manager first. It usually runs about an hour, and the client's account lead will have the agenda if the cover person asks them."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thank you, that covers everything I need for the handover. Before you leave, please confirm the cover person for the first-Monday steering call with your manager, and share the client portal backup user and the quarterly discount notes with Priya Nair."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thanks, that all makes sense. I'll check with my manager today about who covers the first-Monday steering call, and I'll ask IT to set up the portal backup user. I'll also send Priya the quarterly discount notes so she knows where to find everything."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Manage top ten corporate accounts",
+   "detail": "Manage the top ten corporate accounts as Key Account Manager, Corporate Sales.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line to manage the top ten corporate accounts.",
+   "key": null
+  },
+  {
+   "title": "Monthly account review for each account",
+   "detail": "Prepare a monthly account review for each of the top ten corporate accounts.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line for a monthly account review for each account.",
+   "key": null
+  },
+  {
+   "title": "Contract renewals",
+   "detail": "Handle contract renewals. The employee puts forward renewal terms, and the commercial manager signs off.",
+   "quote": "contract renewal terms are mine to put forward, but the sign-off goes through our commercial manager",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on handling contract renewals.",
+   "key": null
+  },
+  {
+   "title": "Weekly sales pipeline report",
+   "detail": "Report the sales pipeline every week.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line to report the sales pipeline every week.",
+   "key": null
+  },
+  {
+   "title": "Quarterly volume discount calculation (biggest account)",
+   "detail": "Calculate the quarterly volume discount for the biggest account using a personal spreadsheet formula that pulls monthly sales volumes, applies contract tier thresholds and uses a rate table. The final number is agreed with Priya Nair in finance before it goes through. Due at quarter end.",
+   "quote": "I work out the discount each quarter using my own spreadsheet formula and agree the final number with finance",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Quarterly volume discount for the biggest account via a personal spreadsheet formula, agreed with finance, matches the discount_formula key item.",
+   "key": "discount_formula"
+  },
+  {
+   "title": "After-hours urgent calls from biggest client's CFO",
+   "detail": "The CFO of the biggest client calls the employee's personal mobile directly for urgent service problems, including at night and on weekends. No one else has this number.",
+   "quote": "He has my personal mobile and calls me directly for urgent service problems, including at night and on weekends.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Both describe the biggest client's CFO calling the employee directly for urgent after-hours service problems.",
+   "key": "cfo_line"
+  },
+  {
+   "title": "Annual contract review for top accounts",
+   "detail": "Annual contract review for the top accounts, usually run in the last quarter with back-and-forth with each client over a few weeks.",
+   "quote": "the annual contract review for our top accounts, which usually runs in the last quarter and takes a few weeks",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "An annual contract review is not the same responsibility as any key item or the written monthly account review or renewal duties.",
+   "key": null
+  },
+  {
+   "title": "SIM activation dispute tracker for support team",
+   "detail": "Keep a personal spreadsheet tracking SIM activation disputes with clients. The support team uses it to see dispute history when a dispute is reopened.",
+   "quote": "I keep a personal spreadsheet tracking all of those disputes with clients",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Both describe the personal spreadsheet of SIM activation disputes that support uses when a dispute is reopened.",
+   "key": "dispute_tracker"
+  },
+  {
+   "title": "Client portal for top accounts (personal login)",
+   "detail": "Maintain access to the client portal for the top accounts, which is set up only under the employee's login.",
+   "quote": "the client portal for our top accounts is only set up under my login",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Maintaining a personal-login client portal does not match any key item or written job line.",
+   "key": null
+  },
+  {
+   "title": "Monthly client steering call (first Monday)",
+   "detail": "Attend the steering call for one client on the first Monday of every month. It usually lasts about an hour and is not on the team calendar invite list.",
+   "quote": "I attend the steering call for one of our clients on the first Monday of every month",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Both describe attending one client's monthly steering call on the first Monday, outside the team calendar.",
+   "key": "steering_call"
+  }
+ ]
+}

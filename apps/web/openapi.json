@@ -3,7 +3,7 @@
  "info": {
   "title": "Shetu API",
   "summary": "Hidden-work discovery, checked cover plans and return checks for planned leave.",
-  "description": "Shetu keeps a job safe while its owner is on leave. Every route under `/api/v1` needs the `X-Shetu-Persona` header (a demo account id such as `rafiq` or `nusrat`); permissions are checked on the server for every request. All data is synthetic.",
+  "description": "Shetu keeps a job safe while its owner is on leave. Sign in with `POST /api/v1/session` and send the token as `Authorization: Bearer <token>` on every other route under `/api/v1`, except the signed cover links (`/api/v1/cover/{token}`). Permissions are checked on the server for every request. All data is synthetic.",
   "version": "0.1.0"
  },
  "paths": {
@@ -2200,6 +2200,17 @@
      "manager_name": {
       "type": "string",
       "title": "Manager Name"
+     },
+     "approved_by_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved By Name"
      },
      "starts_on": {
       "type": "string",

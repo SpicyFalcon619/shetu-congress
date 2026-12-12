@@ -26,9 +26,9 @@ from pydantic import BaseModel, Field
 
 from eval.personas import LANGUAGE_STYLE, PERSONAS, Persona
 from shetu_api.ai import tasks
-from shetu_api.ai.gateway import AIError, Gateway, build_provider
+from shetu_api.ai.gateway import TOKEN_USE, AIError, Gateway, build_provider
 from shetu_api.ai.schemas import ExtractedDuty
-from shetu_api.config import get_settings
+from shetu_api.config import Settings, get_settings
 from shetu_api.domain.rules import quote_is_grounded
 
 Turns = list[tuple[str, str]]
@@ -323,6 +323,19 @@ def mean_range(values: list[float]) -> str:
     return text if len(values) == 1 or lo == hi else f"{text} ({lo * 100:.0f} to {hi * 100:.0f})"
 
 
+MODEL_SETTING = {
+    "anthropic": "anthropic_model",
+    "groq": "groq_model",
+    "gemini": "gemini_model",
+    "openrouter": "openrouter_model",
+    "local": "local_model",
+}
+
+
+def active_model(settings: Settings, provider: str) -> str:
+    return str(getattr(settings, MODEL_SETTING.get(provider, ""), provider))
+
+
 def report() -> None:
     raw = sorted((OUT / "raw").glob("*.json"))
     runs = [json.loads(f.read_text(encoding="utf-8")) for f in raw]
@@ -375,15 +388,25 @@ def report() -> None:
             lines.append(
                 f"| {p.name} ({p.language}) | {len(p.hidden)} | " + " | ".join(cells) + " |"
             )
-    primary = settings.ai_provider
+    recorded = sorted({str(r["cloud_model"]) for r in runs if r.get("cloud_model")})
+    if recorded:
+        models_text = (
+            f"Recorded in the run files: {', '.join(f'`{m}`' for m in recorded)}. The simulated "
+            "employee, the interviewer, the chatbot, the extractor and the judge all used the "
+            "gateway with that setting, so differences between methods come from the method."
+        )
+    else:  # older runs did not record it, so this is the current setting, not a record
+        models_text = (
+            f"Not recorded in these run files. Current setting: provider `{settings.ai_provider}`, "
+            f"model `{active_model(settings, settings.ai_provider)}`, fallback list "
+            f"`{settings.ai_fallback or 'none'}`. If the fallback list is not empty, either model "
+            "may have answered any call."
+        )
     lines += [
         "",
         "## Models",
         "",
-        f"Primary provider `{primary}` (Groq model `{settings.groq_model}`), fallback list "
-        f"`{settings.ai_fallback or 'none'}` (Gemini model `{settings.gemini_model}`). The "
-        "simulated employee, the interviewer, the chatbot, the extractor and the judge all "
-        "used the gateway, so either model may have answered any call.",
+        models_text,
         "",
         "## Limits, stated plainly",
         "",
@@ -493,12 +516,25 @@ def main() -> None:
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--extract-every", type=int, default=1)
+    ap.add_argument(
+        "--local-model",
+        default="",
+        help="Ollama model name for the shetu_local arm (default: SHETU_LOCAL_MODEL)",
+    )
+    ap.add_argument(
+        "--out",
+        default="",
+        help="results folder (default eval/results); use another one to keep runs apart",
+    )
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--rescore", action="store_true", help="recompute numbers from stored labels")
     ap.add_argument(
         "--rejudge", action="store_true", help="ask the judge again where a verdict is missing"
     )
     args = ap.parse_args()
+    global OUT
+    if args.out:
+        OUT = Path(args.out)
     (OUT / "raw").mkdir(parents=True, exist_ok=True)
     if args.rejudge:
         settings = get_settings().model_copy(update={"ai_record": False})
@@ -513,8 +549,12 @@ def main() -> None:
             raise SystemExit("Set SHETU_AI_PROVIDER to a live provider in apps/api/.env first.")
         gw = Gateway(build_provider(settings))
         local_gw = None
+        local_model_name = ""
         if "shetu_local" in args.arms.split(","):
             local_settings = settings.model_copy(update={"ai_provider": "local", "ai_fallback": ""})
+            if args.local_model:
+                local_settings = local_settings.model_copy(update={"local_model": args.local_model})
+            local_model_name = local_settings.local_model
             local_gw = Gateway(build_provider(local_settings))
         wanted = set(args.personas.split(","))
         for p in (p for p in PERSONAS if p.id in wanted):
@@ -526,6 +566,12 @@ def main() -> None:
                         continue
                     t0 = time.time()
                     result = run_one(gw, p, arm, args.extract_every, local_gw)
+                    result["cloud_model"] = (
+                        f"{settings.ai_provider}:{active_model(settings, settings.ai_provider)}"
+                        + (f" (fallback {settings.ai_fallback})" if settings.ai_fallback else "")
+                    )
+                    if arm == "shetu_local":
+                        result["model"] = local_model_name  # which local model made this run
                     path.write_text(
                         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8"
                     )
@@ -534,6 +580,11 @@ def main() -> None:
                         f"found {result['duties_found']}, unsupported {result['not_supported']} "
                         f"({time.time() - t0:.0f}s)"
                     )
+                    if TOKEN_USE["input"] or TOKEN_USE["output"]:
+                        print(
+                            f"    Anthropic tokens so far: {TOKEN_USE['input']:,} in, "
+                            f"{TOKEN_USE['output']:,} out"
+                        )
     report()
 
 

@@ -1,0 +1,52 @@
+{
+ "persona": "bank_ops",
+ "arm": "checklist",
+ "hidden_total": 5,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 4,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [],
+ "turns": [],
+ "duties": [
+  {
+   "title": "Process daily cash and cheque clearing.",
+   "detail": "Process daily cash and cheque clearing.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Reconcile the branch ledgers every day.",
+   "detail": "Reconcile the branch ledgers every day.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Handle account opening documents.",
+   "detail": "Handle account opening documents.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Prepare the monthly branch operations report for the regiona",
+   "detail": "Prepare the monthly branch operations report for the regional office.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  }
+ ]
+}

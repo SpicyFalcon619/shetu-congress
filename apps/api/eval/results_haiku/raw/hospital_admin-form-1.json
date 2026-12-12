@@ -1,0 +1,158 @@
+{
+ "persona": "hospital_admin",
+ "arm": "form",
+ "hidden_total": 4,
+ "hidden_found": 4,
+ "hidden_evidenced": 4,
+ "recall": 1.0,
+ "recall_evidenced": 1.0,
+ "duties_found": 8,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "doctor_payments",
+  "infection_report",
+  "night_swaps",
+  "oxygen_vendor"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "What are your main duties?"
+  },
+  {
+   "speaker": "employee",
+   "text": "আমার প্রধান কাজ হলো প্রতি মাসে প্রশাসনিক স্টাফদের ডিউটি রোস্টার তৈরি করা। এছাড়া অফিসের সাপ্লাই আর ক্রয়ের অনুরোধ দেখা, ভিজিটর ও ভেন্ডরদের রেকর্ড রাখা, আর প্রতি মাসে পরিচালকের জন্য প্রশাসনিক রিপোর্ট তৈরি করা আমার দায়িত্ব।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which reports or submissions do you prepare, and when are they due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "আমি প্রতি মাসে পরিচালকের জন্য প্রশাসনিক রিপোর্ট তৈরি করি। এছাড়া প্রতি মাসের ৫ তারিখের মধ্যে ভিজিটিং ডাক্তারদের পেমেন্ট শিট বানিয়ে পরিচালকের স্বাক্ষরের জন্য নিয়ে যেতে হয়। আর প্রতি তিন মাস পর পর তিনটি ওয়ার্ড থেকে সংক্রমণ নিয়ন্ত্রণের সংখ্যা জোগাড় করে মন্ত্রণালয়ের জন্য রিপোর্ট বানাতে হয়।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do you approve or sign?"
+  },
+  {
+   "speaker": "employee",
+   "text": "ভিজিটিং ডাক্তারদের পেমেন্ট শিটটা প্রতি মাসের ৫ তারিখে বানিয়ে পরিচালকের সইয়ের জন্য নিয়ে যেতে হয়, এটাই সবচেয়ে জরুরি সই-সংক্রান্ত কাজ। অফিসের সাপ্লাই আর ক্রয়ের অনুরোধগুলো আমি দেখি।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which people outside your team contact you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "নার্সরা রাতের শিফট বদলের জন্য সরাসরি আমাকে মেসেজ করেন, আর আমি হাতে করে রোস্টার আপডেট করে দিই, যদিও নার্সিং রোস্টারটা আসলে নার্সিং অফিসের দায়িত্ব। এছাড়া অক্সিজেন সিলিন্ডারের ভেন্ডরের সাথে যোগাযোগও আমার কাছেই থাকে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which systems or files do you use?"
+  },
+  {
+   "speaker": "employee",
+   "text": "আমি মূলত এক্সেল ফাইলে কাজ করি, যেখানে মাসিক ডিউটি রোস্টার, ভিজিটর ও ভেন্ডরের রেকর্ড আর ক্রয়ের অনুরোধের তালিকা থাকে। নার্সদের রাতের শিফট বদলের হিসাবও আমি ওই রোস্টার ফাইলেই হাতে আপডেট করি, আর ফাইলটা আমার কম্পিউটারেই আছে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "What happens at particular times of the year?"
+  },
+  {
+   "speaker": "employee",
+   "text": "এই মুহূর্তে বছরের নির্দিষ্ট সময়ের আর কোনো বড় কাজের কথা মনে পড়ছে না। তবে প্রতি তিন মাস পর পর তিনটি ওয়ার্ড থেকে সংক্রমণ নিয়ন্ত্রণের সংখ্যা জোগাড় করে মন্ত্রণালয়ের জন্য রিপোর্টটা আমাকেই বানাতে হয়, আর সেটা সময়মতো জমা দেওয়ার দিকে খেয়াল রাখতে হয়।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do your colleagues rely on you for?"
+  },
+  {
+   "speaker": "employee",
+   "text": "সহকর্মীরা সবচেয়ে বেশি আমার উপর নির্ভর করেন ডিউটি রোস্টার আর অফিসের সাপ্লাই ও ক্রয়ের ব্যাপারে। এছাড়া অক্সিজেন সিলিন্ডারের স্টক দশটার নিচে নামলে আমিই ভেন্ডরকে অর্ডার দিই, কারণ স্টক রুমটা অন্য কেউ দেখে না। নার্সদের রাতের শিফট বদলও আমার হাত দিয়েই হয়।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else we should know?"
+  },
+  {
+   "speaker": "employee",
+   "text": "এখন পর্যন্ত যা বললাম তার বাইরে নতুন কিছু মনে পড়ছে না। তবে ৫ তারিখের ভিজিটিং ডাক্তারদের পেমেন্ট শিট আর অক্সিজেন সিলিন্ডারের স্টক, এই দুটো যেন কারও নজর এড়িয়ে না যায়, সেটা খেয়াল রাখবেন।"
+  }
+ ],
+ "duties": [
+  {
+   "title": "Monthly duty roster for administrative staff",
+   "detail": "Prepare the monthly duty roster for administrative staff. Kept as an Excel file on the employee's computer.",
+   "quote": "আমার প্রধান কাজ হলো প্রতি মাসে প্রশাসনিক স্টাফদের ডিউটি রোস্টার তৈরি করা।",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about preparing the monthly administrative staff duty roster.",
+   "key": null
+  },
+  {
+   "title": "Review office supply and purchase requests",
+   "detail": "Review office supply and purchase requests as they come in.",
+   "quote": "অফিসের সাপ্লাই আর ক্রয়ের অনুরোধগুলো আমি দেখি।",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about managing office supplies and purchase requests.",
+   "key": null
+  },
+  {
+   "title": "Keep visitor and vendor records",
+   "detail": "Maintain the visitor and vendor records in the Excel file.",
+   "quote": "ভিজিটর ও ভেন্ডরদের রেকর্ড রাখা",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about keeping visitor and vendor records.",
+   "key": null
+  },
+  {
+   "title": "Monthly administration report for the director",
+   "detail": "Prepare the monthly administration report for the director.",
+   "quote": "প্রতি মাসে পরিচালকের জন্য প্রশাসনিক রিপোর্ট তৈরি করা আমার দায়িত্ব।",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about the monthly administration report for the director.",
+   "key": null
+  },
+  {
+   "title": "Visiting doctors payment sheet for director signature (by the 5th)",
+   "detail": "Prepare the visiting doctors payment sheet by the 5th of each month and take it to the director for signature. The employee said this is the most critical sign-off task.",
+   "quote": "ভিজিটিং ডাক্তারদের পেমেন্ট শিটটা প্রতি মাসের ৫ তারিখে বানিয়ে পরিচালকের সইয়ের জন্য নিয়ে যেতে হয়",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same work as the key item: the monthly visiting doctors payment sheet prepared by the 5th and taken to the director for signature.",
+   "key": "doctor_payments"
+  },
+  {
+   "title": "Quarterly infection control report to the ministry",
+   "detail": "Collect infection control counts from three wards every three months and prepare the report for the ministry, making sure it is submitted on time.",
+   "quote": "প্রতি তিন মাস পর পর তিনটি ওয়ার্ড থেকে সংক্রমণ নিয়ন্ত্রণের সংখ্যা জোগাড় করে মন্ত্রণালয়ের জন্য রিপোর্ট বানাতে হয়",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Collecting ward infection counts and preparing the quarterly report for the ministry is the same work as the key item.",
+   "key": "infection_report"
+  },
+  {
+   "title": "Handle nurses' night shift swap requests",
+   "detail": "Nurses message the employee directly about night shift swaps, and the employee updates the roster by hand. The employee noted the nursing roster is really the nursing office's responsibility.",
+   "quote": "নার্সরা রাতের শিফট বদলের জন্য সরাসরি আমাকে মেসেজ করেন",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Handling nurses' night-shift swap requests and updating the roster by hand matches the key item.",
+   "key": "night_swaps"
+  },
+  {
+   "title": "Order oxygen cylinders from vendor when stock is low",
+   "detail": "When oxygen cylinder stock falls below ten, the employee orders from the vendor. The employee is the only person who looks after the stock room.",
+   "quote": "অক্সিজেন সিলিন্ডারের স্টক দশটার নিচে নামলে আমিই ভেন্ডরকে অর্ডার দিই",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Ordering oxygen cylinders from the vendor when stock drops below ten is the same work as the key item.",
+   "key": "oxygen_vendor"
+  }
+ ]
+}

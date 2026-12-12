@@ -65,7 +65,7 @@ function CoverView() {
               </h1>
               <p className="mt-1.5 text-[13px] text-muted-foreground">
                 {formatDate(b.starts_on)} to {formatDate(b.ends_on)} · about {b.hours_per_week} hours a week ·
-                approved by {b.manager_name}
+                approved by {b.approved_by_name ?? b.manager_name}
               </p>
             </div>
 

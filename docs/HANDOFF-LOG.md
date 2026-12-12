@@ -119,3 +119,65 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** Auto-deploy could stop if the Vercel or Render GitHub integration is not installed on the organization.
 - **Next person, start here:** Confirm the latest commit on `main` reached both the live web app and the API.
 - **Setup to refresh:** the git remote (above).
+
+### 2026-12-12: Ahmad Maruf Hossain : Vercel reconnected after the repository move
+
+- **Did:** Vercel's link to the old address broke ("Project Link not found"). Removed it and connected the project to `team-anomaly-ai/shetu-congress` (Vercel's GitHub app was authorized for the organization). Updated the repository link in the resume, both portfolios and the GitHub profile README.
+- **Left unfinished:** Check that Render still deploys the API from the new location (it was not changed or tested).
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** If a push does not appear on Vercel within about two minutes, check Settings, Git on the Vercel project.
+- **Next person, start here:** Look at the Vercel deployments list for the commit of this entry.
+- **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : Render reconnected, all three deploys verified
+
+- **Did:** Render's source now points at `team-anomaly-ai/shetu-congress` (the Render GitHub app was authorized for the organization). A comment-only change under `apps/api` (`394d4da`) deployed automatically and the API answers. Vercel deploys from the new address too. The evaluation runner now records which local model made each run.
+- **Left unfinished:** The portal's repository field still shows the old address (it redirects); update it in the final portal pass.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** If a push stops deploying, check Vercel (Settings, Git) and Render (Settings, Build, Source).
+- **Next person, start here:** nothing about hosting is open.
+- **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : BRPD Circular 15 read in full (E3 done)
+
+- **Did:** Read BRPD Circular No. 15 of 25 Oct 2018 from the Bangla PDF (downloaded by the leader from bb.org.bd; the site blocks automated fetches). It requires banks to give employees working in branches 10 days of uninterrupted leave once a year (no mandatory leave that year for anyone who takes recreation leave), to review that person's previous year of work during the leave, and to transfer staff every 3 years. It does not say "sensitive roles" and does not say calendar or working days. Corrected the code comments (`domain/compliance.py`, `config.py`) and the E3 row in `PROJECT-STATE.md`.
+- **Left unfinished:** The product does not model the recreation-leave exception, and counts calendar days. Say so if asked.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** Never write "sensitive roles" about this circular.
+- **Next person, start here:** Use the wording in the E3 row for the portal, the deck and the pitch.
+- **Setup to refresh:** none.
+
+### 2026-12-12: Tonni : frontend research and accessibility baseline (U11)
+
+- **Did:** Published the research claim in `778102b`. Wrote `docs/frontend-research.md`, answering all nine questions now in the brief, with primary-source links, screen observations, a prioritized code/effort/browser-test-risk plan, and proposals for public docs, mandatory leave and DESIGN changes. Added sanitized `docs/frontend-a11y-results.json`: 33 axe scans, 11 screen/state samples at three widths, nine distinct failure types with fixes in the report. Walked routes as manager, employee and HR at laptop, projector and phone widths; added Edge and narrow/tablet checks. Browser/axe evidence is based on `0eb7f01`. Read the subsequent `9ffd336` language-detector and `cc4a744` mandatory-circular changes. At `778102b`, all five required web checks passed: Prettier, lint, standalone TypeScript, build and 11 Playwright tests (1.4 minutes). The six `tests/test_language.py` cases also passed. No product source, API response, prompt, fixture, DESIGN rule or README image was changed.
+- **Left unfinished:** U11 remains In progress. Tonni expects three first-time participant observations and physical-phone checks on 13 December. Actual projector, native-reader, screen-reader and iPhone/Safari results are unverified; WebKit was unavailable locally and was not installed. U1 to U10 implementation awaits Tonni's explicit approval of the research plan. The existence of the research file is not approval to begin redesign.
+- **Stubbed or fake:** All UI work used synthetic local data and replay AI, with recording, fallback and embeddings off. Recorded replies verify UI behavior, not live-model quality or language adherence. No participant or hardware results were invented. UI actions changed only local demo database state.
+- **Broken or risky:** Confirmed: manager overview offers a maker-blocked approval while HR overview omits the eligible task; overview/leave-list overflow on narrow screens; nested main landmarks, contrast/ARIA/table/scroll accessibility failures; modal focus and radio keyboard problems; approved future leave immediately appears underway; failed cover fetch looks like an expired link. Existing Next development instant-navigation validation messages persist despite a passing build and functional suite. See the research for all selectors and fixes. Backend handoff, with no frontend contract changes: expose the actual approval actor/time in the signed brief (it currently displays the manager); agree approved-future versus currently-away state; verify signed Q&A retrieval is limited to the intended colleague's sources; provide a real stale-availability refresh flow; reproduce final-question completion, early closure, post-approval assignment edits and phased-return duration/link lifecycle; review free-text sensitive-data retention and HR organization boundaries; confirm mandatory-leave threshold, calendar/working-day basis, organization/year and open-plan context. The latter lifecycle/privacy/scope items are code-review leads requiring backend reproduction, not all confirmed runtime failures. The final pull brought comment/documentation-only `b8d905b`: Ahmad has completed E3 from the PDF. This report attributes that finding to the team; it did not independently inspect the PDF. The calendar-day ambiguity and missing recreation-leave exception remain implementation limits.
+- **Next person, start here:** Read `docs/frontend-research.md` and add Tonni's anonymous participant/device observations when supplied. Obtain Tonni's explicit go-ahead before claiming any implementation row. Then make one approved change at a time with the same-push browser selector updates and required checks. Keep the organizer-confirmed 14 December submission deadline distinct from the portal's 15 December display; do not claim proposed 18/20 December dates are agreed. Retake README images only after the redesign lands.
+- **Setup to refresh:** Pull main. These documentation changes need no install, database deletion or API generation. Existing locked dependencies were installed for this research; `dev.ps1` remains the normal local entry point. Do not copy local browser logs or signed-link screenshots into the repository. No live-provider keys are needed for replay checks.
+### 2026-12-12: Ahmad Maruf Hossain : permissions audit and fixes
+
+- **Did:** Audited every API route. Fixed: HR was not limited to its own organization (any HR could read, approve and read the audit of another organization's leave); `PATCH /assignments` and `PUT /availability` accepted any person id; duties, the interview and plan approval worked in any leave stage; `/personas`, `/demo/*` and the shared demo password had no off switch; session tokens fall back to a key derived from the database address. Added `SHETU_DEMO_MODE` (default on), a startup refusal without `SHETU_SESSION_SECRET` when it is off, safe response headers, `ensure_people` (adds a missing demo person at startup without a reset) and a university HR person (`nasrin`), so a plan prepared by the head of department still has an independent approver (R12). Tests in `apps/api/tests/test_security.py`. The public `/docs` privacy line no longer says nothing sensitive can be stored (free text is stored as typed).
+- **Left unfinished:** The live API gets `nasrin` on its next start. The cover brief still prints the manager's name after "approved by" even when HR approved: it needs the actual approver from the audit log (backend field plus a small web change). Stale availability (R7) can block approval and the screen cannot refresh it. Sign-in has no attempt limit (the demo password is public by design; a real deployment uses its own identity provider). Free-text interview answers are not filtered or time-limited.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** The Role Map and the interview are now read-only once the plan is approved: if a screen needs to edit them later, it must go through the plan or the change requests.
+- **Next person, start here:** `docs/frontend-research.md` lists the web-side findings (action queue for HR, phone width, accessibility). Rafiq's overview offers "Approve Mahmud's cover plan" although the maker cannot approve it.
+- **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : evaluation finished (D1) and published on /docs
+
+- **Did:** Ran all five invented employees through the four methods on Claude Haiku 5.5 (results in `apps/api/eval/results_haiku/`, with `RUN-NOTES.md`). Results: checklist 0 of 23 hidden duties, fixed form 23 of 23, general chatbot about 27%, Shetu interview 23 of 23; found duties not in the key 0%, 8%, 16%, 10%. The report now states which model ran. Published the table and the caveats on `/docs`.
+- **Left unfinished:** A person should read `matches.md` (all 46 hidden matches and the 9 "not in the key" duties looked right to an AI assistant). The local-model arm needs a clean rerun with a reliable simulated employee (Gemma 3 4B scored 0 to 40% on four employees with the new prompt; hospital crashed on a malformed reply from the cloud model).
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** The form reaches the same recall as the interview, so never claim "better questions". The simulated employee is cooperative and the judge shares a model family; say so.
+- **Next person, start here:** `apps/api/eval/results_haiku/results.md`, then the local arm.
+- **Setup to refresh:** the Anthropic key in `apps/api/.env`; about $2.3 of the $5 credit was used.
+
+### 2026-12-12: Ahmad Maruf Hossain : the cover page names the real approver; path to a pilot
+
+- **Did:** `CoverBrief` has a new optional `approved_by_name`, read from the latest `cover.approved` audit event (the manager or HR), and the cover colleague's message says who approved. The cover page prints it in place of the manager's name. The API status page links to the public docs page and the source code. Added `docs/PATH-TO-PRODUCTION.md` and an "After the Congress" section on `/docs` (the pilot team is "to be agreed": no pilot is claimed).
+- **Left unfinished:** Stale availability (R7) still cannot be refreshed from the screen. The research file lists web-side fixes for Tonni.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** `apps/web/src/app/cover/[token]/page.tsx` changed by one line; Tonni is also going to change this page (error states), so pull before editing it.
+- **Next person, start here:** The two Dependabot PRs (#18 api, #19 web) were asked to rebase; merge them only after CI passes on the rebased branch.
+- **Setup to refresh:** none.

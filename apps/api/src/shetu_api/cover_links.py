@@ -10,11 +10,12 @@ The demo does not send email: the outbox shows exactly what would be sent.
 import hmac
 from datetime import UTC, date, datetime, time, timedelta
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from shetu_api.auth import _sign
 from shetu_api.domain.rules import taka
-from shetu_api.models import AssignmentStatus, Leave, Person
+from shetu_api.models import AssignmentStatus, AuditEvent, Leave, Person
 from shetu_api.schemas import CoverBrief, CoverDutyOut, OutboxMessage
 
 
@@ -68,7 +69,19 @@ def held_duties(leave: Leave, person_id: str) -> list[CoverDutyOut]:
     return out
 
 
-def brief(leave: Leave, person: Person) -> CoverBrief:
+def approver_name(session: Session, leave: Leave) -> str | None:
+    """Who approved the plan, from the latest approval in the audit log (the manager or HR)."""
+    event = session.scalars(
+        select(AuditEvent)
+        .where(AuditEvent.leave_id == leave.id, AuditEvent.action == "cover.approved")
+        .order_by(AuditEvent.at.desc())
+        .limit(1)
+    ).first()
+    approver = session.get(Person, event.actor_id) if event else None
+    return approver.name if approver else None
+
+
+def brief(leave: Leave, person: Person, approved_by: str | None = None) -> CoverBrief:
     duties = held_duties(leave, person.id)
     return CoverBrief(
         person_name=person.name,
@@ -76,6 +89,7 @@ def brief(leave: Leave, person: Person) -> CoverBrief:
         organization=person.organization,
         employee_name=leave.employee.name,
         manager_name=leave.manager.name,
+        approved_by_name=approved_by,
         starts_on=leave.starts_on,
         ends_on=leave.ends_on,
         hand_back_by=leave.ends_on + timedelta(days=leave.handback_days),
@@ -107,11 +121,12 @@ def outbox(session: Session, leave: Leave) -> list[OutboxMessage]:
         duties = held_duties(leave, pid)
         hours = sum(d.hours_per_week for d in duties)
         employee, manager = _first(leave.employee.name), leave.manager.name
+        approver = approver_name(session, leave) or manager
         lines = [
             f"Dear {_first(person.name)},",
             "",
             f"{employee} will be away from {_d(leave.starts_on)} to {_d(leave.ends_on)}. "
-            f"{manager} has approved the cover plan, and you will hold "
+            f"{approver} has approved the cover plan, and you will hold "
             f"{len(duties)} {'duty' if len(duties) == 1 else 'duties'} "
             f"(about {hours:g} hours a week):",
             "",

@@ -1,0 +1,61 @@
+{
+ "persona": "nusrat",
+ "arm": "checklist",
+ "hidden_total": 6,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 5,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [],
+ "turns": [],
+ "duties": [
+  {
+   "title": "Prepare monthly financial statements for the programme budge",
+   "detail": "Prepare monthly financial statements for the programme budget.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Approve vendor payments up to Tk 2,00,000 and maintain payme",
+   "detail": "Approve vendor payments up to Tk 2,00,000 and maintain payment records.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Prepare quarterly donor financial reports.",
+   "detail": "Prepare quarterly donor financial reports.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Monitor budget against actuals and flag variances to the Hea",
+   "detail": "Monitor budget against actuals and flag variances to the Head of Finance.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  },
+  {
+   "title": "Support annual external audit.",
+   "detail": "Support annual external audit.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "job description line",
+   "key": null
+  }
+ ]
+}

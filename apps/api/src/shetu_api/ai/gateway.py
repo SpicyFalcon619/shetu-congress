@@ -22,6 +22,8 @@ from shetu_api.config import Settings, get_settings
 log = structlog.get_logger()
 T = TypeVar("T", bound=BaseModel)
 MAX_ATTEMPTS = 2
+# Tokens the Anthropic provider has used in this process (input and output), for cost watching.
+TOKEN_USE: dict[str, int] = {"input": 0, "output": 0}
 
 
 class AIError(RuntimeError):
@@ -84,6 +86,10 @@ class AnthropicProvider:
             messages=[{"role": "user", "content": prompt}],
             output_format=schema,
         )
+        usage = getattr(response, "usage", None)
+        if usage is not None:  # running total, so a paid run can be watched against its budget
+            TOKEN_USE["input"] += int(getattr(usage, "input_tokens", 0) or 0)
+            TOKEN_USE["output"] += int(getattr(usage, "output_tokens", 0) or 0)
         if response.stop_reason == "refusal":
             raise AIError(f"{task}: the model declined the request")
         parsed = response.parsed_output

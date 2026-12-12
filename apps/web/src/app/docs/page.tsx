@@ -67,6 +67,15 @@ const RETRIEVAL = [
   ["Reworded question, no shared keyword", "10%", "70%"],
 ] as const;
 
+// Measured on 12 Dec 2026 with apps/api/eval (results in eval/results_haiku). One run per method per
+// invented employee; five employees with 23 hidden duties in all.
+const EVALUATION = [
+  ["Job-description checklist (today's practice)", "0 of 23", "0%"],
+  ["Fixed form, 8 generic questions", "23 of 23", "8%"],
+  ["General chatbot, 6 turns", "about 27% (0 to 75% by employee)", "16%"],
+  ["Shetu interview, 12 questions", "23 of 23", "10%"],
+] as const;
+
 const LIMITS = [
   "A prototype ready for a pilot, not a production service. All data is synthetic and every screen says so.",
   "Every demo account shares one password. A real deployment signs people in through the organization's identity provider; that is not built yet.",
@@ -167,17 +176,20 @@ export default function DocsPage() {
         <Section title="Privacy">
           <ul className="grid list-disc gap-2 pl-5">
             <li>
-              Shetu never asks why someone is on leave. There is no field for the reason, so nothing about
-              health, pregnancy or family can be stored, and no screen, prompt or report shows it.
+              Shetu never asks why someone is on leave. There is no field for the reason, and no screen,
+              prompt or report asks for or shows one. The employee&rsquo;s free-text answers in the interview
+              are kept as typed, so they should describe work, not personal circumstances. Filtering and
+              retention rules for free text are something a real deployment must add; this demo uses invented
+              data only.
             </li>
             <li>
               What is stored: the duties, the employee&rsquo;s own words about their work, spare hours,
               approvals and an audit log of who did what. Nothing scores or ranks a person.
             </li>
             <li>
-              Who sees what: the employee, the manager and HR see the leave. A cover colleague opens a link
-              that shows only their own duties and stops working after the leave. The person on leave is never
-              contacted.
+              Who sees what: the employee, the manager and HR of the same organization see the leave. A cover
+              colleague opens a link that shows only their own duties and stops working after the leave. The
+              person on leave is never contacted.
             </li>
             <li>
               Where the AI runs: in this demo, on cloud models (Groq, with Gemini as a fallback), so interview
@@ -221,11 +233,55 @@ export default function DocsPage() {
             </table>
           </div>
           <p>
-            The interview evaluation compares a job-description checklist, a fixed form, a general chatbot and
-            the Shetu interview on five invented employees with hidden duties. It is still running; the
-            method, the raw runs and the limits are in the repository&rsquo;s <code>apps/api/eval</code>{" "}
-            folder, and the numbers will be published here when the runs are complete.
+            Interview evaluation, 12 Dec 2026: four ways of finding the work nobody wrote down, on five
+            invented employees (Bangla, Banglish and English) whose hidden duties are an answer key, 23 duties
+            in all. A simulated employee answered every method, and a judge marked each found duty against the
+            key. All roles ran on one model, Claude Haiku 5.5, one run per method per employee.
           </p>
+          <div className="overflow-x-auto rounded-xl border bg-card">
+            <table className="w-full min-w-[34rem] text-[13px]">
+              <thead>
+                <tr className="border-b border-line text-left text-muted-foreground">
+                  <th className="px-4 py-2.5 font-semibold">Method</th>
+                  <th className="px-4 py-2.5 font-semibold">Hidden duties found</th>
+                  <th className="px-4 py-2.5 font-semibold">Found duties not in the key</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {EVALUATION.map(([method, found, extra]) => (
+                  <tr key={method}>
+                    <td className="px-4 py-2.5 text-foreground">{method}</td>
+                    <td className="px-4 py-2.5">{found}</td>
+                    <td className="px-4 py-2.5">{extra}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul className="grid list-disc gap-2 pl-5">
+            <li>
+              A plain fixed form found as many hidden duties as the Shetu interview. In this simulation the
+              questions were not the difference. What Shetu adds is the evidence on every duty, the twelve
+              rules, the separate approver and the audit trail, which a simulation like this does not measure.
+            </li>
+            <li>
+              The simulated employee is cooperative and the judge is a model from the same family, so these
+              numbers compare methods under one simulation. They do not predict how real employees behave. The
+              judge&rsquo;s matches were looked over by an AI assistant, not yet by a person.
+            </li>
+            <li>
+              &ldquo;Not in the key&rdquo; does not mean invented. It counts suggestions, which stay questions
+              until the employee confirms them, and work the simulated employee mentioned beyond the key.
+            </li>
+            <li>
+              The product&rsquo;s own models are Groq and Gemini, so this measures the method, not the live
+              model. We also ran the interview on small local models; it was much weaker, especially in
+              Banglish, and we publish no number for it until a clean run exists.
+            </li>
+            <li>
+              Method, raw runs, every match and the limits: <code>apps/api/eval</code> in the repository.
+            </li>
+          </ul>
         </Section>
 
         <Section title="What it cannot do yet">
@@ -233,6 +289,30 @@ export default function DocsPage() {
             {LIMITS.map((t) => (
               <li key={t}>{t}</li>
             ))}
+          </ul>
+        </Section>
+
+        <Section title="After the Congress">
+          <ul className="grid list-disc gap-2 pl-5">
+            <li>
+              First, walk one HR team through Shetu with an invented employee and collect their corrections to
+              the rules and the wording.
+            </li>
+            <li>
+              Then a small pilot with one team and one planned leave, with the employee&rsquo;s agreement. The
+              pilot team is to be agreed; we do not claim one yet.
+            </li>
+            <li>
+              Before that, sign-in through the organization&rsquo;s own identity provider, cover links sent by
+              email, and rules for how long free-text interview answers are kept. The full list is in{" "}
+              <a
+                className="underline underline-offset-2"
+                href="https://github.com/team-anomaly-ai/shetu-congress/blob/main/docs/PATH-TO-PRODUCTION.md"
+              >
+                the path to a pilot
+              </a>
+              .
+            </li>
           </ul>
         </Section>
 

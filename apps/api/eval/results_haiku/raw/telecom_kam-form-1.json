@@ -1,0 +1,167 @@
+{
+ "persona": "telecom_kam",
+ "arm": "form",
+ "hidden_total": 4,
+ "hidden_found": 4,
+ "hidden_evidenced": 4,
+ "recall": 1.0,
+ "recall_evidenced": 1.0,
+ "duties_found": 9,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "cfo_line",
+  "discount_formula",
+  "dispute_tracker",
+  "steering_call"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "What are your main duties?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly I look after our top ten corporate accounts and prepare a monthly account review for each one. I also handle contract renewals and send in the weekly sales pipeline report."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which reports or submissions do you prepare, and when are they due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "The monthly account reviews go out at the start of each month, one per account, and the weekly sales pipeline report is due every Friday afternoon. Let me know if you need the exact template or the distribution list."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do you approve or sign?"
+  },
+  {
+   "speaker": "employee",
+   "text": "I don't really approve or sign anything myself. Contract renewals go through the usual sign-off route, so whoever is covering should check the renewal paperwork with legal and our commercial director."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which people outside your team contact you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly clients' account managers and their procurement teams, plus a few people in finance when invoices or discounts need checking. One client's CFO also has my number and sometimes calls me directly about urgent service problems, so whoever covers should know that."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which systems or files do you use?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the CRM for the account pipeline and renewal tracking, plus the shared drive where the monthly account review templates live. I also keep a personal spreadsheet of SIM activation disputes, which support sometimes asks me for when a dispute gets reopened, so I'll make sure they have a copy before I go."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What happens at particular times of the year?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Quarterly, I work out the volume discount for our biggest account using a formula that lives in my own spreadsheet, and then agree the number with finance. Nothing else seasonal comes to mind, but I can walk whoever covers through that calculation before I go."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do your colleagues rely on you for?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the account reviews and renewal questions for the top ten accounts, since those come through me. I'll also make sure the support team has the SIM activation dispute tracker, because they rely on it when disputes get reopened."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else we should know?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, one more thing: on the first Monday of each month I attend the steering call for one of our clients, and it isn't on the team calendar invite list, so the person covering should ask for the invite directly. I can send over the client contact and the meeting details before I leave."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Manage top ten corporate accounts",
+   "detail": "Look after the top ten corporate accounts and handle their day-to-day questions, including account reviews and renewal questions from colleagues.",
+   "quote": "Mostly I look after our top ten corporate accounts and prepare a monthly account review for each one.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about managing the top ten corporate accounts.",
+   "key": null
+  },
+  {
+   "title": "Monthly account reviews for each account",
+   "detail": "Prepare one monthly account review per account, sent out at the start of each month, using the templates on the shared drive.",
+   "quote": "The monthly account reviews go out at the start of each month, one per account,",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about monthly account reviews for each account.",
+   "key": null
+  },
+  {
+   "title": "Contract renewals handling",
+   "detail": "Handle contract renewals and track them in the CRM. Renewal paperwork goes through the usual sign-off route with legal and the commercial director.",
+   "quote": "I also handle contract renewals and send in the weekly sales pipeline report.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about handling contract renewals.",
+   "key": null
+  },
+  {
+   "title": "Weekly sales pipeline report",
+   "detail": "Prepare and send the weekly sales pipeline report, due every Friday afternoon.",
+   "quote": "the weekly sales pipeline report is due every Friday afternoon.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about the weekly sales pipeline report.",
+   "key": null
+  },
+  {
+   "title": "Quarterly volume discount calculation (biggest account)",
+   "detail": "Work out the quarterly volume discount for the biggest account using a personal spreadsheet formula, then agree the number with finance.",
+   "quote": "Quarterly, I work out the volume discount for our biggest account using a formula that lives in my own spreadsheet",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Quarterly volume discount for the biggest account via a personal spreadsheet formula matches the discount_formula key item.",
+   "key": "discount_formula"
+  },
+  {
+   "title": "SIM activation dispute tracker for support",
+   "detail": "Keep a personal spreadsheet of SIM activation disputes and give support a copy, since they rely on it when a dispute is reopened.",
+   "quote": "I also keep a personal spreadsheet of SIM activation disputes, which support sometimes asks me for",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "The personal SIM dispute spreadsheet shared with support is the same duty as the dispute tracker.",
+   "key": "dispute_tracker"
+  },
+  {
+   "title": "Client and finance contact on invoices and discounts",
+   "detail": "Liaise with clients' account managers and procurement teams, and with finance when invoices or discounts need checking.",
+   "quote": "Mostly clients' account managers and their procurement teams, plus a few people in finance when invoices or discounts need checking.",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Liaising with client account managers and finance is not a line of the job description and matches no key item.",
+   "key": null
+  },
+  {
+   "title": "Urgent service issue calls from client CFO",
+   "detail": "Take direct calls from one client's CFO about urgent service problems.",
+   "quote": "sometimes calls me directly about urgent service problems",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Taking direct urgent service calls from one client's CFO is the same duty as the after-hours CFO escalation line.",
+   "key": "cfo_line"
+  },
+  {
+   "title": "Monthly steering call for one client",
+   "detail": "Attend the steering call for one client on the first Monday of each month. The invite is not on the team calendar list, so the cover needs to request it directly.",
+   "quote": "on the first Monday of each month I attend the steering call for one of our clients",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Attending the first-Monday steering call for one client is the same duty as the monthly steering call.",
+   "key": "steering_call"
+  }
+ ]
+}

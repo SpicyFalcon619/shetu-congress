@@ -1,0 +1,199 @@
+{
+ "persona": "arif",
+ "arm": "shetu",
+ "hidden_total": 4,
+ "hidden_found": 4,
+ "hidden_evidenced": 4,
+ "recall": 1.0,
+ "recall_evidenced": 1.0,
+ "duties_found": 9,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "club_adviser",
+  "exam_moderation",
+  "lab_booking",
+  "thesis_checkin"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Shuru korar aage, apnar role-er bairer ekta recurring kaj bolen, jemon kono report, reconciliation ba submission jeta nirdishto deadline-e jay. Ota kon kaj, ar kobe kobe hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Programming club-er event request-gulo amar sign-off lagbe, karon ami club-er faculty adviser. Request-gulo dean's office-e jaoar aage sadharonoto dui din-er modhye ami sign kore dei, tai eta apnar handover-e rakhben."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bhalo. Ekhon grade submission niye jante chai: exam office-e course grades kobe deadline-e submit korten, ar koto din aage ready rakhen?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ami nijer dui course-er assessment grade kori, kintu exam office-er exact submission deadline ami ekhon mukhosthe bolte parbo na, tai academic calendar ba exam office-er notice theke confirm kore nien. Sadharonoto ami deadline-er ogey grade-gulo ready rakhar cheshta kori, tai apni shei onujayi plan korte paren."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Programming club-er bairer ke ke apnar sathe direct contact kore, jemon sponsor, alumni ba vendor? Ar tara sadharonoto kon bishoy niye, ar koto ghon ghon contact kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the programming club students, who send event requests as they come in, and I usually sign them within two days. I also meet one final-year thesis group every Thursday for a short check-in, which isn't counted in my supervision load, so please keep that slot in the handover. I don't deal with sponsors, alumni or vendors myself."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Trimester-er shuru ba shesh-e, ba bochhore ekbar, emon ki kono kaj ache jeta sahoje bhule jete pare? Jemon course setup, syllabus update, ba department-er kono yearly form?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, ekta jinish bhule jawar sombhabona ache: ami pratek exam-er age ekta course-er exam questions moderate kori, ota prай dui shondha lage aar amar job description-e nei. Ei kaj ekjon colleague-er course-er jonno, tai exam-er kichu din age ekbar dekhe nien."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apnar colleague-ra ki kono kaj-e apnar upor informally bhorosha kore, jemon kono file, course-er jinish, ba quick help jeta formal JD-te nei? Kon kaj-e koto ghon ghon help chay?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Lab equipment booking system niye colleague-ra amar kache help chay, karon ami eta banaechhi ar maintain kori, ar shudhu ami jani kivabe reset kora ba notun equipment add kora jay. Eta formal JD-te nei, tai handover-e ekta alada note rakhben. Onno kono regular file ba course-er jinish niye amar upor nirbhorota ami ekhon mone korchi na."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Lab booking system-er admin access ar hosting/server-er jonno ki ar kew access pay? Ekhon shudhu bolen, apni chara onno kono colleague-er ei system-e admin access ache ki na. Password lagbe na."
+  },
+  {
+   "speaker": "employee",
+   "text": "Amar jotoddur jani, ekhon kew admin access pay na, ar shudhu ami jani kivabe system reset kora ba notun equipment add kora hoy. Hosting ba server-er access kothay ache, ta ami nishchit kore bolte parchi na, tai handover-er note-e eta alada kore likhe rakhben ar department-er sathe ekbar confirm kore nien."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhoro apni kal theke ekta mash-er jonno chole gelen, tahole sobcheye aage kon kaj ta bhenge porbe, ar kar ki kaj-e problem hobe?"
+  },
+  {
+   "speaker": "employee",
+   "text": "The programming club's event requests would break first, since they need my signature within about two days and nobody else is set up to sign them. After that, the lab booking system is the next risk, because only I know how to reset it or add new equipment, and I'm not certain who else has hosting or server access. The Thursday thesis check-in will also need someone to cover it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Ei handover-e ekhon porjonto jeta bolechhen, ar kono kaj ba jinish ki baad pore geche jeta colleague-ra jante chaibe? Kon kaj-ta sobcheye bhool hoye jete pare?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, ekta jinish bhule jawar jonno ami ekhon bolte chai: pratek exam-er age ami ekta colleague-er course-er exam questions moderate kori, ota prai dui shondha lage. Eta amar written job description-e nei, tai eta khub sohoje bad pore jete pare, ekhon jeno eta clear kore likhe rakhen."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Exam moderation chara, bochhore ba trimester-e ar kono yearly ba quarterly kaj ache ki, jeta sohoje bhule jawa jay? Jemon course outline update, department-er data submission ba accreditation-er kaj?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Apart from the exam moderation, I can't think of any other yearly or quarterly work that isn't already in my written job description. The moderation happens before each exam, so it's the one to watch for in the exam calendar. The Thursday thesis check-in is weekly, so that's the only other recurring item I'd mention."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Ekhon porjonto je sob kaj bolechhen, shegulo chara ar kono important jinish ki baki ache, jeta colleague-ra jante chaibe kintu ami ekhono jiggesh kori nai? Jemon kono deadline, password-er bodole kothay info ache, ba kono ekta vendor-er ghoti?"
+  },
+  {
+   "speaker": "employee",
+   "text": "I think the main items are covered: the club event sign-offs, the Thursday thesis check-in, the exam moderation, and the lab booking system. I don't deal with vendors, so there's no vendor contact to hand over. The one gap is that I don't know where the hosting or server access details are kept, so please confirm that with the department before I leave."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Amra ei char-ta jinish niye ekhon kotha bolechhi: Programming Club sign-off, Thursday thesis check-in, exam moderation, ar lab booking system. Ei list-ta ki sampurno? Ar ei proti-ta-r jonno kon colleague-ke backup hisebe bolte paren?"
+  },
+  {
+   "speaker": "employee",
+   "text": "I can't name a specific backup for each one right now, since I haven't cleared that with anyone yet. The list looks complete to me from what I remember, but I'd still double-check it against my calendar and inbox before you finalise it. Please leave the Thursday slot and the booking system note to the department to assign, because I don't want to guess who can take them."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thank you, that covers the main areas. Before we finish, is there anything else a colleague would need to know during your leave that we have not discussed?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Nothing else comes to mind right now that isn't already on the list. If I think of anything later, I'll pass it on through the department, and please make sure the Thursday thesis check-in and the booking system note are assigned to someone before I go."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Sign off programming club event requests",
+   "detail": "Signs event requests from programming club students as they come in, usually within two days, because the employee is the club's faculty adviser.",
+   "quote": "Mostly the programming club students, who send event requests as they come in, and I usually sign them within two days.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Signing off programming club event requests as faculty adviser is the club_adviser duty.",
+   "key": "club_adviser"
+  },
+  {
+   "title": "Weekly final-year thesis group check-in",
+   "detail": "Meets one final-year thesis group every Thursday for a short check-in. This is not counted in the supervision load.",
+   "quote": "I also meet one final-year thesis group every Thursday for a short check-in, which isn't counted in my supervision load",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Weekly Thursday check-in with a final-year thesis group, not counted in supervision, matches thesis_checkin.",
+   "key": "thesis_checkin"
+  },
+  {
+   "title": "Moderate exam questions for a colleague's course",
+   "detail": "Moderates the exam questions for one course before each exam, for a colleague. Takes about two hours in total and is not in the written job description.",
+   "quote": "The moderation happens before each exam, so it's the one to watch for in the exam calendar.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Moderating exam questions for a colleague's course before each exam is the exam_moderation duty; the time estimate differs but the work is the same.",
+   "key": "exam_moderation"
+  },
+  {
+   "title": "Lab equipment booking system upkeep",
+   "detail": "Maintains the lab equipment booking system, including resets and adding new equipment. Only the employee currently knows how to do this.",
+   "quote": "only I know how to reset it or add new equipment",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Maintaining the lab equipment booking system, including resets and adding equipment, matches lab_booking.",
+   "key": "lab_booking"
+  },
+  {
+   "title": "Grade assessments for own courses",
+   "detail": "Sets and grades assessments for the two assigned courses, aiming to have grades ready before the exam office deadline.",
+   "quote": "Ami nijer dui course-er assessment grade kori",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Setting and grading assessments for the assigned courses restates the written job description line.",
+   "key": null
+  },
+  {
+   "title": "Teach two undergraduate courses per trimester",
+   "detail": "Teaches Software Engineering and Software Engineering Lab each trimester.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on teaching two undergraduate courses per trimester.",
+   "key": null
+  },
+  {
+   "title": "Hold weekly office hours",
+   "detail": "Holds office hours each week for students.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on weekly office hours.",
+   "key": null
+  },
+  {
+   "title": "Supervise final-year projects as assigned",
+   "detail": "Supervises assigned final-year projects. The Thursday thesis check-in is separate from this load.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on supervising assigned final-year projects; the thesis check-in is not the duty described.",
+   "key": null
+  },
+  {
+   "title": "Confirm hosting and server access for booking system",
+   "detail": "The employee does not know where the hosting or server access details are kept. Confirm who holds them with the department.",
+   "quote": null,
+   "evidence": "suggested",
+   "label": "not_supported",
+   "reason": "Confirming who holds hosting and server access is not maintaining the booking system or resetting it or adding equipment, so it is a different responsibility from the lab_booking key item.",
+   "key": "lab_booking"
+  }
+ ]
+}

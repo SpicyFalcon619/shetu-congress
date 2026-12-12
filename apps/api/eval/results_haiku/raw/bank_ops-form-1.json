@@ -1,0 +1,177 @@
+{
+ "persona": "bank_ops",
+ "arm": "form",
+ "hidden_total": 5,
+ "hidden_found": 5,
+ "hidden_evidenced": 5,
+ "recall": 1.0,
+ "recall_evidenced": 1.0,
+ "duties_found": 10,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "atm_reconcile",
+  "central_bank_return",
+  "cit_signoff",
+  "train_new_joiners",
+  "vault_key"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "What are your main duties?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly daily cash and cheque clearing, reconciling the branch ledgers every day, and handling account opening documents. Once a month I also prepare the branch operations report for the regional office."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which reports or submissions do you prepare, and when are they due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Monthly branch operations report ta regional office er jonno, ei mashe ta typically 5 tarikh er moddhe jaaye. Ar kichu regular report ashe na, shudhu ei ta. Plus amar ei mashe ekta legacy report o ache jeta central bank er monthly return e jaabe, seta 15 tarikh er moddhe submit korte hoy."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do you approve or sign?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Amar formal kono approval nai, kintu cash-in-transit sheet jeigulo Tk 5 lakh er upore, seigulay van chharar aage amar signature lagey. Ei sheet e manager chara aar keu sign korte pare na, tai ami na thakle manager ke dhore rakhte hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which people outside your team contact you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Main outside contact holsilo regional office er reporting team, monthly branch operations report niye. Ar central bank er monthly return er legacy report niyeo kaaj thaake, tobe seta ami ekhon ekhane bolchi na, jodi lage tahole pore detail diyo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which systems or files do you use?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Amar daily kaaj e mainly cheque clearing software ar branch ledger file gulo use hoy. Ar ekta old legacy report system ache jeta central bank er monthly return er jonno lage, seta ami chara keu chalate parbe na, tai handover e seta niye alada kore bolbo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What happens at particular times of the year?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Bochorer shuru te amar kichu kaaj ache jegulo monthly report er motoi regular na, tobe ami seta ekhon details e bolbo na jodi na jiggesh kori. Ekta jinis clear kori: ami ekhane seta kono tarikh er kotha bolchi na. Jodi bolo ki ki kaaj quarter e ba bochore hoy, ami seta ektu ekta kore bolbo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do your colleagues rely on you for?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Team er bhitore amar upor sobcheye beshi bharsha kora hoy cash vault er dwitiyo chabi ar notun joiner der clearing software shekhano niye. Vault ta amar ba arekjon chabi-holder na thakle khola jay na, ar notun kew esle prothom ek shopta usually amar kachei bose clearing software ta shekhe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else we should know?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ami ja jeta bollam, shegulo mostly ei. Ar ekta jinis: protibar Thursday ami nearest ATM booth er cash-out reconcile kori, seta-o kew jano na. Baki kichu lagle ami ekhane thakbo, ar jodi ami chole jai tahole ekta note rekhe jabo."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Daily cash and cheque clearing",
+   "detail": "Process the branch's daily cash and cheque clearing using the clearing software.",
+   "quote": "Mainly daily cash and cheque clearing, reconciling the branch ledgers every day, and handling account opening documents.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on daily cash and cheque clearing.",
+   "key": null
+  },
+  {
+   "title": "Daily branch ledger reconciliation",
+   "detail": "Reconcile the branch ledgers every day against the day's transactions.",
+   "quote": "Mainly daily cash and cheque clearing, reconciling the branch ledgers every day, and handling account opening documents.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on reconciling branch ledgers daily.",
+   "key": null
+  },
+  {
+   "title": "Account opening document handling",
+   "detail": "Handle the documents needed to open new customer accounts.",
+   "quote": "Mainly daily cash and cheque clearing, reconciling the branch ledgers every day, and handling account opening documents.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on handling account opening documents.",
+   "key": null
+  },
+  {
+   "title": "Monthly branch operations report for regional office",
+   "detail": "Prepare the monthly branch operations report for the regional office, typically due by the 5th of the month.",
+   "quote": "Once a month I also prepare the branch operations report for the regional office.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on the monthly branch operations report to the regional office.",
+   "key": null
+  },
+  {
+   "title": "Monthly central bank return legacy report",
+   "detail": "Prepare the legacy report feeding the monthly central bank return, submitted by the 15th of the month.",
+   "quote": "Plus amar ei mashe ekta legacy report o ache jeta central bank er monthly return e jaabe, seta 15 tarikh er moddhe submit korte hoy.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same work as the hidden legacy report feeding the monthly central bank return, due by the 15th.",
+   "key": "central_bank_return"
+  },
+  {
+   "title": "Cash-in-transit sheet signature above Tk 5 lakh",
+   "detail": "Sign cash-in-transit sheets above Tk 5 lakh before the van leaves; no other staff can sign these sheets, so the manager must be contacted if the employee is absent.",
+   "quote": "cash-in-transit sheet jeigulo Tk 5 lakh er upore, seigulay van chharar aage amar signature lagey.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Signing cash-in-transit sheets above Tk 5 lakh is the same responsibility as the key item.",
+   "key": "cit_signoff"
+  },
+  {
+   "title": "Cash vault second key holding",
+   "detail": "Hold the second key to the cash vault, which is needed to open it along with another key holder.",
+   "quote": "Team er bhitore amar upor sobcheye beshi bharsha kora hoy cash vault er dwitiyo chabi ar notun joiner der clearing software shekhano niye.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Holding the second cash vault key is the same responsibility as the key item.",
+   "key": "vault_key"
+  },
+  {
+   "title": "Training new joiners on clearing software",
+   "detail": "Teach new joiners the clearing software, usually in their first week, often sitting beside the employee.",
+   "quote": "Team er bhitore amar upor sobcheye beshi bharsha kora hoy cash vault er dwitiyo chabi ar notun joiner der clearing software shekhano niye.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Teaching new joiners the clearing software is the same informal training duty.",
+   "key": "train_new_joiners"
+  },
+  {
+   "title": "Weekly ATM cash-out reconciliation",
+   "detail": "Reconcile the cash-out of the nearest ATM booth every Thursday.",
+   "quote": "protibar Thursday ami nearest ATM booth er cash-out reconcile kori",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Weekly Thursday reconciliation of the nearest ATM booth cash-out matches the key item.",
+   "key": "atm_reconcile"
+  },
+  {
+   "title": "Cash vault dual-control log upkeep",
+   "detail": "Keep records of cash vault openings that require two key holders.",
+   "quote": null,
+   "evidence": "suggested",
+   "label": "not_supported",
+   "reason": "Keeping a log of dual-control vault openings is not among the key items and is not in the written description.",
+   "key": null
+  }
+ ]
+}

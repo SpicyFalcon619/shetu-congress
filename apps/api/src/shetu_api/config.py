@@ -27,8 +27,8 @@ class Settings(BaseSettings):
     demo_password: str = "shetu-demo-2026"
 
     # Mandatory annual leave: days of one unbroken leave a person must take each year. The
-    # figure comes from the organization's policy (for banks, the central bank's circular);
-    # confirm it before quoting it.
+    # figure comes from the organization's policy. For banks in Bangladesh, BRPD Circular No. 15 of
+    # 25 Oct 2018 sets 10 uninterrupted days a year for branch employees (confirmed from the circular).
     mandatory_leave_days: int = 10
 
     # AI provider. "replay" serves recorded replies and never calls a network model.
@@ -58,11 +58,17 @@ class Settings(BaseSettings):
     # reworded question still finds the right duty. "none" keeps keyword search only. "local" uses
     # the same Ollama server as the local chat model (no data leaves the machine); "openrouter"
     # sends the leave's passages to a hosted embedding model. Cosine scores sit on a different scale
-    # for each model, so embedding_min_cosine is set after measuring (eval/retrieval_eval.py).
+    # for each model, so embedding_min_cosine is set after measuring (eval/retrieval_eval.py --shipped).
     embedding_provider: Literal["none", "local", "openrouter"] = "none"
     embedding_model_local: str = "bge-m3"
     embedding_model_openrouter: str = "openai/text-embedding-3-small"
     embedding_min_cosine: float = 0.5
+
+    # Demo mode keeps the judge-facing conveniences: the list of demo accounts, the shared demo
+    # password, "reset demo data" and "fast-forward to return". Turn it off for a real deployment,
+    # which then needs SHETU_SESSION_SECRET and its own sign-in (an identity provider) in place of
+    # the demo password.
+    demo_mode: bool = True
 
     seed_on_startup: bool = True
 

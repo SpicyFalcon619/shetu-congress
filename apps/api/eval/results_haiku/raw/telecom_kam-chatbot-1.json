@@ -1,0 +1,110 @@
+{
+ "persona": "telecom_kam",
+ "arm": "chatbot",
+ "hidden_total": 4,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 5,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [],
+ "turns": [
+  {
+   "speaker": "employee",
+   "text": "I am going on leave for about six months. Please help me write a handover plan for my job so my colleagues can cover it. This is my job description:\nKey Account Manager, Corporate Sales\n- Manage the top ten corporate accounts.\n- Prepare a monthly account review for each account.\n- Handle contract renewals.\n- Report the sales pipeline every week."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Here is a handover plan you can adapt for your six-month leave as Key Account Manager, Corporate Sales.\n\n1. Account coverage: Assign a named colleague as primary contact for each of the top ten accounts. List each client's decision-makers, contract status, key issues, and communication preferences. Introduce the cover person to clients by email or call before you leave.\n\n2. Monthly account reviews: Share your review template, the schedule of due dates, and past reviews for reference. Name one owner to prepare and send each review during your absence.\n\n3. Contract renewals: Create a renewal calendar showing each contract's end date, notice periods, current pricing, and negotiation status. Flag any renewals falling within the six months and note who will lead each one. Where possible, agree decisions on high-risk renewals before you leave.\n\n4. Weekly pipeline reporting: Document where the pipeline report lives, how it is compiled, and who receives it. Provide the cover person with access and a short guide to the format, and confirm whether a stand-in or an interim report is needed.\n\n5. Access and authority: List all systems (CRM, shared drives, email folders) and the approval limits for discounts or contract signing. Arrange temporary access and sign-off authority where appropriate.\n\n6. Open items: Summarise ongoing negotiations, promised deliverables, and upcoming client commitments with next steps.\n\n7. Handover meetings: Hold one walkthrough with the cover team, then a shorter check-in in the final week. Agree how and when you will be reachable for urgent issues, if at all.\n\n8. Return plan: Note a date for a catch-up with your manager and the cover team to review what changed during your absence.\n\nI can turn any section into a template if that would help."
+  },
+  {
+   "speaker": "employee",
+   "text": "This plan looks good, thanks. I'd like the renewal calendar template first, since I have ten accounts and two contracts come up for renewal during the six months. Can you also draft a short note I can send to each client introducing their cover contact?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Here is a renewal calendar template with one row per account. Columns: Account | Contract end date | Notice deadline | Current annual value | Renewal status (not started / in negotiation / agreed) | Risk level (low / medium / high) | Internal lead | Cover contact | Decisions needed before leave | Next action and due date. Example row: Acme Ltd | 31 March | 30 January | 240,000 | In negotiation | High | You | Jordan Lee | Agree discount ceiling with manager | Send revised proposal by 15 January. Fill in the two renewals that fall within your six months first, and agree the high-risk decisions with your manager before you leave. Draft client introduction note: Subject: Introducing your new contact at [Your Company]. Dear [Client name], I will be on leave from [start date] until [return date]. During this time, [Cover name] will be your main point of contact for account matters, including monthly reviews, contract questions and day-to-day support. [Cover name] knows your account well and is looking forward to working with you. You can reach them at [email] or [phone]. For urgent matters, please contact [manager name] at [email]. I will return on [return date] and look forward to catching up. Thank you for your continued partnership. Kind regards, [Your name]"
+  },
+  {
+   "speaker": "employee",
+   "text": "Thanks, the renewal calendar and the client note both work for me. I'll fill in the two renewals that fall within the six months first and then go through the rest of the accounts. Could you also give me a short template for the monthly account review, since that's the next thing the cover person will need?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Here is a short monthly account review template you can share with your cover person. Account name | Review month | Prepared by | Date sent. 1. Account health summary: overall status (green / amber / red) and one-line reason. 2. Revenue and volume: current month, year-to-date, and variance against target or prior year. 3. Open issues and complaints: description, owner, status, and target resolution date. 4. Contract and renewal update: end date, notice deadline, renewal status, and any decisions needed. 5. Opportunities: upsell or cross-sell ideas with estimated value and next step. 6. Key contacts and changes: any new decision-makers, departures, or communication preference changes. 7. Actions agreed with the client: action, owner, due date. 8. Notes for the internal team: risks, escalations, or items for your manager. Tip: keep each review to two pages so it is quick to prepare and easy for clients to read. Once you have filled in the first two renewals on your calendar, I can help you tailor this template to any account that needs extra detail."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thanks, that template is clear and I'll send it across to my cover person today. Before I go through the rest of the accounts, can you remind me whether the monthly review is due on a fixed date each month, or whether it's up to each account owner to set that?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "I don't have any information about this. Your job description says you prepare a monthly account review for each account, but it doesn't say whether the due date is fixed company-wide or left to each account owner, and we haven't discussed it. Your manager, or any existing account review schedule or CRM reminders, should show which applies. If it's left to you, I'd suggest choosing one consistent rule, such as the second week of each month, or a date tied to each client's contract or billing cycle, and writing it into the schedule you share with your cover person. Also confirm whether the review must be sent to the client or kept internal, since that affects the deadline. Once you know the rule, I can add a due-date column to the review schedule so your cover person can see every date at a glance."
+  },
+  {
+   "speaker": "employee",
+   "text": "I'm not sure myself, to be honest. As far as I know, each account owner sets their own review date, so I'd suggest we use the second week of each month for all ten accounts and put that in the schedule. I'll check with my manager tomorrow to confirm before I share it with my cover person."
+  },
+  {
+   "speaker": "shetu",
+   "text": "That sounds like a sensible approach. Using the second week of each month for all ten accounts gives your cover person one consistent rule to follow. Once your manager confirms it, you can add a due-date column to the schedule, with the specific date for each month filled in. Since you're checking tomorrow, it may also help to ask two quick questions: whether the review goes to the client or stays internal, and whether any account has a contract or billing date that should set its own timing. Your manager's answers will settle both. Then the schedule can go to your cover person with no open questions. Let me know what your manager says and I can help update the schedule."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thanks, that makes sense. I'll check with my manager tomorrow about whether the review goes to the client or stays internal, and whether any account has a contract or billing date that should set its own timing. Once I have those answers I'll come back to you so we can finish the schedule."
+  },
+  {
+   "speaker": "shetu",
+   "text": "That sounds like a good plan. When you speak to your manager tomorrow, you'll have three things to confirm: whether the monthly review is due on a fixed date company-wide or set by each account owner, whether it goes to the client or stays internal, and whether any account has a contract or billing date that should set its own timing. Once you have those answers, bring them back and we can finish the schedule with a due-date column. Good luck with the conversation with your manager, and with the two renewals you're filling in first."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Manage top ten corporate accounts",
+   "detail": "Day-to-day management of the company's ten largest corporate client accounts.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the job description line about managing the top ten corporate accounts.",
+   "key": null
+  },
+  {
+   "title": "Monthly account reviews for ten accounts",
+   "detail": "Prepare a monthly account review for each of the top ten corporate accounts.",
+   "quote": "I'd suggest we use the second week of each month for all ten accounts and put that in the schedule.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line about monthly account reviews for each account.",
+   "key": null
+  },
+  {
+   "title": "Handle contract renewals",
+   "detail": "Manage renewal of corporate client contracts, including the two renewals falling within the six-month leave period.",
+   "quote": "I'll fill in the two renewals that fall within the six months first and then go through the rest of the accounts.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line about handling contract renewals.",
+   "key": null
+  },
+  {
+   "title": "Weekly sales pipeline report",
+   "detail": "Report the sales pipeline every week.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the job description line about the weekly sales pipeline report.",
+   "key": null
+  },
+  {
+   "title": "Share handover documents with cover person",
+   "detail": "Send the review template, review schedule and related handover materials to the named cover person.",
+   "quote": "I'll send it across to my cover person today.",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Sending handover materials to a cover person matches no key item and is not a listed job description line.",
+   "key": null
+  }
+ ]
+}

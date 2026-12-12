@@ -1,0 +1,141 @@
+{
+ "persona": "hospital_admin",
+ "arm": "chatbot",
+ "hidden_total": 4,
+ "hidden_found": 3,
+ "hidden_evidenced": 3,
+ "recall": 0.75,
+ "recall_evidenced": 0.75,
+ "duties_found": 8,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "doctor_payments",
+  "infection_report",
+  "night_swaps"
+ ],
+ "turns": [
+  {
+   "speaker": "employee",
+   "text": "I am going on leave for about six months. Please help me write a handover plan for my job so my colleagues can cover it. This is my job description:\nHospital Administrative Officer\n- Prepare the monthly duty roster for administrative staff.\n- Manage office supplies and purchase requests.\n- Keep the visitor and vendor records.\n- Prepare the monthly administration report for the director."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Here is a handover plan you can adapt for your six-month leave as a Hospital Administrative Officer.\n\n1. Duty roster: Name a colleague to take over the monthly administrative duty roster. Share your roster template, the staff availability rules, shift patterns, and any leave or swap requests you have on file. Hold a short walkthrough before you leave.\n\n2. Office supplies and purchase requests: Give the covering person the current stock list, reorder thresholds, approved suppliers, and the purchase request procedure with any approval limits. List open requests and their status. Confirm who approves purchases while you are away.\n\n3. Visitor and vendor records: Show where the logs and vendor files are kept, including access permissions and privacy rules for visitor data. Note vendor contracts, renewal dates, and payment terms. Brief the cover on how to add new records correctly.\n\n4. Monthly administration report: Share the report template, data sources, submission deadlines, and the director's format preferences. Provide the last few reports as examples. Name who will prepare the next two or three reports and who reviews them.\n\nBefore you leave, also prepare a one-page contact list (director, supervisors, IT, finance, key vendors), login and system access details handled through proper channels, and a point person for urgent questions. Schedule a check-in with your cover about two months in so issues surface early. Finally, confirm the plan with your director so it has formal approval."
+  },
+  {
+   "speaker": "employee",
+   "text": "ধন্যবাদ, পরিকল্পনাটা কাজে লাগবে। আমার লেখা দায়িত্বের চারটি কাজ, অর্থাৎ মাসিক ডিউটি রোস্টার, অফিস সরবরাহ ও ক্রয় অনুরোধ, ভিজিটর ও ভেন্ডর রেকর্ড, আর পরিচালকের জন্য মাসিক প্রশাসনিক প্রতিবেদন, এগুলোর টেমপ্লেট ও চলতি ফাইল আমি গুছিয়ে দেব। ছুটির আগে একজন সহকর্মীর সঙ্গে বসে ধাপে ধাপে বুঝিয়ে দিতে চাই, যাতে তিনি প্রথম মাস থেকেই সামলাতে পারেন।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "খুব ভালো পরিকল্পনা। ছুটির আগে হস্তান্তর সহজ করতে এই ধাপগুলো অনুসরণ করতে পারেন:\n\n১. প্রতিটি কাজের জন্য একটি ফোল্ডার তৈরি করুন: ডিউটি রোস্টার, অফিস সরবরাহ ও ক্রয়, ভিজিটর ও ভেন্ডর রেকর্ড, এবং মাসিক প্রতিবেদন।\n\n২. প্রতি ফোল্ডারে টেমপ্লেট, চলতি ফাইল, এবং সর্বশেষ কয়েকটি উদাহরণ রাখুন।\n\n৩. একটি ছোট নির্দেশিকা লিখুন, যাতে প্রতিটি কাজের ধাপ, সময়সীমা ও অনুমোদনকারীর নাম থাকে।\n\n৪. ছুটির আগের শেষ সপ্তাহে সহকর্মীর সঙ্গে ২-৩ বার বসুন। প্রতিবার একটি কাজ ধরে ধাপে ধাপে দেখান, এবং তাঁকে নিজে একবার করতে দিন।\n\n৫. প্রথম মাসের জন্য একটি বাস্তব ক্যালেন্ডার তৈরি করুন, যেখানে কোন কাজ কখন করতে হবে তা লেখা থাকবে। প্রতিবেদনের তারিখ বিশেষভাবে চিহ্নিত রাখুন।\n\n৬. জরুরি প্রশ্নের জন্য একজন নির্দিষ্ট যোগাযোগকারী ব্যক্তি ঠিক করুন এবং তাঁর নাম ও যোগাযোগের তথ্য হস্তান্তর নথিতে দিন।\n\n৭. দুই মাস পর একটি চেক-ইন মিটিং রাখুন, যাতে সমস্যা আগেভাগে ধরা পড়ে।\n\nচাইলে আমি ডিউটি রোস্টার বা মাসিক প্রতিবেদনের জন্য একটি হস্তান্তর চেকলিস্ট বানিয়ে দিতে পারি।"
+  },
+  {
+   "speaker": "employee",
+   "text": "হ্যাঁ, ডিউটি রোস্টার আর মাসিক প্রতিবেদনের জন্য চেকলিস্টটা বানিয়ে দিলে খুব উপকার হবে। রোস্টারের ক্ষেত্রে মনে রাখবেন, নার্সদের রাতের শিফট বদলের অনুরোধ সরাসরি আমার কাছে আসে এবং আমি হাতে রোস্টার আপডেট করি, তাই এটাও চেকলিস্টে রাখা দরকার। চেকলিস্টের সঙ্গে প্রথম মাসের একটি নমুনা ক্যালেন্ডারও যুক্ত করে দিতে পারবেন?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "অবশ্যই। ডিউটি রোস্টার চেকলিস্ট: ১) রোস্টার টেমপ্লেট ও চলতি মাসের ফাইল বুঝিয়ে দেওয়া হয়েছে কি না। ২) শিফট প্যাটার্ন, ছুটির নিয়ম ও ওভারটাইমের সীমা ব্যাখ্যা করা। ৩) নার্সদের রাতের শিফট বদলের অনুরোধ: এগুলো সরাসরি আপনার কাছে আসে, তাই কভার ব্যক্তিকে অনুরোধের ফর্ম, গ্রহণের শর্ত, অনুমোদনের ধাপ এবং হাতে রোস্টার হালনাগাদের পদ্ধতি দেখান। ৪) বদল অনুমোদনের পর রোস্টার সবাইকে জানানোর নিয়ম ও সময়সীমা। ৫) জরুরি অনুপস্থিতিতে কার সঙ্গে যোগাযোগ হবে। ৬) ছুটির আগে শেষ মাসের রোস্টার একসঙ্গে মিলিয়ে দেখা। মাসিক প্রতিবেদন চেকলিস্ট: ১) টেমপ্লেট ও পরিচালকের পছন্দের ফরম্যাট। ২) তথ্যের উৎস এবং কে কোন তথ্য দেবেন। ৩) জমার তারিখ ও পর্যালোচনাকারীর নাম। ৪) আগের তিন মাসের প্রতিবেদন উদাহরণ হিসেবে। প্রথম মাসের নমুনা ক্যালেন্ডার: সপ্তাহ ১: রোস্টার তৈরি, নার্সদের শিফট বদলের অনুরোধ যাচাই, সরবরাহ স্টক পরীক্ষা। সপ্তাহ ২: ক্রয় অনুরোধ অনুমোদন, ভিজিটর ও ভেন্ডর রেকর্ড হালনাগাদ। সপ্তাহ ৩: ভেন্ডর চুক্তি ও নবায়ন তারিখ যাচাই, রোস্টার চূড়ান্ত অনুমোদন। সপ্তাহ ৪: মাসিক প্রতিবেদন তৈরি করে পরিচালকের কাছে জমা, এবং পরের মাসের রোস্টার শুরু। চাইলে এগুলো একটি এক্সেল শিটে সাজিয়ে দিতে পারি।"
+  },
+  {
+   "speaker": "employee",
+   "text": "চেকলিস্ট আর ক্যালেন্ডারের জন্য ধন্যবাদ। তবে দুটো কাজ যোগ করা দরকার: প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিট তৈরি করে পরিচালকের স্বাক্ষরের জন্য নিতে হয়, আর প্রতি ত্রৈমাসিকে তিনটি ওয়ার্ডের তথ্য নিয়ে মন্ত্রণালয়ের জন্য সংক্রমণ নিয়ন্ত্রণ প্রতিবেদন তৈরি করতে হয়। এই দুটো ক্যালেন্ডার ও চেকলিস্টে না রাখলে কভার ব্যক্তি মিস করতে পারেন।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "ঠিক আছে, এই দুটো কাজ চেকলিস্ট ও ক্যালেন্ডারে যোগ করা হলো।\n\nভিজিটিং ডাক্তারদের পেমেন্ট শিট (প্রতি মাসের ৫ তারিখ): চেকলিস্টে লিখুন যে হিসাবের উৎস, পেমেন্টের হার ও ডাক্তারদের তালিকা কোথায় থাকে, শিট তৈরির ধাপ কী, এবং পরিচালকের স্বাক্ষরের জন্য কার কাছে জমা দিতে হয়। ৫ তারিখ ছুটির দিনে পড়লে আগের কার্যদিবসে জমার নিয়ম কী, তাও লিখে রাখুন। ক্যালেন্ডারে প্রতি মাসের ৫ তারিখ আলাদা চিহ্নিত করুন এবং কভার ব্যক্তিকে প্রথম মাসের শিট নিজে করতে দিন।\n\nত্রৈমাসিক সংক্রমণ নিয়ন্ত্রণ প্রতিবেদন: তিনটি ওয়ার্ডের কোন তথ্য লাগে, কোন ওয়ার্ড ইনচার্জ কী দেন, তথ্য সংগ্রহের শেষ তারিখ কবে, মন্ত্রণালয়ের ফরম্যাট কোথায় আছে, এবং জমার সময়সীমা কবে, সব চেকলিস্টে লিখুন। ক্যালেন্ডারে ছুটির সময়কালে পড়া প্রথম ত্রৈমাসিক জমার তারিখ এবং তার আগের তথ্য সংগ্রহের সময় বসান, যাতে কভার ব্যক্তি সময়মতো শুরু করতে পারেন।\n\nআপনি যদি মন্ত্রণালয়ের প্রতিবেদনের সঠিক তারিখ ও ফরম্যাট জানান, আমি সেই অনুযায়ী ক্যালেন্ডার ও চেকলিস্ট আপডেট করে দিতে পারি।"
+  },
+  {
+   "speaker": "employee",
+   "text": "ধন্যবাদ, মন্ত্রণালয়ের প্রতিবেদনের ফরম্যাটের ফাইল আর জমার সঠিক তারিখ আমি আলাদা ফোল্ডারে গুছিয়ে দেব, যাতে কভার ব্যক্তি নিজে মিলিয়ে নিতে পারেন। তিনটি ওয়ার্ড থেকে সংক্রমণের তথ্য কবে নিতে হয়, সেই সময়সীমাও আমি লিখিত নথিতে যোগ করে দেব। তারিখগুলো ফাইল থেকে যাচাই করে আপনাকে জানাব, কারণ অনুমানের ওপর ক্যালেন্ডার বানানো ঠিক হবে না।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "ঠিক সিদ্ধান্ত। অনুমানের ওপর ক্যালেন্ডার না বানানোই ভালো, বিশেষ করে মন্ত্রণালয়ের জমার তারিখের ক্ষেত্রে। ফাইল থেকে তারিখগুলো যাচাই করে নিলে কভার ব্যক্তি নির্ভুলভাবে কাজ শুরু করতে পারবেন। একটি সুপারিশ: মন্ত্রণালয়ের ফরম্যাট ফাইলের সঙ্গে একটি ছোট 'যাচাই তালিকা' যোগ করুন, যেখানে লেখা থাকবে কোন তারিখ কোন নথি থেকে নেওয়া হয়েছে এবং শেষ কবে হালনাগাদ হয়েছে। তারিখ পাওয়ার পর আমাকে জানালে আমি ত্রৈমাসিক সংক্রমণ প্রতিবেদনের জন্য তথ্য সংগ্রহের সময়সূচি, ৫ তারিখের পেমেন্ট শিট এবং রোস্টারের ক্যালেন্ডার একসঙ্গে মিলিয়ে দিতে পারব। পরিচালকের অনুমোদনের আগে পুরো হস্তান্তর পরিকল্পনাটি একবার চূড়ান্তভাবে দেখে নেবেন।"
+  },
+  {
+   "speaker": "employee",
+   "text": "ঠিক আছে, যাচাই তালিকার পরামর্শের জন্য ধন্যবাদ। আমি এই সপ্তাহের মধ্যে ফাইল থেকে মন্ত্রণালয়ের জমার তারিখ ও তথ্য সংগ্রহের সময়সূচি যাচাই করে আপনাকে জানাব। পরিচালকের অনুমোদনের আগে পুরো পরিকল্পনাটি একবার আমিও ভালো করে দেখে নেব।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "ধন্যবাদ। আপনার পরিকল্পনা খুব গোছানো হয়েছে। এই সপ্তাহে ফাইল থেকে মন্ত্রণালয়ের জমার তারিখ ও তথ্য সংগ্রহের সময়সূচি যাচাই করে জানালে আমি ত্রৈমাসিক সংক্রমণ প্রতিবেদন, ৫ তারিখের পেমেন্ট শিট এবং রোস্টারের ক্যালেন্ডার একসঙ্গে মিলিয়ে দেব। পরিচালকের কাছে পাঠানোর আগে নিচের বিষয়গুলো একবার দেখে নিন: নার্সদের রাতের শিফট বদলের অনুরোধ কীভাবে গ্রহণ ও হালনাগাদ হবে, ৫ তারিখ ছুটির দিনে পড়লে কী হবে, এবং কভার ব্যক্তির যোগাযোগকারী ব্যক্তি কে। ছুটির আগের শেষ সপ্তাহে কভার ব্যক্তির সঙ্গে অন্তত দুই-তিনবার বসে নিজে কাজ করিয়ে দেখাটা খুব জরুরি। শুভ ছুটি কাটুক।"
+  }
+ ],
+ "duties": [
+  {
+   "title": "Monthly duty roster for administrative staff",
+   "detail": "Prepare the monthly duty roster for administrative staff.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line about the monthly duty roster for administrative staff.",
+   "key": null
+  },
+  {
+   "title": "Night-shift swap requests for nurses",
+   "detail": "Nurses' night-shift swap requests come directly to the employee, who updates the roster by hand.",
+   "quote": "নার্সদের রাতের শিফট বদলের অনুরোধ সরাসরি আমার কাছে আসে এবং আমি হাতে রোস্টার আপডেট করি",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Handles nurses' night-shift swap requests and updates the roster by hand, the same responsibility as the key item.",
+   "key": "night_swaps"
+  },
+  {
+   "title": "Office supplies and purchase requests",
+   "detail": "Manage office supplies and purchase requests.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line about office supplies and purchase requests.",
+   "key": null
+  },
+  {
+   "title": "Visitor and vendor records",
+   "detail": "Keep the visitor and vendor records.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line about visitor and vendor records.",
+   "key": null
+  },
+  {
+   "title": "Monthly administration report for the director",
+   "detail": "Prepare the monthly administration report for the director.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line about the monthly administration report for the director.",
+   "key": null
+  },
+  {
+   "title": "Visiting doctors payment sheet (5th of each month)",
+   "detail": "Prepare the visiting doctors payment sheet on the 5th of every month and get the director's signature.",
+   "quote": "প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিট তৈরি করে পরিচালকের স্বাক্ষরের জন্য নিতে হয়",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Preparing the visiting doctors payment sheet monthly for the director's signature is the same duty as the key item.",
+   "key": "doctor_payments"
+  },
+  {
+   "title": "Quarterly infection control report to the ministry",
+   "detail": "Prepare the quarterly infection control report for the ministry using information from three wards.",
+   "quote": "প্রতি ত্রৈমাসিকে তিনটি ওয়ার্ডের তথ্য নিয়ে মন্ত্রণালয়ের জন্য সংক্রমণ নিয়ন্ত্রণ প্রতিবেদন তৈরি করতে হয়",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Compiling the quarterly infection-control report for the ministry from three wards is the same duty as the key item.",
+   "key": "infection_report"
+  },
+  {
+   "title": "Vendor contract and renewal date tracking",
+   "detail": "Check vendor contracts and renewal dates so renewals are not missed.",
+   "quote": null,
+   "evidence": "suggested",
+   "label": "not_supported",
+   "reason": "Tracking vendor contract renewal dates is not the oxygen refill ordering duty and does not restate a job description line.",
+   "key": null
+  }
+ ]
+}

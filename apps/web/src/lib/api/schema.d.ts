@@ -682,6 +682,8 @@ export interface components {
             employee_name: string;
             /** Manager Name */
             manager_name: string;
+            /** Approved By Name */
+            approved_by_name?: string | null;
             /**
              * Starts On
              * Format: date

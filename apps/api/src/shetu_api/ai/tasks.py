@@ -5,6 +5,7 @@ parse_change, explain_return).
 """
 
 import json
+import re
 from datetime import date
 from functools import cache
 from importlib import resources
@@ -40,14 +41,84 @@ LANGUAGE_RULE = {
     "bangla": (
         "Write every question in Bangla script only (বাংলা হরফে), never in Latin letters, even "
         "when the employee writes in English or Banglish. Only names of systems, documents and "
-        "organisations may stay in English. A pattern on another topic, never to be copied: "
-        "ভেন্ডরের বিল কোন দিন অনুমোদন করেন, আর তাতে কত সময় লাগে?"
+        "organisations may stay in English. Do not copy any sentence from these instructions: "
+        "build the question on the employee's last answer."
     ),
     "banglish": (
         "Write every question in Banglish only: Bangla in Latin letters with English work terms, "
         "never in Bangla script, even when the employee writes in Bangla script or English."
     ),
 }
+
+
+# AI NOTE: in "match me" mode a hosted Qwen model answered English speakers in Banglish (5 of 5
+# tries, old and new prompt alike), because the prompt explains Banglish at length. So the choice
+# is made here, in code, from the employee's last answers, and stated as an explicit language rule.
+_BENGALI_SCRIPT = re.compile("[" + chr(0x0980) + "-" + chr(0x09FF) + "]")
+# Banglish words that are not English words. Two or more across the last answers mean Banglish.
+_BANGLISH_WORDS = frozenset(
+    [
+        "ami",
+        "amar",
+        "amake",
+        "tumi",
+        "apni",
+        "kori",
+        "korte",
+        "korchi",
+        "korbo",
+        "korechi",
+        "hoy",
+        "hobe",
+        "hoyeche",
+        "ache",
+        "nei",
+        "ki",
+        "kon",
+        "koto",
+        "kobe",
+        "kothay",
+        "kar",
+        "kake",
+        "jonno",
+        "theke",
+        "pathai",
+        "pathai",
+        "banai",
+        "dei",
+        "lage",
+        "lagbe",
+        "gulo",
+        "ta",
+        "er",
+        "shob",
+        "sob",
+        "tarpor",
+        "ekta",
+        "ekhon",
+        "hae",
+        "haa",
+        "tai",
+        "ebong",
+        "shudhu",
+        "protimash",
+        "mashe",
+        "bochor",
+        "kaj",
+    ]
+)
+
+
+def detect_language(turns: list[tuple[str, str]]) -> str:
+    """bangla, banglish or english from the employee's last three answers; auto when there are none."""
+    answers = [text for speaker, text in turns if speaker == "employee" and text.strip()][-3:]
+    if not answers:
+        return "auto"
+    joined = " ".join(answers)
+    if _BENGALI_SCRIPT.search(joined):
+        return "bangla"
+    words = re.findall(r"[a-z]+", joined.lower())
+    return "banglish" if sum(1 for w in words if w in _BANGLISH_WORDS) >= 2 else "english"
 
 
 def interviewer_system(language: str) -> str:
@@ -67,6 +138,8 @@ def next_question(
     duty_titles: list[str],
     language: str = "auto",
 ) -> NextQuestion:
+    if language == "auto":
+        language = detect_language(turns)  # match the employee, decided by code (see AI NOTE)
     body = (
         f"JOB DESCRIPTION:\n{job_description}\n\n"
         f"DUTIES FOUND SO FAR:\n{json.dumps(duty_titles, ensure_ascii=False)}\n\n"
