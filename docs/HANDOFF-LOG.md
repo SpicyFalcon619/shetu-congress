@@ -119,3 +119,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** Auto-deploy could stop if the Vercel or Render GitHub integration is not installed on the organization.
 - **Next person, start here:** Confirm the latest commit on `main` reached both the live web app and the API.
 - **Setup to refresh:** the git remote (above).
+
+### 2026-12-12: Ahmad Maruf Hossain : Vercel reconnected after the repository move
+
+- **Did:** Vercel's link to the old address broke ("Project Link not found"). Removed it and connected the project to `team-anomaly-ai/shetu-congress` (Vercel's GitHub app was authorized for the organization). Updated the repository link in the resume, both portfolios and the GitHub profile README.
+- **Left unfinished:** Check that Render still deploys the API from the new location (it was not changed or tested).
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** If a push does not appear on Vercel within about two minutes, check Settings, Git on the Vercel project.
+- **Next person, start here:** Look at the Vercel deployments list for the commit of this entry.
+- **Setup to refresh:** none.
