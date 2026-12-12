@@ -16,7 +16,7 @@ from shetu_api.config import get_settings
 from shetu_api.db import Base, get_engine, get_sessionmaker
 from shetu_api.health import Check, run_checks, uptime_seconds
 from shetu_api.routes import router
-from shetu_api.seed import seed
+from shetu_api.seed import ensure_people, seed
 from shetu_api.status_page import DOCS_CSS, FAVICON, render_health, render_status
 
 log = structlog.get_logger()
@@ -44,6 +44,14 @@ def _wants_html(request: Request) -> bool:
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
+    if (
+        settings.environment == "production"
+        and not settings.demo_mode
+        and not settings.session_secret
+    ):
+        # SECURITY: without its own secret, tokens are signed with a key derived from the database
+        # address, which is not a secret worth relying on outside a demo.
+        raise RuntimeError("Set SHETU_SESSION_SECRET before running with SHETU_DEMO_MODE=false.")
     if settings.environment != "production":
         # Local and test databases are created directly; production uses Alembic migrations.
         Base.metadata.create_all(get_engine())
@@ -51,6 +59,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         with get_sessionmaker()() as session:
             if seed(session):
                 log.info("seed.inserted")
+            elif added := ensure_people(session):
+                log.info("seed.people_added", count=added)
     log.info("startup", provider=settings.ai_provider, environment=settings.environment)
     yield
 
@@ -62,9 +72,10 @@ def create_app() -> FastAPI:
         version=__version__,
         summary="Hidden-work discovery, checked cover plans and return checks for planned leave.",
         description=(
-            "Shetu keeps a job safe while its owner is on leave. Every route under `/api/v1` "
-            "needs the `X-Shetu-Persona` header (a demo account id such as `rafiq` or `nusrat`); "
-            "permissions are checked on the server for every request. All data is synthetic."
+            "Shetu keeps a job safe while its owner is on leave. Sign in with "
+            "`POST /api/v1/session` and send the token as `Authorization: Bearer <token>` on every "
+            "other route under `/api/v1`, except the signed cover links (`/api/v1/cover/{token}`). "
+            "Permissions are checked on the server for every request. All data is synthetic."
         ),
         lifespan=lifespan,
         openapi_tags=[
@@ -94,6 +105,19 @@ def create_app() -> FastAPI:
         docs_url=None,
         redoc_url=None,
     )
+
+    @app.middleware("http")
+    async def safe_headers(request: Request, call_next):  # type: ignore[no-untyped-def]
+        """SECURITY: a cover link carries its secret in the address, so it must not be cached or
+        sent on as a referrer; no response may be sniffed or framed."""
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        if request.url.path.startswith(("/api/v1/cover/", "/api/v1/session")):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,

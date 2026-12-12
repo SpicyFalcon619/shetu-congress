@@ -167,17 +167,20 @@ export default function DocsPage() {
         <Section title="Privacy">
           <ul className="grid list-disc gap-2 pl-5">
             <li>
-              Shetu never asks why someone is on leave. There is no field for the reason, so nothing about
-              health, pregnancy or family can be stored, and no screen, prompt or report shows it.
+              Shetu never asks why someone is on leave. There is no field for the reason, and no screen,
+              prompt or report asks for or shows one. The employee&rsquo;s free-text answers in the interview
+              are kept as typed, so they should describe work, not personal circumstances. Filtering and
+              retention rules for free text are something a real deployment must add; this demo uses invented
+              data only.
             </li>
             <li>
               What is stored: the duties, the employee&rsquo;s own words about their work, spare hours,
               approvals and an audit log of who did what. Nothing scores or ranks a person.
             </li>
             <li>
-              Who sees what: the employee, the manager and HR see the leave. A cover colleague opens a link
-              that shows only their own duties and stops working after the leave. The person on leave is never
-              contacted.
+              Who sees what: the employee, the manager and HR of the same organization see the leave. A cover
+              colleague opens a link that shows only their own duties and stops working after the leave. The
+              person on leave is never contacted.
             </li>
             <li>
               Where the AI runs: in this demo, on cloud models (Groq, with Gemini as a fallback), so interview

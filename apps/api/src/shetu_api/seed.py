@@ -81,6 +81,9 @@ PEOPLE = [
         ["software engineering", "lab systems"],
     ),
     ("selina", "Dr. Selina Kabir", "Head of Department, CSE", "CSE", UNI, Role.MANAGER, []),
+    # HR is scoped to its own organization, so each organization needs its own, and a plan prepared
+    # by a head of department has someone independent to approve it (rule R12).
+    ("nasrin", "Nasrin Akter", "HR Officer, Registrar's Office", "Registrar", UNI, Role.HR, []),
     (
         "mehedi",
         "Mehedi Hasan",
@@ -125,6 +128,30 @@ ARIF_JD = """Lecturer, CSE
 - Hold weekly office hours.
 - Set and grade assessments for assigned courses.
 - Supervise final-year projects as assigned."""
+
+
+def ensure_people(session: Session) -> int:
+    """Add any demo person that is missing, and never change one that exists. A database seeded
+    before a person was added to PEOPLE gets them on the next start, without a reset."""
+    have = set(session.scalars(select(Person.id)))
+    added = 0
+    for pid, name, title, team, org, role, skills in PEOPLE:
+        if pid not in have:
+            session.add(
+                Person(
+                    id=pid,
+                    name=name,
+                    job_title=title,
+                    team=team,
+                    organization=org,
+                    role=role,
+                    skills=skills,
+                )
+            )
+            added += 1
+    if added:
+        session.commit()
+    return added
 
 
 def seed(session: Session) -> bool:

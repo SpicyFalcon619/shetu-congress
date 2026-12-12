@@ -64,6 +64,12 @@ class Settings(BaseSettings):
     embedding_model_openrouter: str = "openai/text-embedding-3-small"
     embedding_min_cosine: float = 0.5
 
+    # Demo mode keeps the judge-facing conveniences: the list of demo accounts, the shared demo
+    # password, "reset demo data" and "fast-forward to return". Turn it off for a real deployment,
+    # which then needs SHETU_SESSION_SECRET and its own sign-in (an identity provider) in place of
+    # the demo password.
+    demo_mode: bool = True
+
     seed_on_startup: bool = True
 
     @field_validator("database_url")
