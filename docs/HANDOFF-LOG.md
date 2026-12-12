@@ -128,3 +128,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** If a push does not appear on Vercel within about two minutes, check Settings, Git on the Vercel project.
 - **Next person, start here:** Look at the Vercel deployments list for the commit of this entry.
 - **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : Render reconnected, all three deploys verified
+
+- **Did:** Render's source now points at `team-anomaly-ai/shetu-congress` (the Render GitHub app was authorized for the organization). A comment-only change under `apps/api` (`394d4da`) deployed automatically and the API answers. Vercel deploys from the new address too. The evaluation runner now records which local model made each run.
+- **Left unfinished:** The portal's repository field still shows the old address (it redirects); update it in the final portal pass.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** If a push stops deploying, check Vercel (Settings, Git) and Render (Settings, Build, Source).
+- **Next person, start here:** nothing about hosting is open.
+- **Setup to refresh:** none.
