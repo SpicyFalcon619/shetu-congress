@@ -89,7 +89,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-sidebar-foreground">Workspace</SidebarGroupLabel>
           <SidebarGroupContent>
             <Suspense fallback={<Nav pathname={null} />}>
               <CurrentNav />
