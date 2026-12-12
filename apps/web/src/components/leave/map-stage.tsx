@@ -5,6 +5,7 @@ import { FileText, Maximize2, MessageSquareQuote, Minimize2, SendHorizontal, Spa
 import { useEffect, useRef, useState } from "react";
 
 import { Badge, Button, Empty, ErrorNote, Panel, PanelHeader, type Tone } from "@/components/shared";
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { api, type Duty, type LeaveDetail, type Person, unwrap } from "@/lib/api/client";
 import { formatTaka } from "@/lib/format";
 import { useLeaveAction } from "@/lib/leave";
@@ -103,19 +104,7 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
     endRef.current?.scrollIntoView({ block: "nearest" });
   }, [leave.turns.length, reply.isPending, max]);
 
-  // Expanded: Esc closes, the page behind does not scroll, focus goes to the answer box.
-  useEffect(() => {
-    if (!max) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMax(false);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", onKey);
-    answerRef.current?.focus();
-    return () => {
-      document.body.style.overflow = overflow;
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [max]);
+  const FullScreenControl = max ? DialogClose : DialogTrigger;
 
   const send = () => {
     const t = text.trim();
@@ -140,19 +129,20 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
         actions={
           <>
             {leave.turns.length > 0 && <Badge>{Math.min(asked, 12)} of about 12 questions</Badge>}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setMax((m) => !m)}
-              aria-label={max ? "Close the full-screen chat" : "Open the chat full screen"}
-              title={max ? "Close full screen (Esc)" : "Full screen"}
-            >
-              {max ? (
-                <Minimize2 className="size-4" aria-hidden />
-              ) : (
-                <Maximize2 className="size-4" aria-hidden />
-              )}
-            </Button>
+            <FullScreenControl asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-label={max ? "Close the full-screen chat" : "Open the chat full screen"}
+                title={max ? "Close full screen (Esc)" : "Full screen"}
+              >
+                {max ? (
+                  <Minimize2 className="size-4" aria-hidden />
+                ) : (
+                  <Maximize2 className="size-4" aria-hidden />
+                )}
+              </Button>
+            </FullScreenControl>
           </>
         }
       />
@@ -242,21 +232,31 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
     </Panel>
   );
 
-  if (!max) return panel;
   return (
-    <>
-      {/* Keeps the grid column in place while the chat is open full screen. */}
-      <div className="h-[clamp(28rem,calc(100dvh-13rem),46rem)] rounded-xl border border-dashed border-line" />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Interview"
-        className="fixed inset-0 z-50 flex bg-ink/40 p-3 sm:p-6"
-        onMouseDown={(e) => e.target === e.currentTarget && setMax(false)}
-      >
-        {panel}
-      </div>
-    </>
+    <Dialog open={max} onOpenChange={setMax}>
+      {max ? (
+        <>
+          {/* Preserve the grid column without duplicating the form or its IDs. */}
+          <div className="h-[clamp(28rem,calc(100dvh-13rem),46rem)] rounded-xl border border-dashed border-line" />
+          <DialogContent
+            showCloseButton={false}
+            aria-describedby={undefined}
+            className="flex h-[calc(100dvh-1.5rem)] max-w-[calc(100%-1.5rem)] bg-transparent p-0 ring-0 sm:h-[calc(100dvh-3rem)] sm:max-w-[min(56rem,100%-3rem)]"
+            onOpenAutoFocus={(event) => {
+              if (answerRef.current) {
+                event.preventDefault();
+                answerRef.current.focus();
+              }
+            }}
+          >
+            <DialogTitle className="sr-only">Interview</DialogTitle>
+            {panel}
+          </DialogContent>
+        </>
+      ) : (
+        panel
+      )}
+    </Dialog>
   );
 }
 

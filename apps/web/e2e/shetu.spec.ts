@@ -67,6 +67,29 @@ test("the employee starts the interview and Shetu asks the first question", asyn
   await expect(answer).toHaveValue("");
 });
 
+test("full-screen interview traps focus and restores the draft and trigger", async ({ page }) => {
+  await signIn(page, "nusrat");
+  await page.goto("/leaves/leave-nusrat");
+  await page.getByRole("button", { name: "Start the interview" }).click();
+  const answer = page.getByLabel("Your answer");
+  await answer.fill("Monthly reconciliation");
+  const open = page.getByRole("button", { name: "Open the chat full screen" });
+  const dialog = page.getByRole("dialog", { name: "Interview" });
+  await open.click();
+  await expect(dialog.getByLabel("Your answer")).toBeFocused();
+  const close = dialog.getByRole("button", { name: "Close the full-screen chat" });
+  await close.press("Shift+Tab");
+  await expect(dialog.getByRole("button", { name: "Send answer" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+  await expect(answer).toHaveValue("Monthly reconciliation");
+  await open.click();
+  await close.click();
+  await expect(open).toBeFocused();
+});
+
 test("a manager starts a new leave without giving a reason", async ({ page }) => {
   await signIn(page, "rafiq");
   await page.getByRole("link", { name: "Start a new leave" }).first().click();
