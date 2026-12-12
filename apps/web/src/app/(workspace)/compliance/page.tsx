@@ -75,7 +75,11 @@ export default function CompliancePage() {
                     <th className="px-3 py-2.5 font-semibold">This year</th>
                     <th className="px-3 py-2.5 font-semibold">Leave</th>
                     <th className="px-3 py-2.5 font-semibold">Cover</th>
-                    <th className="px-5 py-2.5 text-right font-semibold" />
+                    {me.role === "manager" && (
+                      <th scope="col" className="px-5 py-2.5 text-right font-semibold">
+                        <span className="sr-only">Action</span>
+                      </th>
+                    )}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
@@ -107,16 +111,18 @@ export default function CompliancePage() {
                         )}
                       </td>
                       <td className="px-3 py-3 text-ink-2">{r.leave_id ? PLAN[r.plan] : "-"}</td>
-                      <td className="px-5 py-3 text-right">
-                        {me.role === "manager" && r.status !== "scheduled" && (
-                          <Link
-                            href={`/leaves/new?employee=${r.person.id}&days=${data.required_days}`}
-                            className={buttonVariants({ size: "sm", variant: "outline" })}
-                          >
-                            Start leave
-                          </Link>
-                        )}
-                      </td>
+                      {me.role === "manager" && (
+                        <td className="px-5 py-3 text-right">
+                          {r.status !== "scheduled" && (
+                            <Link
+                              href={`/leaves/new?employee=${r.person.id}&days=${data.required_days}`}
+                              className={buttonVariants({ size: "sm", variant: "outline" })}
+                            >
+                              Start leave
+                            </Link>
+                          )}
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>
