@@ -50,6 +50,8 @@ test("the employee starts the interview and Shetu asks the first question", asyn
   await expect(english).toBeFocused();
   await page.keyboard.press("ArrowLeft");
   await expect(match).toBeChecked();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("region", { name: "Interview transcript" })).toBeFocused();
 
   await answer.fill("আমি কাজ করি");
   for (const composition of [{ isComposing: true }, { keyCode: 229 }]) {
@@ -270,4 +272,13 @@ test("the docs page is public and lists every rule", async ({ page }) => {
     await expect(page.getByRole("cell", { name: id, exact: true })).toBeVisible();
   }
   await expect(page.getByText("The AI never approves anything")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const tables = page.getByRole("region").filter({ has: page.getByRole("table") });
+  await expect(tables).toHaveCount(4);
+  for (const region of await tables.all()) {
+    await region.focus();
+    await expect(region).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  }
 });

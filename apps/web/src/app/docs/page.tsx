@@ -146,7 +146,12 @@ export default function DocsPage() {
             Every rule is a plain function with tests. The model never decides any of them: dates, hours,
             capacity and approvals are computed by code.
           </p>
-          <div className="overflow-x-auto rounded-xl border bg-card">
+          <div
+            role="region"
+            aria-label="Handover rules"
+            tabIndex={0}
+            className="overflow-x-auto rounded-xl border bg-card focus-visible:outline-2 focus-visible:outline-crimson"
+          >
             <table className="w-full min-w-[36rem] text-[13px]">
               <tbody className="divide-y divide-line">
                 {RULES.map(([id, name, text]) => (
@@ -214,7 +219,12 @@ export default function DocsPage() {
             Dec 2026. The embeddings column is a test with a local model and is not in the product yet; its
             threshold was chosen on the same small set, so read it as an indication.
           </p>
-          <div className="overflow-x-auto rounded-xl border bg-card">
+          <div
+            role="region"
+            aria-label="Retrieval results"
+            tabIndex={0}
+            className="overflow-x-auto rounded-xl border bg-card focus-visible:outline-2 focus-visible:outline-crimson"
+          >
             <table className="w-full min-w-[34rem] text-[13px]">
               <thead>
                 <tr className="border-b border-line text-left text-muted-foreground">
@@ -245,7 +255,12 @@ export default function DocsPage() {
             in all. A simulated employee answered every method, and a judge marked each found duty against the
             key. All roles ran on one model, Claude Haiku 5.5, one run per method per employee.
           </p>
-          <div className="overflow-x-auto rounded-xl border bg-card">
+          <div
+            role="region"
+            aria-label="Interview results with a cooperative employee"
+            tabIndex={0}
+            className="overflow-x-auto rounded-xl border bg-card focus-visible:outline-2 focus-visible:outline-crimson"
+          >
             <table className="w-full min-w-[34rem] text-[13px]">
               <thead>
                 <tr className="border-b border-line text-left text-muted-foreground">
@@ -270,7 +285,12 @@ export default function DocsPage() {
             people often do, and names a hidden duty only when a question asks for specifics (which one, who,
             how large, how often). A form cannot ask a follow-up.
           </p>
-          <div className="overflow-x-auto rounded-xl border bg-card">
+          <div
+            role="region"
+            aria-label="Interview results with a vague first answer"
+            tabIndex={0}
+            className="overflow-x-auto rounded-xl border bg-card focus-visible:outline-2 focus-visible:outline-crimson"
+          >
             <table className="w-full min-w-[34rem] text-[13px]">
               <thead>
                 <tr className="border-b border-line text-left text-muted-foreground">

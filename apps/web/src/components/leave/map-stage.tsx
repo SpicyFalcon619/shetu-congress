@@ -153,7 +153,12 @@ function Interview({ leave, me }: { leave: LeaveDetail; me: Person }) {
           busy={language.isPending}
         />
       )}
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-sunk/50 px-4 py-4">
+      <div
+        role="region"
+        aria-label="Interview transcript"
+        tabIndex={0}
+        className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-sunk/50 px-4 py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-crimson"
+      >
         {leave.turns.length === 0 && (
           <Empty title={isEmployee ? "Ready when you are" : "Not started yet"}>
             {isEmployee
