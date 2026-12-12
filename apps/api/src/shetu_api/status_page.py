@@ -156,6 +156,8 @@ return guard.</p>
 <a class="primary" href="{escape(app_url)}"><b>Open the Shetu app</b><span>Sign in with a demo account</span></a>
 <a href="/docs"><b>API reference</b><span>Every endpoint, with examples</span></a>
 <a href="/healthz"><b>Health</b><span>Live checks, also as JSON</span></a>
+<a href="{escape(app_url.rstrip("/"))}/docs"><b>How Shetu works</b><span>The public documentation page</span></a>
+<a href="https://github.com/team-anomaly-ai/shetu-congress"><b>Source code</b><span>Open on GitHub</span></a>
 </div>"""
     return _shell("Status", "status", body)
 

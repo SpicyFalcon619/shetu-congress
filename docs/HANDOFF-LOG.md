@@ -172,3 +172,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** The form reaches the same recall as the interview, so never claim "better questions". The simulated employee is cooperative and the judge shares a model family; say so.
 - **Next person, start here:** `apps/api/eval/results_haiku/results.md`, then the local arm.
 - **Setup to refresh:** the Anthropic key in `apps/api/.env`; about $2.3 of the $5 credit was used.
+
+### 2026-12-12: Ahmad Maruf Hossain : the cover page names the real approver; path to a pilot
+
+- **Did:** `CoverBrief` has a new optional `approved_by_name`, read from the latest `cover.approved` audit event (the manager or HR), and the cover colleague's message says who approved. The cover page prints it in place of the manager's name. The API status page links to the public docs page and the source code. Added `docs/PATH-TO-PRODUCTION.md` and an "After the Congress" section on `/docs` (the pilot team is "to be agreed": no pilot is claimed).
+- **Left unfinished:** Stale availability (R7) still cannot be refreshed from the screen. The research file lists web-side fixes for Tonni.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** `apps/web/src/app/cover/[token]/page.tsx` changed by one line; Tonni is also going to change this page (error states), so pull before editing it.
+- **Next person, start here:** The two Dependabot PRs (#18 api, #19 web) were asked to rebase; merge them only after CI passes on the rebased branch.
+- **Setup to refresh:** none.

@@ -292,6 +292,30 @@ export default function DocsPage() {
           </ul>
         </Section>
 
+        <Section title="After the Congress">
+          <ul className="grid list-disc gap-2 pl-5">
+            <li>
+              First, walk one HR team through Shetu with an invented employee and collect their corrections to
+              the rules and the wording.
+            </li>
+            <li>
+              Then a small pilot with one team and one planned leave, with the employee&rsquo;s agreement. The
+              pilot team is to be agreed; we do not claim one yet.
+            </li>
+            <li>
+              Before that, sign-in through the organization&rsquo;s own identity provider, cover links sent by
+              email, and rules for how long free-text interview answers are kept. The full list is in{" "}
+              <a
+                className="underline underline-offset-2"
+                href="https://github.com/team-anomaly-ai/shetu-congress/blob/main/docs/PATH-TO-PRODUCTION.md"
+              >
+                the path to a pilot
+              </a>
+              .
+            </li>
+          </ul>
+        </Section>
+
         <Section title="Links">
           <ul className="grid list-disc gap-2 pl-5">
             <li>

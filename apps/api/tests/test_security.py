@@ -169,3 +169,28 @@ def test_missing_demo_people_are_added_without_touching_existing_ones(client: Te
         assert session.get(Person, "nasrin") is not None
         assert session.get(Person, "karim").job_title == "Changed on purpose"  # type: ignore[union-attr]
         assert ensure_people(session) == 0
+
+
+# --- the cover page names who actually approved the plan -------------------------------------------
+
+
+def test_the_cover_brief_names_the_real_approver(client: TestClient) -> None:
+    from shetu_api.cover_links import issue_cover_token
+    from shetu_api.db import get_sessionmaker
+    from shetu_api.models import AuditEvent, Leave
+
+    # Mahmud's plan was prepared by Rafiq, so HR (Farzana) approves it, not the manager.
+    with get_sessionmaker()() as session:
+        leave = session.get(Leave, "leave-mahmud")
+        assert leave is not None
+        detail = client.get("/api/v1/leaves/leave-mahmud", headers=as_("farzana")).json()
+        holder = next(a["cover_person_id"] for a in detail["assignments"] if a["cover_person_id"])
+        token = issue_cover_token(leave, holder)
+    approved = client.post("/api/v1/leaves/leave-mahmud/cover/approve", headers=as_("farzana"))
+    assert approved.status_code == 200, approved.text
+    brief = client.get(f"/api/v1/cover/{token}").json()
+    assert brief["approved_by_name"] == "Farzana Haque"
+    assert brief["manager_name"] != brief["approved_by_name"]
+    with get_sessionmaker()() as session:
+        kinds = [e.action for e in session.query(AuditEvent).filter_by(leave_id="leave-mahmud")]
+        assert "cover.approved" in kinds

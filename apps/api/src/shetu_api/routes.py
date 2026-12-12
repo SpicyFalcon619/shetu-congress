@@ -16,7 +16,7 @@ from shetu_api.ai.gateway import AIError, Gateway, get_embedder, get_gateway
 from shetu_api.ai.schemas import ReturnExplanation
 from shetu_api.auth import Me, SessionDep, can_view, is_cover_on, is_hr_of, issue_token, require
 from shetu_api.config import get_settings
-from shetu_api.cover_links import brief, held_duties, outbox, verify_cover_token
+from shetu_api.cover_links import approver_name, brief, held_duties, outbox, verify_cover_token
 from shetu_api.models import (
     AuditEvent,
     ChangeRequest,
@@ -639,7 +639,7 @@ def leave_outbox(leave_id: str, session: SessionDep, me: Me) -> list[OutboxMessa
 def cover_brief(token: str, session: SessionDep) -> CoverBrief:
     """A cover colleague's own duties, through a signed link. No account needed."""
     leave, person = _cover(session, token)
-    return brief(leave, person)
+    return brief(leave, person, approver_name(session, leave))
 
 
 @router.post("/cover/{token}/ask", response_model=HandoverReply, tags=["Cover link"])

@@ -288,6 +288,8 @@ class CoverBrief(BaseModel):
     organization: str
     employee_name: str
     manager_name: str
+    # Who actually approved the plan: the manager or HR, from the audit log. None if not recorded.
+    approved_by_name: str | None = None
     starts_on: date
     ends_on: date
     hand_back_by: date
