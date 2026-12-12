@@ -95,6 +95,7 @@ for (const username of ["rafiq", "nusrat", "farzana"]) {
     await signIn(page, username);
     for (const path of ["/", "/leaves"]) {
       if (path !== "/") await page.goto(path);
+      await expect(page.getByRole("main")).toHaveCount(1);
       const employee = page.getByRole("cell", { name: /Nusrat Jahan/ }).first();
       await expect(employee).toBeVisible();
       for (const width of [768, 390, 360, 320]) {
