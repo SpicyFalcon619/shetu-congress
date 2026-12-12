@@ -135,6 +135,11 @@ test("maker-checker (R12): the person who prepared a plan cannot approve it, HR 
   await signIn(page, "rafiq");
   const approval = /Approve Mahmud's cover plan/;
   await expect(page.getByRole("cell", { name: /Mahmud/ }).first()).toBeVisible();
+  await expect(
+    page.getByRole("row", { name: /Mahmud/ }).getByRole("img", {
+      name: /Before leave: .+, Cover plan: .+, During leave: .+, At return: /,
+    }),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: approval })).toHaveCount(0);
   await page.goto("/leaves/leave-mahmud");
   await page.getByText("Cover plan", { exact: true }).first().click();

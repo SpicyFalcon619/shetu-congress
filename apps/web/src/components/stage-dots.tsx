@@ -5,7 +5,11 @@ import type { Stage } from "@/lib/stages";
 /** A compact version of the bridge: four piers on a deck, for tables and lists. */
 export function StageDots({ stages }: { stages: Stage[] }) {
   return (
-    <span className="flex items-center" aria-label={stages.map((s) => `${s.label}: ${s.state}`).join(", ")}>
+    <span
+      role="img"
+      className="flex items-center"
+      aria-label={stages.map((s) => `${s.label}: ${s.state}`).join(", ")}
+    >
       {stages.map((s, i) => (
         <span key={s.id} className="flex items-center">
           {i > 0 && (
