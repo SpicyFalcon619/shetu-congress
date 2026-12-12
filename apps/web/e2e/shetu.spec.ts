@@ -65,6 +65,9 @@ test("maker-checker (R12): the person who prepared a plan cannot approve it, HR 
   browser,
 }) => {
   await signIn(page, "rafiq");
+  const approval = /Approve Mahmud's cover plan/;
+  await expect(page.getByRole("cell", { name: /Mahmud/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: approval })).toHaveCount(0);
   await page.goto("/leaves/leave-mahmud");
   await page.getByText("Cover plan", { exact: true }).first().click();
   await expect(page.getByText(/You prepared this plan, so someone else approves it/)).toBeVisible();
@@ -73,10 +76,16 @@ test("maker-checker (R12): the person who prepared a plan cannot approve it, HR 
   const hr = await browser.newContext();
   const hrPage = await hr.newPage();
   await signIn(hrPage, "farzana");
-  await hrPage.goto("/leaves/leave-mahmud");
-  await hrPage.getByText("Cover plan", { exact: true }).first().click();
+  await hrPage.getByRole("link", { name: approval }).click();
+  await expect(hrPage).toHaveURL(/\/leaves\/leave-mahmud$/);
+  await hrPage.getByRole("tab", { name: /Cover plan/ }).click();
   await expect(hrPage.getByText(/Prepared by Rafiq Ahmed/)).toBeVisible();
   await expect(hrPage.getByRole("button", { name: /Approve plan as Farzana/ })).toBeEnabled();
+  await hrPage.getByRole("button", { name: /Approve plan as Farzana/ }).click();
+  await expect(hrPage.getByRole("button", { name: "Plan approved" })).toBeVisible();
+  await hrPage.goto("/");
+  await expect(hrPage.getByRole("cell", { name: /Mahmud/ }).first()).toBeVisible();
+  await expect(hrPage.getByRole("link", { name: approval })).toHaveCount(0);
   await hr.close();
 });
 

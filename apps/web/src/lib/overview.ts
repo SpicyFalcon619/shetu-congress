@@ -61,13 +61,31 @@ export function tasksFor(me: Person, rows: LeaveRow[]): Task[] {
   const tasks: Task[] = [];
   for (const { leave: l, changes, ret } of rows) {
     const first = l.employee.name.split(" ")[0];
-    if (me.id === l.manager.id) {
+    const pending = l.assignments.some((a) => a.status === "proposed");
+    const manager = me.id === l.manager.id;
+    const hr = me.role === "hr" && me.organization === l.employee.organization;
+    // can_approve reports plan readiness. R12 also depends on who is viewing it.
+    if (
+      (manager || hr) &&
+      l.plan_maker?.id !== me.id &&
+      (l.status === "planning" || l.status === "active") &&
+      pending &&
+      l.can_approve
+    )
+      tasks.push({
+        id: `${l.id}-approve`,
+        leaveId: l.id,
+        stage: "cover",
+        tone: "gold",
+        title: `Approve ${first}'s cover plan`,
+        detail: "Every rule passes",
+      });
+    if (manager) {
       const asked = new Set(l.availability.map((a) => a.person_id));
       const unanswered = new Set(
         l.assignments.map((a) => a.cover_person_id).filter((p): p is string => Boolean(p) && !asked.has(p!)),
       );
       const failing = l.findings.filter((f) => !f.ok && f.rule !== "R2");
-      const pending = l.assignments.some((a) => a.status === "proposed");
       if (l.duties.length && !l.assignments.length)
         tasks.push({
           id: `${l.id}-propose`,
@@ -94,15 +112,6 @@ export function tasksFor(me: Person, rows: LeaveRow[]): Task[] {
           tone: "crimson",
           title: `${first}'s cover plan is blocked`,
           detail: `${failing[0].rule} ${RULE_NAME[failing[0].rule]}: ${failing[0].message}`,
-        });
-      else if (pending && l.can_approve)
-        tasks.push({
-          id: `${l.id}-approve`,
-          leaveId: l.id,
-          stage: "cover",
-          tone: "gold",
-          title: `Approve ${first}'s cover plan`,
-          detail: "Every rule passes",
         });
       const open = changes.filter((c) => c.status === "proposed").length;
       if (open)
