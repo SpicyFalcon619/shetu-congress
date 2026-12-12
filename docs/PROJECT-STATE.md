@@ -77,6 +77,7 @@ The front-end rows (U1 to U9) wait for the front-end research: see `docs/FRONTEN
 | U14 | Front end | Full-screen interview focus containment and restoration | P0 | Done | Tonni, 12 Dec | Shared dialog tested for initial focus, Tab, Shift+Tab, Escape, close button and draft retention. All five checks passed, 12 browser tests. |
 | U15 | Front end | Overview and leaves width at 320, 360, 390 and 768px | P0 | Done | Tonni, 12 Dec | All five checks passed, 15 browser tests. Both routes fit at all four widths as Rafiq, Nusrat and Farzana in Chrome. Physical devices pending. |
 | U16 | Front end | Nine axe findings in the frontend baseline | P0 | Done | Tonni, 12 Dec | Nine rules addressed. Repeat axe on 11 states at 1440, 1280 and 390px found zero violations in 33 scans. Manual contrast checks pending in 12 scans. All five web checks passed. |
+| U17 | Front end | Cover link errors and synthetic notice | P0 | In progress | Tonni, 12 Dec | Verification pending |
 | A5 | Pitch | Name the first pilot after the Congress, honestly: one team to approach (a university department, an NGO finance team or one bank branch), who asked, when, and what was agreed. Do not claim a pilot that is not agreed | 14 Dec | Not started | | Our mentor asked for 2 to 3 lines on this in the submission |
 | S1 | Pitch | Rebuild the deck around what is new (rules, maker-checker, return guard) and name the rival handover tools | 14 Dec | Not started | | |
 | S2 | Pitch | Write the 3-minute pitch, choose the presenter and the Bangla and English mix, rehearse | 24 Dec | Not started | | |
