@@ -2,7 +2,7 @@
 
 The first file every person and every AI assistant reads. If it disagrees with the code or with `origin/main`, the code wins: fix this file.
 
-Last updated: 2026-12-08 (Ahmad Maruf Hossain).
+Last updated: 2026-12-12 (Tonni).
 
 A readable copy of this status for the team lives in the team's shared document. This file is the source of truth for AI assistants; when you change a task here, tell the member so the shared document can follow.
 
@@ -71,7 +71,7 @@ The front-end rows (U1 to U9) wait for the front-end research: see `docs/FRONTEN
 | U8 | Front end | Rewrite small texts in plain words: empty states, button labels, errors, Bangla strings | 13 Dec | Not started | | |
 | U9 | Front end | Three five-minute sessions with people who have never seen Shetu; note where they hesitate (also evidence for E2) | 14 Dec | Not started | | |
 | U10 | Front end | Device QA: test the interview, cover plan and the cover colleague page on a laptop, a projector size, a tablet and two real phones (Android and iPhone), in Chrome, Edge and Safari; list and fix what breaks | 16 Dec | Not started | | Our mentor asked for this specifically |
-| U11 | Front end | Research the redesign before implementation; audit the screens and accessibility, and write `docs/frontend-research.md` | 13 Dec | In progress | Tonni, 12 Dec | Research only. Browser walkthrough and axe baseline captured at `0eb7f01`; participant sessions and physical-phone observations expected 13 Dec. U1 to U10 implementation remains subject to approval |
+| U11 | Front end | Research the redesign before implementation; audit the screens and accessibility, and write `docs/frontend-research.md` | 13 Dec | In progress | Tonni, 12 Dec | Research document and 33-scan axe evidence ready for review. Participant sessions and physical-phone observations expected 13 Dec; Safari and actual-projector checks remain unverified. All five web checks pass, including 11 browser tests. U1 to U10 implementation awaits Tonni's explicit approval |
 | A5 | Pitch | Name the first pilot after the Congress, honestly: one team to approach (a university department, an NGO finance team or one bank branch), who asked, when, and what was agreed. Do not claim a pilot that is not agreed | 14 Dec | Not started | | Our mentor asked for 2 to 3 lines on this in the submission |
 | S1 | Pitch | Rebuild the deck around what is new (rules, maker-checker, return guard) and name the rival handover tools | 14 Dec | Not started | | |
 | S2 | Pitch | Write the 3-minute pitch, choose the presenter and the Bangla and English mix, rehearse | 24 Dec | Not started | | |
