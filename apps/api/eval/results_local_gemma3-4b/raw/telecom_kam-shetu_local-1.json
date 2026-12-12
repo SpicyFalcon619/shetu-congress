@@ -1,0 +1,153 @@
+{
+ "persona": "telecom_kam",
+ "arm": "shetu_local",
+ "hidden_total": 4,
+ "hidden_found": 1,
+ "hidden_evidenced": 1,
+ "recall": 0.25,
+ "recall_evidenced": 0.25,
+ "duties_found": 4,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "discount_formula"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Kon account-ti theke kar kaj theke jante chao?"
+  },
+  {
+   "speaker": "employee",
+   "text": "I look after the top ten corporate accounts, so I can walk you through any of them. Which one do you want to start with?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "How often do you prepare the monthly account reviews?"
+  },
+  {
+   "speaker": "employee",
+   "text": "I prepare a monthly account review for each of the top ten accounts, usually at the start of the month. The template and last few months of reviews are in the shared folder, so you can copy the format."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How long does it typically take you to complete a monthly account review?"
+  },
+  {
+   "speaker": "employee",
+   "text": "It usually takes me about a day per account if the data from the billing team is on time, so roughly ten working days across all ten accounts. If billing is late it can stretch longer, so I'd plan for the first week of the month."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you report the sales pipeline every week?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Every week I send the sales pipeline report to my manager, listing open deals by stage and expected close date. The pipeline spreadsheet is in the shared sales folder, and the report is just a copy of it with a short summary on top."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What other people do you speak to regularly regarding these accounts?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the billing team, for the monthly data, and the account managers on each client's side for day-to-day questions. I also work with my manager on the weekly pipeline and on any renewal that needs sign-off."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What tools or systems do you need access to when preparing these account reviews and sales pipeline reports?"
+  },
+  {
+   "speaker": "employee",
+   "text": "For the account reviews I use the CRM for deal and contact history, the billing system export that the billing team sends me each month, and the shared review template folder. The weekly pipeline report comes from the sales pipeline spreadsheet in the shared sales folder, so you'll need access to both of those."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How frequently does the billing team send you the monthly billing system export?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Usually in the first few working days of the month, once they've closed the billing run. If it hasn't arrived by the third working day, I'd give them a nudge, since the review depends on it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How long does it typically take the billing team to prepare the monthly billing system export?"
+  },
+  {
+   "speaker": "employee",
+   "text": "I don't know their exact internal timing, since that's on the billing team's side, but the export usually lands in the first few working days once their billing run closes. If you're unsure, check with their team lead at the start of the month rather than waiting for the file."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How often do you check in with the account managers on each client's side?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Usually it's a quick email or call every week or two for each account, and more often when a renewal or an issue is open. For the day-to-day questions they just message me directly, so you can pick that up from the contact history in the CRM."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Do you have any specific seasonal tasks or recurring activities related to these accounts that you manage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, the quarterly volume discount for one of the large accounts. I work out the figure each quarter using a formula that lives only in my spreadsheet, then agree it with finance, so I'll need to walk you through it before my leave starts. I also attend one client's steering call on the first Monday of each month, which isn't in the team calendar invite, so you'd need to pick that up too."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What is the formula you use to calculate the quarterly volume discount?"
+  },
+  {
+   "speaker": "employee",
+   "text": "I haven't written the formula down anywhere outside my spreadsheet, and I don't want to describe it from memory and get it wrong. The discount workbook has the formula and the inputs I use each quarter, so I'll walk you through it live before I leave. Could we set up a time this week for that?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "What tools or systems do you need access to when managing the quarterly volume discount?"
+  },
+  {
+   "speaker": "employee",
+   "text": "The quarterly discount workbook is a spreadsheet on my own drive, and the inputs come from the billing export plus the agreed rates from finance. You'll need access to the billing export folder and to the finance thread where we agree the figure. I'd rather you open it with me than try to work it out from the file alone."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Manage top ten corporate accounts",
+   "detail": "I look after the top ten corporate accounts, so I can walk you through any of them.",
+   "quote": "I look after the top ten corporate accounts, so I can walk you through any of them. Which one do you want to start with?",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about managing the top ten corporate accounts.",
+   "key": null
+  },
+  {
+   "title": "Prepare monthly account reviews",
+   "detail": "I prepare a monthly account review for each of the top ten accounts, usually at the start of the month. The template and last few months of reviews are in the shared folder, so you can copy the format.",
+   "quote": "I prepare a monthly account review for each of the top ten accounts, usually at the start of the month. The template and last few months of reviews are in the shared folder, so you can copy the format.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about preparing a monthly account review for each account.",
+   "key": null
+  },
+  {
+   "title": "Report the sales pipeline",
+   "detail": "Every week I send the sales pipeline report to my manager, listing open deals by stage and expected close date. The pipeline spreadsheet is in the shared sales folder, and the report is just a copy of it with a short summary on top.",
+   "quote": "Every week I send the sales pipeline report to my manager, listing open deals by stage and expected close date.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about reporting the sales pipeline every week.",
+   "key": null
+  },
+  {
+   "title": "Manage quarterly volume discount",
+   "detail": "I work out the figure each quarter using a formula that lives only in my spreadsheet, then agree it with finance, so I'll need to walk you through it before my leave starts. I also attend one client's steering call on the first Monday of each month, which isn't in the team calendar invite, so you'd need to pick that up too.",
+   "quote": "Yes, the quarterly volume discount for one of the large accounts. I work out the figure each quarter using a formula that lives only in my spreadsheet, then agree it with finance, so I'll need to walk you through it before my leave starts. I also attend one client's steering call on the first Monday of each month, which isn't in the team calendar invite, so you'd need to pick that up too.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Describes the quarterly volume discount calculation via a personal spreadsheet formula agreed with finance, which is the best match; it also mentions the steering call, but the discount work is the lead duty.",
+   "key": "discount_formula"
+  }
+ ],
+ "cloud_model": "anthropic:claude-haiku-5-5",
+ "model": "shetu-gemma3-4b"
+}

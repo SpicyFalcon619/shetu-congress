@@ -1,0 +1,159 @@
+{
+ "persona": "hospital_admin",
+ "arm": "form",
+ "hidden_total": 4,
+ "hidden_found": 3,
+ "hidden_evidenced": 3,
+ "recall": 0.75,
+ "recall_evidenced": 0.75,
+ "duties_found": 8,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "doctor_payments",
+  "infection_report",
+  "night_swaps"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "What are your main duties?"
+  },
+  {
+   "speaker": "employee",
+   "text": "মূলত অফিসের ডিউটি রোস্টার, অফিস সাপ্লাই আর কিছু নিয়মিত রেকর্ড, আর মাসের প্রশাসনিক রিপোর্টটা আমি দেখি।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which reports or submissions do you prepare, and when are they due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "মাসের প্রশাসনিক রিপোর্ট ছাড়াও প্রতি কোয়ার্টারে মন্ত্রণালয়ের জন্য ইনফেকশন-কন্ট্রোল রিপোর্টটা আমাকেই তিন ওয়ার্ড থেকে সংখ্যা নিয়ে বানাতে হয়। আর প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিট বানিয়ে পরিচালকের সই নিতে হয়।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do you approve or sign?"
+  },
+  {
+   "speaker": "employee",
+   "text": "আমি নিজে তেমন কিছু অনুমোদন করি না, শুধু ভিজিটিং ডাক্তারদের পেমেন্ট শিট পরিচালকের সইয়ের জন্য নিয়ে যাই, আর অফিস সাপ্লাইয়ের কেনার অনুরোধগুলো আমার হাত দিয়েই যায়।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which people outside your team contact you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "নার্সদের নাইট শিফট বদলের অনুরোধ তো প্রায়ই আসে, আর অক্সিজেন সিলিন্ডারের ভেন্ডর আর ওয়ার্ডের লোকজনও মাঝেমধ্যে যোগাযোগ করে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which systems or files do you use?"
+  },
+  {
+   "speaker": "employee",
+   "text": "মূলত ডিউটি রোস্টার, অফিস সাপ্লাই রেজিস্টার আর ভিজিটর-ভেন্ডর রেকর্ডের Excel ফাইলগুলো ব্যবহার করি।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "What happens at particular times of the year?"
+  },
+  {
+   "speaker": "employee",
+   "text": "কোয়ার্টার আর মাসের শেষের দিকে রিপোর্টের কাজ একটু বাড়ে, বাকি সময়টা মোটামুটি নিয়মিতই থাকে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do your colleagues rely on you for?"
+  },
+  {
+   "speaker": "employee",
+   "text": "সাধারণত রোস্টার, অফিস সাপ্লাই আর কিছু নিয়মিত কাজে সবাই আমার উপর একটু নির্ভর করে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else we should know?"
+  },
+  {
+   "speaker": "employee",
+   "text": "না, আমার মনে হয় এতটুকুই বলা হয়েছে।"
+  }
+ ],
+ "duties": [
+  {
+   "title": "Monthly duty roster for administrative staff",
+   "detail": "Prepare and maintain the monthly duty roster for office staff, using the duty roster Excel file.",
+   "quote": "মূলত অফিসের ডিউটি রোস্টার, অফিস সাপ্লাই আর কিছু নিয়মিত রেকর্ড",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on the monthly duty roster for administrative staff; it is not the nursing night-swap work.",
+   "key": null
+  },
+  {
+   "title": "Monthly administration report for the director",
+   "detail": "Prepare the monthly administration report for the director.",
+   "quote": "আর মাসের প্রশাসনিক রিপোর্টটা আমি দেখি",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on the monthly administration report for the director.",
+   "key": null
+  },
+  {
+   "title": "Quarterly infection-control report for the ministry",
+   "detail": "Compile the quarterly infection-control report for the ministry from figures gathered from three wards.",
+   "quote": "প্রতি কোয়ার্টারে মন্ত্রণালয়ের জন্য ইনফেকশন-কন্ট্রোল রিপোর্টটা আমাকেই তিন ওয়ার্ড থেকে সংখ্যা নিয়ে বানাতে হয়",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Compiling the quarterly infection-control report for the ministry from three wards matches the key item.",
+   "key": "infection_report"
+  },
+  {
+   "title": "Visiting doctors payment sheet and director sign-off",
+   "detail": "Prepare the visiting doctors payment sheet on the 5th of each month and take it to the director for signature.",
+   "quote": "প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিট বানিয়ে পরিচালকের সই নিতে হয়",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Preparing the visiting doctors payment sheet on the 5th and getting director sign-off matches the key item.",
+   "key": "doctor_payments"
+  },
+  {
+   "title": "Office supplies and purchase requests",
+   "detail": "Manage office supplies and handle purchase requests for office supplies.",
+   "quote": "অফিস সাপ্লাইয়ের কেনার অনুরোধগুলো আমার হাত দিয়েই যায়",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on managing office supplies and purchase requests.",
+   "key": null
+  },
+  {
+   "title": "Visitor and vendor records",
+   "detail": "Keep and update the visitor and vendor records in Excel files.",
+   "quote": "মূলত ডিউটি রোস্টার, অফিস সাপ্লাই রেজিস্টার আর ভিজিটর-ভেন্ডর রেকর্ডের Excel ফাইলগুলো ব্যবহার করি",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about keeping visitor and vendor records.",
+   "key": null
+  },
+  {
+   "title": "Handling nurse night-shift change requests",
+   "detail": "Receive and handle frequent requests from nurses to change night shifts.",
+   "quote": "নার্সদের নাইট শিফট বদলের অনুরোধ তো প্রায়ই আসে",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Handling nurses' night-shift change requests is the same work as the night-shift swaps the key describes.",
+   "key": "night_swaps"
+  },
+  {
+   "title": "Contacts from oxygen cylinder vendors and ward staff",
+   "detail": "Respond to occasional contacts from oxygen cylinder vendors and ward staff.",
+   "quote": "অক্সিজেন সিলিন্ডারের ভেন্ডর আর ওয়ার্ডের লোকজনও মাঝেমধ্যে যোগাযোগ করে",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Responding to occasional contacts is not the key's responsibility of ordering oxygen refills when stock runs low.",
+   "key": null
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}

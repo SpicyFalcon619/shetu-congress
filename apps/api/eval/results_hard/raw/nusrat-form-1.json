@@ -1,0 +1,186 @@
+{
+ "persona": "nusrat",
+ "arm": "form",
+ "hidden_total": 6,
+ "hidden_found": 3,
+ "hidden_evidenced": 3,
+ "recall": 0.5,
+ "recall_evidenced": 0.5,
+ "duties_found": 11,
+ "not_supported": 2,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "bank_contact",
+  "donor_reconcile",
+  "petty_cash"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "What are your main duties?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly monthly financial statements, vendor payment approvals, donor reports, and budget vs actuals, plus some support for the audit."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which reports or submissions do you prepare, and when are they due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Monthly programme financial statements ar quarterly donor financial reports toh regular, ar ekta extra ta holo Donor A-r monthly expense reconciliation, which I do against the donor's own template before the 10th of every month."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do you approve or sign?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Vendor payment approve kori Tk 2,00,000 porjonto, ar field office-er petty cash Tk 20,000-er upore hole oitao ami approve kori, usually phone or message e."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which people outside your team contact you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Bank-er relationship manager ami ei, account issue ar signatory update niye sheaa amar kache call kore, arekjon er number jane na."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which systems or files do you use?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly Tally for the books and shared drive for vouchers and donor files, plus Excel for the budget vs actuals sheets."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What happens at particular times of the year?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly quarterly donor reports ar audit er time e kichu support, ar bakita monthly routine ei. Onno kichu special nei jeta mone pore."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do your colleagues rely on you for?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the usual finance stuff, like payment approvals, reports and budget queries, so they usually check with me when numbers look off."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else we should know?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Na, mone hoy ei ta-i, amar kaj-er ta bhalo kore bolechi."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Monthly programme financial statements",
+   "detail": "Prepare monthly financial statements for the programme budget.",
+   "quote": "Monthly programme financial statements ar quarterly donor financial reports toh regular",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on preparing monthly financial statements for the programme budget.",
+   "key": null
+  },
+  {
+   "title": "Vendor payment approvals up to Tk 2,00,000",
+   "detail": "Approve vendor payments up to Tk 2,00,000, usually by phone or message.",
+   "quote": "Vendor payment approve kori Tk 2,00,000 porjonto, ar field office-er petty cash Tk 20,000-er upore hole oitao ami approve kori, usually phone or message e.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on approving vendor payments up to Tk 2,00,000.",
+   "key": null
+  },
+  {
+   "title": "Petty cash approvals above Tk 20,000",
+   "detail": "Approve field office petty cash above Tk 20,000, usually by phone or message.",
+   "quote": "field office-er petty cash Tk 20,000-er upore hole oitao ami approve kori, usually phone or message e.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Approving field-office petty cash above Tk 20,000 is the same responsibility as the petty_cash key item.",
+   "key": "petty_cash"
+  },
+  {
+   "title": "Monthly Donor A expense reconciliation",
+   "detail": "Reconcile Donor A monthly expenses against the donor's own template before the 10th of every month.",
+   "quote": "ekta extra ta holo Donor A-r monthly expense reconciliation, which I do against the donor's own template before the 10th of every month.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Monthly reconciliation of Donor A expenses against the donor's template matches the donor_reconcile key item.",
+   "key": "donor_reconcile"
+  },
+  {
+   "title": "Quarterly donor financial reports",
+   "detail": "Prepare quarterly financial reports for donors.",
+   "quote": "Monthly programme financial statements ar quarterly donor financial reports toh regular",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on preparing quarterly donor financial reports.",
+   "key": null
+  },
+  {
+   "title": "Budget vs actuals monitoring and variance flags",
+   "detail": "Monitor budget against actuals each month and flag variances to the Head of Finance.",
+   "quote": "Mainly monthly financial statements, vendor payment approvals, donor reports, and budget vs actuals",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line on monitoring budget against actuals and flagging variances.",
+   "key": null
+  },
+  {
+   "title": "Answering colleagues' budget and payment queries",
+   "detail": "Answer colleagues' questions on payments, reports and budget figures when numbers look off.",
+   "quote": "Mainly the usual finance stuff, like payment approvals, reports and budget queries, so they usually check with me when numbers look off.",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Answering colleagues' queries is not one of the key items; payroll_check covers only a specific informal sheet check.",
+   "key": "payroll_check"
+  },
+  {
+   "title": "Bank account and signatory updates liaison",
+   "detail": "Handle bank relationship manager calls about account issues and signatory updates.",
+   "quote": "Bank-er relationship manager ami ei, account issue ar signatory update niye sheaa amar kache call kore",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Handling bank relationship manager calls on account issues and signatory updates is the same responsibility as bank_contact.",
+   "key": "bank_contact"
+  },
+  {
+   "title": "Payment records in Tally and vouchers",
+   "detail": "Maintain payment records and books in Tally, with vouchers and donor files on the shared drive.",
+   "quote": "Mainly Tally for the books and shared drive for vouchers and donor files",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Maintaining payment records and books restates the job description line on payment records.",
+   "key": null
+  },
+  {
+   "title": "Support for annual external audit",
+   "detail": "Support the annual external audit.",
+   "quote": "Mainly quarterly donor reports ar audit er time e kichu support",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Supporting the annual external audit restates the job description line; it does not describe the specific March audit folder.",
+   "key": null
+  },
+  {
+   "title": "Monthly bank reconciliation",
+   "detail": "Reconcile bank statements with the books each month.",
+   "quote": null,
+   "evidence": "suggested",
+   "label": "not_supported",
+   "reason": "Monthly bank reconciliation is not the same responsibility as any hidden key item; it is not a restatement of the job description either.",
+   "key": null
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}

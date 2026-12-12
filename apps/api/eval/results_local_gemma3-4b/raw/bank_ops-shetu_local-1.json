@@ -1,0 +1,151 @@
+{
+ "persona": "bank_ops",
+ "arm": "shetu_local",
+ "hidden_total": 5,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 4,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Kobe branch-er daily cash and cheque clearing korte hobe?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, daily cash aar cheque clearing ta amar main kaaj, prottek din shokaale ei process ta complete korte hoy. Clearing software e kono problem hole Rafiq bhai ke dekhte bolben, sheta amar handover list e likha ache."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe branch-er ledger reconcile korte hobe? Koto der hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ledger reconcile prottek din korte hoy, branch bondho korar age, jate sob entry mile jay. Koto samay lage sheta amar kache exact kono hishab nei, tobe handover er shomoy ami pure process ta tomake dekhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kothay branch-er account opening document handle korte hobe? Kar kache keu onek document file e upload korte hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Account opening er documents gulo amar kache ashe, ami check kore file kori. Kar kache upload korte hoy, seta ami handover note e thik kore likhe debo jate kono confusion na hoy."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kivabe monthly branch operations report ta prepare korte hobe? Koto time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Monthly branch operations report ta mash shesh e data collect kore regional office er format e bosaate hoy, ar exact koto time lage sheta ami ekhon bole parbo na, tobe handover er shomoy dekhiye debo. Ar ekta jinis bolte hobe: central bank er monthly return er jonno ekta legacy report ami chalai, ta 15 tarikh er moddhe jete hobe, ei report ta shudhu amar jana, tai seta alada kore step by step likhe debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe branch ledger reconcile korte hobe, koto der hoy, ki ekhon ami bole parbo na?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ledger reconcile prottek din branch bondho korar age korte hoy, ar exact koto samay lage sheta ami ekhon bole parbo na, kintu handover er shomoy ami pashe bosie pura process ta dekhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kivabe account opening documents file e upload korte hobe? Keu onek document file e upload korte hoy na?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Account opening er documents gulo ami check kore physical file e rakhi, upload er step ta ami ekhon exact bolte parchi na, tai handover note e kon document kon jaygay jabe sheta pashapashi likhe debo. Jodi kono alada system thake, seta o shathe dekhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe branch er ledger reconcile korte hobe, ami ekhon bole na, kintu handover er shomoy ami pashe bosie pura process ta dekhiye debo, kono specific time frame thake?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Na, kono specific time frame nei, ledger reconcile ta prottek din branch bondho korar age korte hoy, tai sheshe kichhu entry baki thakle oi din e kaj ta sheshe kora lagbe. Handover er shomoy ami pura process ta step by step dekhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe branch-er account opening documents file e upload korte hole, keu system thake ki ami dekhe?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Account opening er documents ta ami physical file e rakhi, kono alada online upload system amar kache nai, tai seta niye chinta korben na. Handover note e kon file kothay thake sheta pashapashi likhe debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe branch-er daily cash aar cheque clearing process theke, kivabe kono error detect korte hobe? Keu specific software thake?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Cash aar cheque clearing e error bujhte hoy din shesher totals mille na gele, jeta ami ledger reconcile korar somoy dhori. Clearing software ta branch er standard system, ar kon kon report e kon mismatch dekhte hoy seta ami handover note e step by step likhe debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe branch-er monthly branch operations report ta prepare korte hole, kono specific data source thake ki ami dekhe?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, monthly report er data mostly ledger theke ar clearing software er summary report theke ase, ar regional office er format e sheta bosate hoy. Ekta jinis bolte hobe, central bank er monthly return er jonno legacy report ta ami chalai, seta 15 tarikh er moddhe jete hobe, tai handover note e step by step likhe debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kivabe clearing software e kono mismatch dekhte hoy eta handover note e step by step likhe debo?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Clearing software e mismatch dekhar jonno prothome daily clearing summary report ta kholen, tarpor ledger er totals er sathe milie dekhben. Step by step handover note e pura likhe debo, ar legacy report er part o oikhane thakbe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe branch-er legacy report execution korte hobe, kivabe eta thake? Koto der hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ei legacy report ta prottek mashe run kori, central bank er monthly return er jonno, ar 15 tarikher moddhe jete hobe. Koto somoy lage sheta exact bolte parbo na, kintu handover er shomoy pashe bosie step by step dekhiye debo. Ei report ta amar chara ar kew jane na, tai handover note e ekdom poriskar kore likhe debo."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Daily cash and cheque clearing",
+   "detail": "Process daily cash and cheque clearing.",
+   "quote": "Haan, daily cash aar cheque clearing ta amar main kaaj, prottek din shokaale ei process ta complete korte hoy.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on daily cash and cheque clearing.",
+   "key": null
+  },
+  {
+   "title": "Branch ledger reconciliation",
+   "detail": "Reconcile the branch ledgers every day.",
+   "quote": "Ledger reconcile prottek din korte hoy, branch bondho korar age, jate sob entry mile jay.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on daily branch ledger reconciliation.",
+   "key": null
+  },
+  {
+   "title": "Account opening document handling",
+   "detail": "Handle account opening documents.",
+   "quote": "Account opening er documents gulo amar kache ashe, ami check kore file kori.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on handling account opening documents.",
+   "key": null
+  },
+  {
+   "title": "Monthly branch operations report preparation",
+   "detail": "Prepare the monthly branch operations report for the regional office.",
+   "quote": "Monthly branch operations report ta mash shesh e data collect kore regional office er format e bosaate hoy, ar exact koto time lage sheta ami ekhon bole parbo na, tobe handover er shomoy dekhiye debo.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on preparing the monthly branch operations report.",
+   "key": null
+  }
+ ],
+ "cloud_model": "anthropic:claude-haiku-5-5",
+ "model": "shetu-gemma3-4b"
+}

@@ -1,0 +1,198 @@
+{
+ "persona": "arif",
+ "arm": "shetu_local",
+ "hidden_total": 4,
+ "hidden_found": 1,
+ "hidden_evidenced": 1,
+ "recall": 0.25,
+ "recall_evidenced": 0.25,
+ "duties_found": 9,
+ "not_supported": 3,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "club_adviser"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "kivabe kore kaj kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly it's teaching two courses each trimester, Software Engineering and its Lab, plus my weekly office hours. I also set and grade assessments for those courses, and supervise final-year projects when I'm assigned them."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kore kaj kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as before, mostly teaching Software Engineering and its Lab, office hours, and grading. Anything specific you want me to walk you through?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle the grading of assessments for the courses you teach?"
+  },
+  {
+   "speaker": "employee",
+   "text": "For each assessment I set the questions, then grade the submissions myself against the marking scheme I wrote when I set it. Grades go into the university portal once I've checked the totals, and I usually keep the marked scripts until the results are final. Want me to go through the marking scheme file so you know where it's kept?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle the grading of assessments for the courses you teach?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as I said before: I set the questions, grade against the marking scheme I wrote, check the totals, and then enter the grades in the portal. Marked scripts I keep until results are final. I can show you where the marking scheme file is whenever you want."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle the grading of assessments for the courses you teach?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same process as before: I set the questions, grade against the marking scheme I wrote, check the totals, then enter the grades in the portal. I keep the marked scripts until results are final, and I can point you to the marking scheme file whenever you're ready."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle the grading of assessments for the courses you teach?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same process again: I set the questions, grade against the marking scheme I wrote, check the totals, then enter the grades in the portal. I keep the marked scripts until results are final, and the marking scheme file is in my course folder whenever you want to see it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle the grading of assessments for the courses you teach?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as before: I set the questions, grade against the marking scheme I wrote, check the totals, and enter the grades in the portal. I keep the marked scripts until results are final, and the marking scheme file is in my course folder whenever you want it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do you do with the marked scripts after the results are final?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Once the results are final I usually hand the marked scripts over to the course coordinator or put them in the department's archive folder, depending on what the coordinator asks for that trimester. If you need the exact retention period, I can check the department's rule and send it to you."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What are the recurring reports you handle?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly I don't have recurring reports in my written job description, so the main one I'd flag is the grade entry into the portal after each assessment. The other recurring things I do aren't written down anywhere, so I'll walk you through those separately if you want."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What recurring reports do you handle?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Honestly, the only recurring thing I'd put on paper is the grade entry into the portal after each assessment. There are a few other regular bits I do that aren't in my written duties, including a Thursday check-in with a thesis group and some work before exams, so tell me if you want me to go through those too."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What recurring reports do you handle?"
+  },
+  {
+   "speaker": "employee",
+   "text": "The only regular report I'd list is entering grades into the portal after each assessment. The other recurring things I do aren't in my written duties, so I'd rather go through those one by one with you than try to list them all here."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What approvals do you have to sign off on?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the programming club's event requests, since I'm their faculty adviser and every request needs my signature before it goes to the dean's office, usually within two days. That one isn't in my written job description, so I wanted to mention it directly."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Teach undergraduate courses",
+   "detail": "Teach two undergraduate courses per trimester (Software Engineering, Software Engineering Lab)",
+   "quote": "Mostly it's teaching two courses each trimester, Software Engineering and its Lab, plus my weekly office hours.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about teaching two undergraduate courses per trimester.",
+   "key": null
+  },
+  {
+   "title": "Hold weekly office hours",
+   "detail": "Hold weekly office hours for students",
+   "quote": "Mostly it's teaching two courses each trimester, Software Engineering and its Lab, plus my weekly office hours.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about holding weekly office hours.",
+   "key": null
+  },
+  {
+   "title": "Set and grade assessments",
+   "detail": "Set and grade assessments for assigned courses",
+   "quote": "I also set and grade assessments for those courses",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about setting and grading assessments for assigned courses.",
+   "key": null
+  },
+  {
+   "title": "Supervise final-year projects",
+   "detail": "Supervise final-year projects as assigned",
+   "quote": "supervise final-year projects when I'm assigned them",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about supervising final-year projects as assigned.",
+   "key": null
+  },
+  {
+   "title": "Grade assessments using marking scheme",
+   "detail": "Grade submissions against the marking scheme written when setting the assessment",
+   "quote": "For each assessment I set the questions, then grade the submissions myself against the marking scheme I wrote when I set it.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Describes how grading is done for the written assessment-setting and grading duty, with no separate key item.",
+   "key": null
+  },
+  {
+   "title": "Enter grades into university portal",
+   "detail": "Enter grades into the university portal after checking totals",
+   "quote": "Grades go into the university portal once I've checked the totals",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Entering grades into the portal is an administrative step, not the key's club, booking, check-in, or moderation duties, and it is not a restated job description line.",
+   "key": null
+  },
+  {
+   "title": "Manage marked scripts retention",
+   "detail": "Keep marked scripts until results are final, then hand over to course coordinator or department archive",
+   "quote": "I usually keep the marked scripts until the results are final",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Retaining marked scripts until results are final matches no key item and is not in the job description.",
+   "key": null
+  },
+  {
+   "title": "Maintain marking scheme files",
+   "detail": "Keep marking scheme files in course folder for access",
+   "quote": "the marking scheme file is in my course folder whenever you want to see it",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Keeping marking scheme files in a course folder matches no key item and is not in the job description.",
+   "key": null
+  },
+  {
+   "title": "Handle programming club event requests",
+   "detail": "Sign off on programming club event requests before submission to dean's office within two days",
+   "quote": "Mainly the programming club's event requests, since I'm their faculty adviser and every request needs my signature before it goes to the dean's office, usually within two days",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Signing off programming club event requests before they go to the dean's office is the same responsibility as the club adviser duty.",
+   "key": "club_adviser"
+  }
+ ],
+ "cloud_model": "anthropic:claude-haiku-5-5",
+ "model": "shetu-qwen3-4b"
+}

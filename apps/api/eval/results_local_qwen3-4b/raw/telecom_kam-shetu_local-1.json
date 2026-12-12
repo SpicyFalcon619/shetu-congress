@@ -1,0 +1,162 @@
+{
+ "persona": "telecom_kam",
+ "arm": "shetu_local",
+ "hidden_total": 4,
+ "hidden_found": 1,
+ "hidden_evidenced": 1,
+ "recall": 0.25,
+ "recall_evidenced": 0.25,
+ "duties_found": 5,
+ "not_supported": 1,
+ "r1_downgraded": 1,
+ "keys_found": [
+  "discount_formula"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "kivabe kore kore report kore? (how do you prepare reports?)"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly I pull the numbers from our billing and usage dashboards for each of my top ten accounts, then write up the monthly account review in the shared template. The weekly sales pipeline report is just a snapshot of open deals from the CRM that I send out every week. If you get stuck on the template, the folder has examples from last month."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle contract renewals?"
+  },
+  {
+   "speaker": "employee",
+   "text": "For renewals I start about 90 days before the end date by checking the contract terms and usage with the client, then I draft the renewal proposal and send it to legal and finance for sign-off. Once they agree I send the final version to the client and track it in the CRM until it's signed."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you get approvals for contract renewals?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly it goes through legal and finance first, and I usually get their written sign-off by email before anything goes to the client. If the discount is above the standard level, finance also needs to confirm the numbers, and that part I normally handle myself with them."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle approvals for contract renewals?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as I said before: legal and finance sign off by email first. There's one thing I haven't written down yet. Each quarter I work out the volume discount for one of our large accounts using a formula that only lives in my own spreadsheet, and I agree the numbers with finance before anything goes out. Someone will need that spreadsheet and the agreed numbers while I'm away."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle volume discount calculations?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Each quarter I work out the volume discount for one of our large accounts using a formula that lives only in my own spreadsheet, then I agree the numbers with finance before anything goes out. I'd suggest we walk through that spreadsheet together before I leave so someone else can run it next quarter."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle contract renewals?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as before: I start about 90 days out, check the terms and usage with the client, draft the proposal, and get legal and finance to sign off by email before it goes to the client. I'm happy to walk through the renewal tracker in the CRM with whoever takes over, since that's where I keep the status for each one."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle volume discount calculations?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as I mentioned a couple of times now: each quarter I work out the volume discount for one of our large accounts in my own spreadsheet, then agree the numbers with finance before anything goes to the client. I'd really like to walk through that spreadsheet with whoever is covering, because nobody else has the formula written down."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kore kore report kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as before, the monthly account reviews and weekly pipeline are pulled from the billing dashboards and CRM into the shared template and folder. Since you're asking about reports again, the one with a quarterly deadline is the volume discount calculation, which I still need to walk you through in my spreadsheet before I go."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle the volume discount calculations?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as I said before: each quarter I work out the volume discount for one of our large accounts in my own spreadsheet, using a formula that isn't written down anywhere else, and then I agree the numbers with finance before anything goes out. I really would like to walk you through that spreadsheet before I leave, because nobody else has the formula."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle the volume discount calculations?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as I said before: each quarter I work out the volume discount for one large account in my own spreadsheet, using a formula that only lives there, and I agree the numbers with finance before anything goes out. Can we book an hour this week so I can walk you through it before I leave?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you calculate the volume discount for large accounts?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as before: each quarter I work out the volume discount for one large account using a formula that only exists in my own spreadsheet, then I agree the numbers with finance before anything goes out. I can't explain the formula properly in a message, so I really need an hour with you this week to walk through the spreadsheet step by step."
+  },
+  {
+   "speaker": "shetu",
+   "text": "How do you handle the volume discount calculations?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Same as I said before: each quarter I work out the volume discount for one large account in my own spreadsheet, using a formula that only lives there, and I agree the numbers with finance before anything goes out. I really need an hour with you this week to walk through it step by step, because I can't explain the formula properly in a message."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Monthly account review preparation",
+   "detail": "Pull numbers from billing and usage dashboards for top ten accounts, write up monthly account review in shared template",
+   "quote": "Mostly I pull the numbers from our billing and usage dashboards for each of my top ten accounts, then write up the monthly account review in the shared template.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Monthly account review for the top ten accounts restates the written job description line.",
+   "key": null
+  },
+  {
+   "title": "Weekly sales pipeline report preparation",
+   "detail": "Snapshot of open deals from CRM sent out weekly",
+   "quote": "The weekly sales pipeline report is just a snapshot of open deals from the CRM that I send out every week.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Weekly sales pipeline report restates the written job description line.",
+   "key": null
+  },
+  {
+   "title": "Contract renewal initiation",
+   "detail": "Start 90 days before end date by checking contract terms and usage with client, draft renewal proposal",
+   "quote": "For renewals I start about 90 days before the end date by checking the contract terms and usage with the client, then I draft the renewal proposal",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Starting and drafting contract renewals restates the 'Handle contract renewals' line.",
+   "key": null
+  },
+  {
+   "title": "Contract renewal sign-off coordination",
+   "detail": "Get legal and finance written sign-off by email before sending to client",
+   "quote": "I get legal and finance to sign off by email first",
+   "evidence": "suggested",
+   "label": "not_supported",
+   "reason": "Legal and finance email sign-off on renewals matches no key item and is not in the job description.",
+   "key": null
+  },
+  {
+   "title": "Volume discount calculation for large accounts",
+   "detail": "Calculate volume discount for one large account quarterly using internal spreadsheet formula, agree with finance",
+   "quote": "Each quarter I work out the volume discount for one large account in my own spreadsheet, using a formula that only lives there, and I agree the numbers with finance before anything goes out.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Quarterly volume discount for one large account using a personal spreadsheet formula, agreed with finance, matches the discount_formula key item.",
+   "key": "discount_formula"
+  }
+ ],
+ "cloud_model": "anthropic:claude-haiku-5-5",
+ "model": "shetu-qwen3-4b"
+}

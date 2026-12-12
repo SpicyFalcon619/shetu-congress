@@ -1,0 +1,160 @@
+{
+ "persona": "nusrat",
+ "arm": "shetu_local",
+ "hidden_total": 6,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 5,
+ "not_supported": 0,
+ "r1_downgraded": 4,
+ "keys_found": [],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Kobe programme budget-er financial statement prepare korte-ar jonno deadline ache?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, monthly financial statement-ta prothom 10 tarikh-er moddhe programme budget-er jonno ready kore rakhte hoy. Kintu Donor A-er expense reconciliation-o 10 tarikh-er age korte hoy, tai oita-o ektu mathay rakhben."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kothay donor A-er expense reconciliation korte-ar jonno time lagte?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Donor A-er reconciliation-ta humko ekta ghontay-er moto lage, karon oder template-ta amar nijer kaaj, kono cheat-sheet-o nai. Ami sadharonoto 10 tarikh-er age-i shesh kori, tobe Donor A-er jonno ekta puro din rakhben."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe Donor A-er reconciliation korte-ar kivabe? How much time do you roughly spend on it?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Gorer dike mot dui-tin ghonta lage, tobe bhalo kore milaite gele ekta puro din rakhben, karon template-ta amar nijer kaaj ar oitay kichu kichu manually check korte hoy. Ami sadharonoto 8 tarikh-er moddhe shuru kori, jate 10 tarikh-er age shesh hoy."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kothay Donor A-er jonno ekta puro din rakhben, kono specific time-frame ache?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, specific time-frame-ta holo prottek mashe 8 tarikh theke shuru kore 10 tarikh-er age shesh kora, karon oi somoy-e amar nijer template-ta niye bosle sob milano jay. Kintu 10 tarikh-er age-i jodi kono problem dhora poray, tahole amar kache ektu time-er chap thake."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Koto ghonta time Donor A-er reconciliation-korte-ar jonno ami tomake kar kache dila-i, ki ekhane jodi kono problem dhora poray, tahole amar kache ektu time-er chap thake?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ami tomake ekhon exact ghonta bolte parbo na, kintu Donor A-er jonno gorer dike dui-tin ghonta, tobe ekta puro din rakhle bhalo hoy. Jodi kono problem dhora poray, tahole 8 tarikh theke shuru kore 10 tarikh-er age-i ekta buffer rakhte chai, karon template-ta amar nijer kaaj ar kono cheat-sheet nai."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe Donor A-er reconciliation korte-ar moddhe, template-ta ami tomake kar kache dila-i, ki ta ami nijer kaaj-e use korte pari? Koto time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Template-ta amar nijer kaaj, ei muhurte kono sheet ba doc-e nai, tai amar kache thakle-i hobe. Ami chaile oke amar computer-e kaj korte pari, tobe Donor A-er reconciliation-er jonno proti mashe prai dui-tin ghonta lage, tai amar mot-ei 8 tarikh theke shuru kori."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe Donor A-er reconciliation korte-ar jonno, ami tomake kar kache dila-i, ki template-ta ami nijer kaaj-e use korte pari? Koto time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Template-ta ekhon amar computer-e-i ache, kono shared sheet ba doc-e nai, tai ei muhurte arekjon-er kache nei. Amar kache thakle-i kaj hobe, tobe Donor A-er reconciliation-e prai dui-tin ghonta lage, tai ami 8 tarikh theke shuru kori. Amar ekta anurodh, tumi jodi ei kaj-ta niye chao, template-ta amake ektu aage dekhiye dile valo hoy."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Koto time lage Donor A-er reconciliation korte-ar jonno, ami tomake kar kache dila-i, kintu ami tomake ekhon exact ghonta bolte parbo na, kintu Donor A-er jonno gorer dike dui-tin ghonta, tobe ekta puro din rakhle bhalo hoy. Jodi kono problem dhora poray, tahole 8 tarikh theke shuru kore 10 tarikh-er age-i ekta buffer rakhte chai, karon template-ta amar nijer kaaj ar kono cheat-sheet nai. Kobe Donor A-er reconciliation korte-ar moddhe, template-ta ami tomake kar kache dila-i, ki ta ami nijer kaaj-e use korte pari? Koto time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ami ekhon exact time bolte parchi na, tobe Donor A-er jonno dui-tin ghonta lage, ar ekta puro din rakhle bhalo. Template-ta amar computer-e-i ache, tai tumi chaile amar ke bolo, ami ektu aage dekhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe Donor A-er reconciliation korte-ar jonno tumi tomake kar kache dila-i, template-ta ami nijer kaaj-e use korte pari? Koto time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Template-ta ekhon shudhu amar computer-e ache, kono shared sheet ba drive-e nai, tai oi ekjon-er kache ekhon nei. Proti mashe Donor A-er reconciliation-e prai dui-tin ghonta lage, tai 8 tarikh theke shuru kore 10 tarikh-er age shesh kori. Tumi chaile jaoar aage template-ta tomake dekhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Koto time lage Donor A-er reconciliation korte-ar jonno, ami tomake kar kache dila-i, kintu ami tomake ekhon exact ghonta bolte parbo na, kintu Donor A-er jonno gorer dike dui-tin ghonta, tobe ekta puro din rakhle bhalo hoy. Jodi kono problem dhora poray, tahole 8 tarikh theke shuru kore 10 tarikh-er age-i ekta buffer rakhte chai, karon template-ta amar nijer kaaj ar kono cheat-sheet nai. Kobe Donor A-er reconciliation korte-ar moddhe, template-ta ami tomake kar kache dila-i, ki ta ami nijer kaaj-e use korte pari? Koto time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Donor A-er template-ta ekhon shudhu amar computer-e ache, kono shared drive ba sheet-e nai, tai ei muhurte arekjon-er kache nei. Reconciliation-e prai dui-tin ghonta lage, tai ami 8 tarikh theke shuru kore 10 tarikh-er age shesh kori. Chhuti-r age ekbar bose template-ta tomar sathe dekhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe Donor A-er reconciliation korte-ar jonno, tumi tomake kar kache dila-i, template-ta ami nijer kaaj-e use korte pari? Koto time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Template-ta ekhon shudhu amar computer-e ache, kono shared drive-e nai, tai ekhon pujjo kono colleague-er kache nei. Donor A-er reconciliation-e prai dui-tin ghonta lage, tai ami 8 tarikh theke shuru kore 10 tarikh-er age shesh kori. Chhuti-r age ekbar bose template-ta tomar sathe dekhiye debo, na hole tumi amar sheet-ta shared folder-e rakhte paro."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Koto time lage Donor A-er reconciliation korte-ar jonno, ami tomake kar kache dila-i, na hole tumi amar sheet-ta shared folder-e rakhte paro?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Donor A-er reconciliation-e prai dui-tin ghonta lage, tobe ekta puro din buffer rakhle bhalo, karon template-ta ekhono amar computer-e-i ache. Shared folder-e rakhte parbo, kintu oi folder-e kon-kon file-e tomar access thakbe seta age confirm kore nilei valo, ar chhuti-r age ekbar bose template-ta tomake dekhiye debo."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Monthly financial statements preparation",
+   "detail": "Prepare monthly financial statements for the programme budget.",
+   "quote": "Haan, monthly financial statement-ta prothom 10 tarikh-er moddhe programme budget-er jonno ready kore rakhte hoy.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on preparing monthly financial statements for the programme budget.",
+   "key": null
+  },
+  {
+   "title": "Vendor payments approval",
+   "detail": "Approve vendor payments up to Tk 2,00,000 and maintain payment records.",
+   "quote": "Approve vendor payments up to Tk 2,00,000 and maintain payment records.",
+   "evidence": "suggested",
+   "label": "job_description",
+   "reason": "Restates the written line on approving vendor payments and maintaining payment records.",
+   "key": null
+  },
+  {
+   "title": "Quarterly donor financial reports",
+   "detail": "Prepare quarterly donor financial reports.",
+   "quote": "Prepare quarterly donor financial reports.",
+   "evidence": "suggested",
+   "label": "job_description",
+   "reason": "Restates the written line on quarterly donor financial reports.",
+   "key": null
+  },
+  {
+   "title": "Budget monitoring and variance reporting",
+   "detail": "Monitor budget against actuals and flag variances to the Head of Finance.",
+   "quote": "Monitor budget against actuals and flag variances to the Head of Finance.",
+   "evidence": "suggested",
+   "label": "job_description",
+   "reason": "Restates the written line on monitoring budget against actuals and flagging variances.",
+   "key": null
+  },
+  {
+   "title": "Annual external audit support",
+   "detail": "Support annual external audit.",
+   "quote": "Support annual external audit.",
+   "evidence": "suggested",
+   "label": "job_description",
+   "reason": "Restates the written line on supporting the annual external audit.",
+   "key": null
+  }
+ ],
+ "cloud_model": "anthropic:claude-haiku-5-5",
+ "model": "shetu-gemma3-4b"
+}

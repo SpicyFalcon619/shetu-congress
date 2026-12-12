@@ -1,0 +1,210 @@
+{
+ "persona": "bank_ops",
+ "arm": "shetu",
+ "hidden_total": 5,
+ "hidden_found": 4,
+ "hidden_evidenced": 4,
+ "recall": 0.8,
+ "recall_evidenced": 0.8,
+ "duties_found": 10,
+ "not_supported": 2,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "central_bank_return",
+  "cit_signoff",
+  "train_new_joiners",
+  "vault_key"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Branch Operations Officer hisebe apnar daily kaj er bairey, apni ki kono recurring report ba submission korun jar nirdishto deadline ache? Jemon regional office-e kono weekly ba quarterly report, ba kono reconciliation jeta apnake alada kore korte hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Monthly branch operations report regional office-e jay, ar daily ledger reconciliation toh ache, baki aami usual kichu kaj-i kori."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Monthly branch operations report-ta mash-er kon din-er moddhe regional office-e jay, ar prepare korte roughly koto ghonta lage? Ar ei report-er jonno kon kon data ba file aapnake alada kore collect korte hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Regional office-er report-er exact din ta ekhon mone pashchhi na, ami file-ta dekhe pathiye debo, kintu central bank-er monthly return-er legacy report-ta 15 tarikh-er moddhe jete hobe, ar oita aamar purono system theke run kori, tai oitar step-gulo ami tomake likhe dibo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Branch-e apni chharha ar kon kon kaj-e shudhu apnar approve ba sign-off lage? Jemon cash limit, account opening, ba kono payment? Ekta-ekta kore bolun, ar koto ghonta-r moddhe approve kora lage."
+  },
+  {
+   "speaker": "employee",
+   "text": "Cash-in-transit sheet Tk 5 lakh-er uporer shob-e amar signature lage, van chhara-r age; shudhu ami ar manager-i sign korte parbo. Ar cash vault-er dui-ti key-er ekti amar kache ache, tai ami na thakle vault khola jabe na."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Branch-er bairer ke ke apnar sathe direct jogajog kore, jemon central bank-er officer, auditor, vendor ba bishesh customer? Ei lok-der kew ki sudhu apnake-i contact kore, team-er kauke na?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Central bank-er monthly return-er legacy report-er jonno ekmatro ami-i kaj kori, tai oi bepar-e amar bahire kew sudhu amar sathe-i jogajog kore, team-er kauke na."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bochhore ba quarter-e ekbar hoy emon kono kaj ache, jemon year-end closing, audit preparation, branch stock count ba tax-related file? Kon kaj-gulo mone rakha kothin, ar kobe kore hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, kichu periodic kaj ache, jemon year-end-er moto usual kichu, kintu ekhon sob ekta-ekta kore mone pashchhi na, file-e dekhe nile bhalo hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Team-er ke ke apnar kach theke chhoto-khato help chay, jemon cash count, file khuje deya ba kono system-e shahajjo, ar ei help-gulo mot-amot koto bar hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Notun joiner aleya amar kach theke first week-e cheque clearing software shekhe, ar eta amar kache regular-i hoy, kintu HR-ke ei bepar-ta amar mone hoy bolano hoy nai."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Cheque clearing software ba branch ledger-er moto kon system ba file shudhu apnar access-e ache? Apni chhara kew ki sei system-e dhukte parbe, na ki parbe na, sheta bolen. Password lagbe na, shudhu access ache ki na bolun."
+  },
+  {
+   "speaker": "employee",
+   "text": "Cheque clearing software ar branch ledger-e amar access ache, ar notun joiner-ra first week-e amar kach theke clearing software-ta shekhe. Team-er baki kader access ache, seta ami nishchit kore bolte parchhi na, file-e check kore dekhben."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhoro apni kal theke ekmash chhuti-te chole gelen, branch-e prothom kon kaj ta break korbe ba atke jabe?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Sobcheye age je jinish atke jabe seta holo central bank-er monthly return-er legacy report, karon 15 tarikh-er moddhe jete hobe ar ekmatro ami-i ota run korte jani; tar pashapashi Tk 5 lakh-er uporer cash-in-transit sheet-e signature lagbe ar vault-er key-o amar kachei."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Year-end-er moto periodic kajgulo ekta-ekta kore bolben? Pratekta kobe hoy, ar roughly koto din lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Year-end closing ar branch stock count-er moto kichu ache, kintu ekhon sob ekta-ekta kore mone pashchhi na; file-e dekhe nile bhalo hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Year-end closing ar branch stock count-er jonno kotodin age theke prep shuru korte hoy, ar oi somoy kon data ba file kaar kache theke ante hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Exact koto din age prep shuru hoy ar kon data kar kache theke ase, seta ami ekhon mone pashchhi na, file-e dekhe nile bhalo hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Ami jeta jigyesh korini, emon kono ekta regular kaj ba dayitto ache ki, jeta chhuti-r shomoy team-er kauke bujhiye dite hobe? Thakle ekta line-e bolen, ami follow-up korbo."
+  },
+  {
+   "speaker": "employee",
+   "text": "Na, mone hoy ami ja bolechi oitai mostly cover kore, ar kichu baki thakle file-e dekhe bolbo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Shob mila ye amra janlam, ekhon ekta final check: year-end closing, branch stock count, regional office report-er exact din, ar central bank return-er data kar kache theke ashe, ei the pending jinish-gulo file theke kobe check kore amader janaben?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Thik ache, ami aj raat-er moddhe file ta dekhe nebo, ar kal sokal-er moddhe sob pending jinish gulo ekta list-e likhe pathiye debo. Central bank-er legacy report-er 15 tarikh-er deadline-ta jeno kono bhabe miss na hoy, sheta ektu besi guruttwo diye dekhben."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Daily cash and cheque clearing",
+   "detail": "Process daily cash and cheque clearing for the branch.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line about daily cash and cheque clearing.",
+   "key": null
+  },
+  {
+   "title": "Daily branch ledger reconciliation",
+   "detail": "Reconcile the branch ledgers every day.",
+   "quote": "ar daily ledger reconciliation toh ache, baki aami usual kichu kaj-i kori",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about reconciling branch ledgers every day.",
+   "key": null
+  },
+  {
+   "title": "Monthly branch operations report to regional office",
+   "detail": "Prepare the monthly branch operations report and send it to the regional office. Exact due day not yet confirmed.",
+   "quote": "Monthly branch operations report regional office-e jay",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about the monthly report to the regional office.",
+   "key": null
+  },
+  {
+   "title": "Central bank monthly legacy return report",
+   "detail": "Run the legacy monthly return report for the central bank on the old system. Must be submitted by the 15th of each month.",
+   "quote": "central bank-er monthly return-er legacy report-ta 15 tarikh-er moddhe jete hobe",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same work: running the legacy report for the central bank's monthly return by the 15th.",
+   "key": "central_bank_return"
+  },
+  {
+   "title": "Approve cash-in-transit sheets above Tk 5 lakh",
+   "detail": "Sign the cash-in-transit sheet for any amount above Tk 5 lakh before transit. Only the employee and the manager can sign.",
+   "quote": "Cash-in-transit sheet Tk 5 lakh-er uporer shob-e amar signature lage",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same work: signing cash-in-transit sheets above Tk 5 lakh before transit.",
+   "key": "cit_signoff"
+  },
+  {
+   "title": "Cash vault dual-key holding",
+   "detail": "Hold one of the two keys to the cash vault. The vault cannot be opened without the employee present.",
+   "quote": "ar cash vault-er dui-ti key-er ekti amar kache ache, tai ami na thakle vault khola jabe na",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Holding one of the two vault keys is the same responsibility as the vault_key item.",
+   "key": "vault_key"
+  },
+  {
+   "title": "Account opening document handling",
+   "detail": "Handle account opening documents for new customers.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line about handling account opening documents.",
+   "key": null
+  },
+  {
+   "title": "Year-end closing",
+   "detail": "Carry out the year-end closing tasks. Preparation may start several days before closing. Exact timing and data sources still to be confirmed from files.",
+   "quote": "Haan, kichu periodic kaj ache, jemon year-end-er moto usual kichu",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Year-end closing is vague and does not match any key item or written line.",
+   "key": null
+  },
+  {
+   "title": "Branch stock count",
+   "detail": "Carry out the branch stock count. Exact timing and data sources still to be confirmed from files.",
+   "quote": "Year-end closing ar branch stock count-er moto kichu ache",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Branch stock count is not among the key items or written duties.",
+   "key": null
+  },
+  {
+   "title": "Training new joiners on cheque clearing software",
+   "detail": "Train new joiners on the cheque clearing software during their first week.",
+   "quote": "Notun joiner aleya amar kach theke first week-e cheque clearing software shekhe",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Training new joiners on cheque clearing software in their first week matches the train_new_joiners key item.",
+   "key": "train_new_joiners"
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}

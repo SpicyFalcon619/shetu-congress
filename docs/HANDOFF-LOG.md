@@ -181,3 +181,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** `apps/web/src/app/cover/[token]/page.tsx` changed by one line; Tonni is also going to change this page (error states), so pull before editing it.
 - **Next person, start here:** The two Dependabot PRs (#18 api, #19 web) were asked to rebase; merge them only after CI passes on the rebased branch.
 - **Setup to refresh:** none.
+
+### 2026-12-12: Ahmad Maruf Hossain : the vague-employee test and the local-model numbers
+
+- **Did:** Added `--hard` to `apps/api/eval/run_eval.py`: an employee who answers vaguely first and gives specifics only when asked, which tests follow-up questions (results in `eval/results_hard/`). Fixed form 8 of 23 hidden duties, Shetu interview 19 of 23; found duties not in the key 33% and 11%. Measured the interview on local models with Claude as employee and judge (`eval/results_local_gemma3-4b/`, `eval/results_local_qwen3-4b/`): Gemma 3 4B 1 of 23, Qwen3 4B 8 of 23. Published all of it on `/docs` with the caveats (the hard test favours follow-up by construction; one run per cell; the form asks about the same areas as the interviewer, so it is a strong baseline).
+- **Left unfinished:** A person should read the matches in the three `matches.md` files. Several runs per cell would give ranges instead of single numbers (the whole main table costs about 26 cents on Haiku).
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** Never merge the vague-employee table into the cooperative-employee table.
+- **Next person, start here:** `apps/api/eval/results_hard/RUN-NOTES.md`.
+- **Setup to refresh:** Ollama must be running for local runs, and the GPU must have about 3 GB free.

@@ -1,0 +1,199 @@
+{
+ "persona": "arif",
+ "arm": "shetu",
+ "hidden_total": 4,
+ "hidden_found": 2,
+ "hidden_evidenced": 2,
+ "recall": 0.5,
+ "recall_evidenced": 0.5,
+ "duties_found": 9,
+ "not_supported": 3,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "club_adviser",
+  "lab_booking"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Shuru kora jak. Apnar job description e recurring reports ba submissions kichu nei. Apni ki kono report, result submission ba reconciliation regularly koren jar deadline thake? Jemon trimester result, department report ba kono form?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Not really, just the usual assessments and grading for my courses each trimester, and I think that covers most of it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "You mentioned grading each trimester. What is the deadline for submitting marks, and who receives them after you enter them?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Marks go in on the portal about two weeks after the final exam, and the exam office gets them from there, so I just make sure mine are entered before that date."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Besides entering marks, is there anything you alone sign off or approve, such as grade changes, re-exam requests, or project topic approvals for final-year students?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Nothing else I can think of beyond the normal grading and project supervision I already mentioned. I think that covers it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anyone outside the department, such as an industry supervisor, external examiner, or company contact for final-year projects, who contacts only you and not your colleagues?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Not really, the external contacts I deal with are the usual ones for project supervision, nothing that only comes to me."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apart from the per-trimester grading, is there any work you do only once a year or every few months, such as curriculum reviews, course outline updates, or accreditation paperwork, that someone might forget if you were away?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yeah, there's the programming club stuff. I'm their faculty adviser, so I sign off on their event requests, but that's the only other thing I can think of right now."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apart from the formal duties, do colleagues ever come to you for help with things like course materials, lab setup, or student issues that they rely on you for without it being written down anywhere?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly just the usual stuff, I think; the lab booking system is something I set up, but that's about it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "You mentioned you set up the lab booking system. Is there any other system, shared drive or file that only you can open or administer, so colleagues would be stuck without you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, I built the lab equipment booking system and only I know how to reset it or add new equipment."
+  },
+  {
+   "speaker": "shetu",
+   "text": "If you were away for a month, what would break first, and how soon would people notice, especially with the lab booking system you built?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Honestly the lab booking system is the big one, since if I'm gone nobody can reset it or add new equipment, so people would notice within a few days of trying to book something."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Since only you can reset the lab booking system, is there a backup admin or a written guide anywhere, and how often do you need to add new equipment or reset it in a typical trimester?"
+  },
+  {
+   "speaker": "employee",
+   "text": "No backup admin and no written guide, sorry. I usually only reset it once or twice a trimester, and new equipment gets added maybe a few times a year."
+  },
+  {
+   "speaker": "shetu",
+   "text": "You listed answering lab booking questions in the duties found so far. Roughly how many of these questions do you get in a typical week, and who usually sends them?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly from students and a couple of lab staff, maybe three or four a week, though it's really only the reset and new-equipment stuff that needs me."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apart from adding new equipment, is there any lab or programming club work that happens once a term or once a year, such as renewing software licences, planning club events, or booking equipment for a yearly event?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Not that I can think of for the lab, and for the club it's just the event sign-offs I mentioned, so I think that covers it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else about your work that a colleague would need to know to cover for you while you are away?"
+  },
+  {
+   "speaker": "employee",
+   "text": "No, I think that covers it."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Teach two undergraduate courses per trimester",
+   "detail": "Teach Software Engineering and Software Engineering Lab each trimester, as listed in the job description.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the job description line on teaching two undergraduate courses per trimester.",
+   "key": null
+  },
+  {
+   "title": "Hold weekly office hours",
+   "detail": "Hold scheduled office hours for students each week, as listed in the job description.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the job description line on weekly office hours.",
+   "key": null
+  },
+  {
+   "title": "Set and grade assessments for assigned courses",
+   "detail": "Set assessments and grade them for the assigned courses each trimester.",
+   "quote": "just the usual assessments and grading for my courses each trimester",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line on setting and grading assessments for assigned courses.",
+   "key": null
+  },
+  {
+   "title": "Enter marks on the portal before deadline",
+   "detail": "Enter marks on the portal about two weeks after the final exam, so the exam office can receive them.",
+   "quote": "Marks go in on the portal about two weeks after the final exam",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Mark entry on the portal is not in the job description and matches no key item.",
+   "key": null
+  },
+  {
+   "title": "Supervise final-year projects",
+   "detail": "Supervise final-year projects as assigned, as listed in the job description and confirmed in the interview.",
+   "quote": "the normal grading and project supervision I already mentioned",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line on supervising final-year projects as assigned.",
+   "key": null
+  },
+  {
+   "title": "Faculty adviser for programming club",
+   "detail": "Act as faculty adviser to the programming club and sign off on its event requests.",
+   "quote": "I'm their faculty adviser, so I sign off on their event requests",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Acting as faculty adviser who signs off the programming club's event requests is the same duty as the club_adviser key item.",
+   "key": "club_adviser"
+  },
+  {
+   "title": "Administer lab equipment booking system",
+   "detail": "Reset the lab equipment booking system once or twice a trimester and add new equipment a few times a year. Only this employee can do these tasks.",
+   "quote": "I built the lab equipment booking system and only I know how to reset it or add new equipment.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Resetting and adding equipment to the lab booking system it built matches the lab_booking key item.",
+   "key": "lab_booking"
+  },
+  {
+   "title": "Answer lab booking questions from students and staff",
+   "detail": "Answer questions about the lab booking system from students and lab staff, about three or four a week.",
+   "quote": "Mostly from students and a couple of lab staff, maybe three or four a week",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Answering user questions about the booking system is a different piece of work from maintaining it, so it does not match lab_booking.",
+   "key": "lab_booking"
+  },
+  {
+   "title": "Answer student queries about grades",
+   "detail": "Respond to student questions and queries about marks and grades after results are entered. Inferred as a likely duty alongside grading.",
+   "quote": null,
+   "evidence": "suggested",
+   "label": "not_supported",
+   "reason": "Answering student grade queries is not in the written job description and matches no key item.",
+   "key": null
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}

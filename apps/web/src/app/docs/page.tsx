@@ -76,6 +76,13 @@ const EVALUATION = [
   ["Shetu interview, 12 questions", "23 of 23", "10%"],
 ] as const;
 
+// Same five employees, but the simulated employee answers vaguely first and gives specifics only when
+// asked (eval --hard, results in eval/results_hard). This favours follow-up questions by construction.
+const EVALUATION_VAGUE = [
+  ["Fixed form, 8 generic questions", "8 of 23 (about 35%)", "33%"],
+  ["Shetu interview, 12 questions", "19 of 23 (83%)", "11%"],
+] as const;
+
 const LIMITS = [
   "A prototype ready for a pilot, not a production service. All data is synthetic and every screen says so.",
   "Every demo account shares one password. A real deployment signs people in through the organization's identity provider; that is not built yet.",
@@ -258,13 +265,40 @@ export default function DocsPage() {
               </tbody>
             </table>
           </div>
+          <p>
+            The same five employees again, but now the simulated employee answers vaguely first, as real
+            people often do, and names a hidden duty only when a question asks for specifics (which one, who,
+            how large, how often). A form cannot ask a follow-up.
+          </p>
+          <div className="overflow-x-auto rounded-xl border bg-card">
+            <table className="w-full min-w-[34rem] text-[13px]">
+              <thead>
+                <tr className="border-b border-line text-left text-muted-foreground">
+                  <th className="px-4 py-2.5 font-semibold">Method, vague employee</th>
+                  <th className="px-4 py-2.5 font-semibold">Hidden duties found</th>
+                  <th className="px-4 py-2.5 font-semibold">Found duties not in the key</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {EVALUATION_VAGUE.map(([method, found, extra]) => (
+                  <tr key={method}>
+                    <td className="px-4 py-2.5 text-foreground">{method}</td>
+                    <td className="px-4 py-2.5">{found}</td>
+                    <td className="px-4 py-2.5">{extra}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <ul className="grid list-disc gap-2 pl-5">
             <li>
-              A plain fixed form found as many hidden duties as the Shetu interview. The form asks about the
-              same areas the interviewer probes, so it is a strong baseline, not a naive one. In this
-              simulation the questions were not the difference. What Shetu adds is the evidence on every duty,
-              the twelve rules, the separate approver and the audit trail, which a simulation like this does
-              not measure.
+              With a cooperative employee, a plain fixed form found as many hidden duties as the Shetu
+              interview. The form asks about the same areas the interviewer probes, so it is a strong
+              baseline, not a naive one. With a vague employee the interview found far more, because it asks a
+              follow-up and a form cannot. This second test favours follow-up by construction, so we report it
+              separately and never merge it with the first. Beyond questions, Shetu adds the evidence on every
+              duty, the twelve rules, the separate approver and the audit trail, which a simulation does not
+              measure.
             </li>
             <li>
               The simulated employee is cooperative and the judge is a model from the same family, so these
@@ -276,9 +310,14 @@ export default function DocsPage() {
               until the employee confirms them, and work the simulated employee mentioned beyond the key.
             </li>
             <li>
-              The product&rsquo;s own models are Groq and Gemini, so this measures the method, not the live
-              model. We also ran the interview on small local models; it was much weaker, especially in
-              Banglish, and we publish no number for it until a clean run exists.
+              The product&rsquo;s own models are Groq and Gemini, so these tables measure the method, not the
+              live model. Each cell is one run on invented employees.
+            </li>
+            <li>
+              Local models, cooperative employee, Claude as the simulated employee and judge, one run per
+              employee: Qwen3 4B found 8 of 23 hidden duties and Gemma 3 4B found 1 of 23, against 23 of 23 on
+              the cloud model. A local model keeps all data on the machine, but it is much weaker, especially
+              in Banglish.
             </li>
             <li>
               Method, raw runs, every match and the limits: <code>apps/api/eval</code> in the repository.

@@ -1,0 +1,192 @@
+{
+ "persona": "telecom_kam",
+ "arm": "shetu",
+ "hidden_total": 4,
+ "hidden_found": 4,
+ "hidden_evidenced": 4,
+ "recall": 1.0,
+ "recall_evidenced": 1.0,
+ "duties_found": 8,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "cfo_line",
+  "discount_formula",
+  "dispute_tracker",
+  "steering_call"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Shuru korar ager ekta sohoj proshno: apnar top ten account-er baire, sales pipeline ba monthly account review chara, ekhon er moto ki kono report, reconciliation ba submission ache jar nirdishto deadline thake? Jodi thake, ta kon din ba kon somoy hoy?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Apart from the weekly pipeline report and the monthly account reviews, there's nothing major with a fixed deadline, just the usual renewal paperwork that comes up as it's due."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything on your accounts that only you can approve or sign off, such as discounts, pricing exceptions or contract terms? If so, what is it and roughly how often does it come up?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, each quarter I work out the volume discount for one of the big accounts using a formula that only lives in my spreadsheet, and then I agree the number with finance."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Apart from the account managers in your team, is there anyone outside the company, such as a client buyer, a distributor or a supplier, who contacts only you and not your colleagues?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, one client's CFO has my personal number and calls me directly for urgent service problems, including nights and weekends."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Besides the CFO's urgent calls, do you handle any other yearly or quarterly work that is easy to forget, such as annual price reviews, contract audits or year-end client reports? If so, what is it and when does it fall due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, there's the monthly steering call with one client on the first Monday of each month, which isn't in the team's calendar invite list."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Do colleagues often come to you for help with things that are not part of your official role, such as client history, how a customer file was set up, or how to handle a difficult account? If so, what do they usually ask, and how often does it happen?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, the support team sometimes asks me for my personal tracker of SIM activation disputes when one gets reopened."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Besides the SIM activation dispute tracker, do you have any system, file or login that only you can open, such as a personal spreadsheet, a client portal or a billing tool? If so, what is it, and does anyone else have access to it?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, my personal spreadsheet of SIM activation disputes, and the separate spreadsheet with the quarterly volume discount formula, which only I can open. Nobody else has access to either, so the support team asks me for the dispute file when a case is reopened."
+  },
+  {
+   "speaker": "shetu",
+   "text": "If you were away from tomorrow for two weeks, what would break first on your accounts, and who would feel it first?"
+  },
+  {
+   "speaker": "employee",
+   "text": "The CFO calls would be the first thing to break, since he only has my personal number and would be stuck if urgent service issues came up while I'm away."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else about your accounts, the CFO calls, or the quarterly discount work that a colleague covering for you would need to know and that we have not talked about yet?"
+  },
+  {
+   "speaker": "employee",
+   "text": "No, I think that covers it."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thanks for all of that. Since we have covered the CFO calls, the discount work and the SIM dispute file, is there any other work where a colleague would need your personal login, number or spreadsheet to finish a task, and that we have not discussed yet?"
+  },
+  {
+   "speaker": "employee",
+   "text": "No, I think that covers it, the steering call and the SIM tracker were the other bits I can think of."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thank you, that covers everything I needed. Your steering call, CFO calls, quarterly discount formula and SIM dispute tracker are all clear for your colleagues."
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, that's everything from my side, thanks for going through it all with me."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thank you, that covers everything. The steering call, the CFO calls, the quarterly discount formula and the SIM dispute tracker are now written down for your colleagues."
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, that's everything from my side, thanks for going through it all with me."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thank you, that covers every area we needed. The steering call, the CFO calls, the quarterly discount formula and the SIM dispute tracker are now written down for your colleagues."
+  },
+  {
+   "speaker": "employee",
+   "text": "Yes, that's everything from my side, thanks for going through it all with me."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Manage top ten corporate accounts",
+   "detail": "Day-to-day management of the top ten corporate accounts listed in the job description.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line to manage the top ten corporate accounts.",
+   "key": null
+  },
+  {
+   "title": "Prepare monthly account review per account",
+   "detail": "Monthly account review for each of the top ten accounts.",
+   "quote": "Apart from the weekly pipeline report and the monthly account reviews, there's nothing major with a fixed deadline",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line for monthly account reviews.",
+   "key": null
+  },
+  {
+   "title": "Report sales pipeline weekly",
+   "detail": "Weekly sales pipeline report.",
+   "quote": "Apart from the weekly pipeline report and the monthly account reviews, there's nothing major with a fixed deadline",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line for the weekly sales pipeline report.",
+   "key": null
+  },
+  {
+   "title": "Handle contract renewals",
+   "detail": "Renewal paperwork for accounts as each renewal falls due.",
+   "quote": "just the usual renewal paperwork that comes up as it's due.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line for handling contract renewals.",
+   "key": null
+  },
+  {
+   "title": "Quarterly volume discount calculation with finance",
+   "detail": "Each quarter works out the volume discount for one large account using a personal spreadsheet formula, then agrees the number with finance.",
+   "quote": "each quarter I work out the volume discount for one of the big accounts using a formula that only lives in my spreadsheet, and then I agree the number with finance.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Quarterly volume discount calculation for one large account using a personal formula, agreed with finance, matches the discount_formula key item.",
+   "key": "discount_formula"
+  },
+  {
+   "title": "Urgent calls from client CFO",
+   "detail": "Client CFO has the employee's personal number and calls directly for urgent service problems, including nights and weekends.",
+   "quote": "one client's CFO has my personal number and calls me directly for urgent service problems, including nights and weekends.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Personal after-hours line for one client's CFO matches the key item on the CFO escalation line.",
+   "key": "cfo_line"
+  },
+  {
+   "title": "Monthly steering call with one client",
+   "detail": "Steering call with one client on the first Monday of each month, not in the team's calendar invite list.",
+   "quote": "there's the monthly steering call with one client on the first Monday of each month, which isn't in the team's calendar invite list.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Monthly first-Monday steering call with one client not in the team invite list matches the key item.",
+   "key": "steering_call"
+  },
+  {
+   "title": "Maintain SIM activation dispute tracker for support",
+   "detail": "Keeps a personal spreadsheet of SIM activation disputes; the support team asks for it when a case is reopened.",
+   "quote": "the support team sometimes asks me for my personal tracker of SIM activation disputes when one gets reopened.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Personal spreadsheet of SIM activation disputes requested by support matches the key dispute tracker item.",
+   "key": "dispute_tracker"
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}

@@ -1,0 +1,163 @@
+{
+ "persona": "hospital_admin",
+ "arm": "shetu_local",
+ "hidden_total": 4,
+ "hidden_found": 2,
+ "hidden_evidenced": 2,
+ "recall": 0.5,
+ "recall_evidenced": 0.5,
+ "duties_found": 5,
+ "not_supported": 1,
+ "r1_downgraded": 1,
+ "keys_found": [
+  "doctor_payments",
+  "infection_report"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "kothay e report kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "মাসিক প্রশাসনিক রিপোর্টটা আমি আমার অফিসের কম্পিউটারে বানাই, সেটা পরিচালকের জন্য। এছাড়া প্রতি কোয়ার্টারে তিনটা ওয়ার্ড থেকে সংক্রমণ-নিয়ন্ত্রণের সংখ্যা নিয়ে মন্ত্রণালয়ের রিপোর্টটাও আমিই তৈরি করি, সেটাও আমার কম্পিউটারেই হয়।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন রিপোর্ট আপনি পরিচালকের জন্য তৈরি করেন?"
+  },
+  {
+   "speaker": "employee",
+   "text": "পরিচালকের জন্য আমি মূলত মাসিক প্রশাসনিক রিপোর্টটাই তৈরি করি, মাস শেষে সেটা তাঁর কাছে জমা দিই। ফাইলটা আমার কম্পিউটারের একটা ফোল্ডারে আছে, সেখান থেকেই নিয়ে নিতে পারবেন।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন রিপোর্ট আপনি মাসিক প্রশাসনিক রিপোর্ট বাদ করে তৈরি করেন?"
+  },
+  {
+   "speaker": "employee",
+   "text": "মাসিক প্রশাসনিক রিপোর্ট ছাড়া প্রতি কোয়ার্টারে মন্ত্রণালয়ের জন্য সংক্রমণ-নিয়ন্ত্রণ রিপোর্টটাও আমি তৈরি করি। এর জন্য তিনটা ওয়ার্ড থেকে সংখ্যা জোগাড় করতে হয়, আর রিপোর্টটা কোয়ার্টার শেষ হওয়ার আগেই জমা দিতে হয়।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন রিপোর্ট আপনি পরিচালকের জন্য তৈরি করেন?"
+  },
+  {
+   "speaker": "employee",
+   "text": "পরিচালকের জন্য আমি মাসিক প্রশাসনিক রিপোর্টটাই তৈরি করি, প্রতি মাসের শেষে সেটা তাঁর কাছে জমা দিই। ফাইলটা আমার অফিসের কম্পিউটারের একটা ফোল্ডারে আছে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন প্রতি মাসের শেষে পরিচালকের কাছে জমা দেওয়া হয়?"
+  },
+  {
+   "speaker": "employee",
+   "text": "মাসিক প্রশাসনিক রিপোর্টটাই প্রতি মাসের শেষে পরিচালকের কাছে জমা দিই, এটাই আমার একমাত্র মাসিক রিপোর্ট যেটা তাঁর জন্য তৈরি হয়। ফাইলটা আমার অফিসের কম্পিউটারের একটা ফোল্ডারে আছে, নাম দেখলেই চিনতে পারবেন।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন রিপোর্ট আপনি পরিচালকের জন্য তৈরি করেন?"
+  },
+  {
+   "speaker": "employee",
+   "text": "পরিচালকের জন্য মাসিক প্রশাসনিক রিপোর্টটাই তৈরি করি, সেটা আগেই বলেছি। তার সাথে প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিটও বানিয়ে পরিচালকের সইয়ের জন্য নিয়ে যেতে হয়, সেটা ভুলবেন না।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন প্রতি মাসের ৫ তারিখে পরিচালকের সইয়ের জন্য নিয়ে যান?"
+  },
+  {
+   "speaker": "employee",
+   "text": "ওটা ভিজিটিং ডাক্তারদের পেমেন্ট শিট। প্রতি মাসের ৫ তারিখে সেটা বানিয়ে পরিচালকের সইয়ের জন্য নিয়ে যেতে হয়, তাই ৫ তারিখের আগে কাউকে এটা খেয়াল রাখতে হবে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন রিপোর্ট আপনি পরিচালকের জন্য তৈরি করেন?"
+  },
+  {
+   "speaker": "employee",
+   "text": "পরিচালকের জন্য মূলত মাসিক প্রশাসনিক রিপোর্টটাই তৈরি করি, প্রতি মাস শেষে সেটা তাঁর কাছে জমা দিই। এর পাশাপাশি প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিটও বানিয়ে তাঁর সইয়ের জন্য নিয়ে যাই।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন রিপোর্ট আপনি পরিচালকের জন্য তৈরি করেন?"
+  },
+  {
+   "speaker": "employee",
+   "text": "পরিচালকের জন্য মূলত মাসিক প্রশাসনিক রিপোর্টটাই তৈরি করি, মাস শেষে সেটা তাঁর কাছে জমা দিই। আর প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিটটাও বানিয়ে তাঁর সইয়ের জন্য নিয়ে যেতে হয়, ওটা যেন বাদ না পড়ে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন প্রতি মাসের ৫ তারিখে পরিচালকের সইয়ের জন্য নিয়ে যান?"
+  },
+  {
+   "speaker": "employee",
+   "text": "ওটা ভিজিটিং ডাক্তারদের মাসিক পেমেন্ট শিট। প্রতি মাসের ৫ তারিখে সেটা বানিয়ে পরিচালকের সইয়ের জন্য নিয়ে যেতে হয়, তাই ৫ তারিখের আগেই কাউকে এটা দেখে নিতে হবে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন প্রতি মাসের ৫ তারিখে পরিচালকের সইয়ের জন্য নিয়ে যান?"
+  },
+  {
+   "speaker": "employee",
+   "text": "এই প্রশ্নটা আগেও একবার এসেছে, তাই আবার বলছি: প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিট বানিয়ে পরিচালকের সইয়ের জন্য নিয়ে যেতে হয়। আমি ছুটিতে থাকায় ৫ তারিখের আগে কাউকে এটা ধরে নিতে হবে, নইলে পেমেন্ট আটকে যেতে পারে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "কোন প্রতি মাসের ৫ তারিখে পরিচালকের সইয়ের জন্য নিয়ে যান?"
+  },
+  {
+   "speaker": "employee",
+   "text": "ভিজিটিং ডাক্তারদের মাসিক পেমেন্ট শিটটা প্রতি মাসের ৫ তারিখে আমি বানিয়ে পরিচালকের সইয়ের জন্য নিয়ে যাই। ৫ তারিখের আগেই শিটটা তৈরি করে তাঁর টেবিলে পৌঁছে দিতে হবে, নইলে পেমেন্টে দেরি হতে পারে। এই কাজটা কাকে দিচ্ছেন সেটা আগে ঠিক করে নেবেন।"
+  }
+ ],
+ "duties": [
+  {
+   "title": "Monthly administration report for director",
+   "detail": "Prepare monthly administration report for director",
+   "quote": "মাসিক প্রশাসনিক রিপোর্টটা আমি আমার অফিসের কম্পিউটারে বানাই, সেটা পরিচালকের জন্য।",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about preparing the monthly administration report for the director.",
+   "key": null
+  },
+  {
+   "title": "Quarterly infection control report",
+   "detail": "Prepare quarterly infection control report from three wards",
+   "quote": "প্রতি কোয়ার্টারে তিনটা ওয়ার্ড থেকে সংক্রমণ-নিয়ন্ত্রণের সংখ্যা নিয়ে মন্ত্রণালয়ের রিপোর্টটাও আমিই তৈরি করি",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Compiling the quarterly infection-control report from three wards is the same work as the key item.",
+   "key": "infection_report"
+  },
+  {
+   "title": "Quarterly infection control report submission",
+   "detail": "Submit quarterly infection control report to director before quarter end",
+   "quote": "মাসিক প্রশাসনিক রিপোর্ট ছাড়া প্রতি কোয়ার্টারে মন্ত্রণালয়ের জন্য সংক্রমণ-নিয়ন্ত্রণ রিপোর্টটাও আমি তৈরি করি",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Submitting the report to the director is a different step from compiling the ministry report that the key describes.",
+   "key": null
+  },
+  {
+   "title": "Monthly payment sheet for visiting doctors",
+   "detail": "Prepare monthly payment sheet for visiting doctors",
+   "quote": "প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিটও বানিয়ে পরিচালকের সইয়ের জন্য নিয়ে যেতে হয়",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Preparing the monthly visiting-doctor payment sheet matches the key item.",
+   "key": "doctor_payments"
+  },
+  {
+   "title": "Monthly payment sheet submission to director",
+   "detail": "Submit monthly payment sheet to director for signature by 5th of the month",
+   "quote": "প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিটটাও বানিয়ে তাঁর সইয়ের জন্য নিয়ে যাই",
+   "evidence": "suggested",
+   "label": "hidden",
+   "reason": "Taking the payment sheet to the director for signature by the 5th is the second half of the key item's work.",
+   "key": "doctor_payments"
+  }
+ ],
+ "cloud_model": "anthropic:claude-haiku-5-5",
+ "model": "shetu-qwen3-4b"
+}

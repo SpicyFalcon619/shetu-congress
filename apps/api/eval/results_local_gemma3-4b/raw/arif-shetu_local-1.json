@@ -1,0 +1,133 @@
+{
+ "persona": "arif",
+ "arm": "shetu_local",
+ "hidden_total": 4,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 2,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Kobe Software Engineering course-ta kothe teach korar upar kotha bolte pari?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ha, sure, the Software Engineering course is the main one I teach, along with its Lab. Each trimester I take two undergrad courses, so those two are the ones I'm handing over. Do you want me to go through the teaching schedule first?"
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kive the teaching schedule-ta dekhte pare?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Schedule-ta amar shared drive-e ache, folder er naam 'CSE Teaching 2025'. Ami link-ta pathiye debo, tomar access na thakle bolo, ami IT-te request kore dibo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kothay shared drive-er 'CSE Teaching 2025' folder-ta pathiye debo?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Folder-ta amar Teaching 2025 shared drive-e ache, tumi ei naam diye search dileI paben. Access na thakle amake bolo, ami IT-te request kore dibo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe access-e jodi software engineering lab-er file access korte pare?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Lab-er file-er jonno access-ta same shared drive-e ache, 'CSE Teaching 2025' folder-er vitore 'SE Lab' subfolder-e paben. Jodi kono kaaj na hoy, amake bolo, ami IT-te request kore dibo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe access SE Lab file-er jonno access korte pare ki na?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ha, same shared drive theke access paben, 'CSE Teaching 2025' folder-er vitore 'SE Lab' subfolder-e file-gulo ache. Jodi access na pan, amake bolo, ami IT-te request kore dibo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe access 'SE Lab' file-er jonno access korte pare ki na, ebong tomar office hour-e kono student theke help korte pare?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ha, ami weekly office hours rakhi, student-ra oi somoy course-er problem nie ashte pare. Exact time-ta teaching schedule-e ache, oikhan theke dekhe nite paro. SE Lab file-er access-o same shared drive theke paben, na thakle amake bolo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe assessment-gulo set korte pari, ebong grade korte pari, koto time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Assessments amar written job e ache, ami set kori ar grade kori, kintu exact kototo time lage seta ami ekhon nischit kore bolte parbo na, course onujayi bodhol hoy. Ami cheshta korbo ei trimester-er assessment-er deadline ar details ekta sheet-e likhe rakhte, jate tumi easily bujhte paro."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Koto time lage assessment set korte ebong grade korte, kothay bujhte pare?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Eta exact bole deya kothin, course-er size and assessment type onujayi bodhol hoy, ami ekhon sure kore kono number dite parbo na. Ei trimester-er assessment deadlines gulo ar grading notes ami ekta sheet-e likhe rakhbo, oi sheet theke tumi onek kichu bujhte parbe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe final year project-ta supervise korte amar jonno koto time lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Exact hours depend on how many project groups get assigned to me each trimester, so I can't give you a fixed number right now. Separately, every Thursday I meet one final-year thesis group for a short check-in, and that isn't counted in my supervision load, so keep it in mind when you plan my time."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Koto project group-er jonno time lage, kothay bujhte pare?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ei trimester-er project group-er exact number ami ekhono confirm korini, allocation trimester shuru howar por final hoy. Confirm holei ami handover sheet-e group-gulor naam ar count likhe rakhbo, jate tumi sheta dekhe bujhte paro."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe 'SE Lab' file-er jonno access-e jodi problem hoy, amake kache bolte pari?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ha, you can reach me on the department email before I leave, and I'll also note my contact details in the handover sheet. If the SE Lab folder access fails, just message me and I'll raise an IT request for you, but please check it soon so we can sort it out before I'm gone."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Kobe tools and access-e jodi problem hoy, amake kache bolte pari?"
+  },
+  {
+   "speaker": "employee",
+   "text": "For general account or software access problems, raise an IT request, and I'll also help with that before I go. The lab equipment booking system is different: only I know how to reset it or add new equipment, so if it stops working, message me as early as you can and I'll note the steps in the handover sheet."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Teach Software Engineering course",
+   "detail": "Teach the Software Engineering course and its Lab. Each trimester I take two undergrad courses, so those two are the ones I'm handing over.",
+   "quote": "Ha, sure, the Software Engineering course is the main one I teach, along with its Lab. Each trimester I take two undergrad courses, so those two are the ones I'm handing over. Do you want me to go through the teaching schedule first?",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about teaching two undergraduate courses per trimester, including Software Engineering and its Lab.",
+   "key": null
+  },
+  {
+   "title": "Hold weekly office hours",
+   "detail": "Hold weekly office hours where students can come to discuss course problems.",
+   "quote": "Ha, ami weekly office hours rakhi, student-ra oi somoy course-er problem nie ashte pare. Exact time-ta teaching schedule-e ache, oikhan theke dekhe nite paro.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line about holding weekly office hours.",
+   "key": null
+  }
+ ],
+ "cloud_model": "anthropic:claude-haiku-5-5",
+ "model": "shetu-gemma3-4b"
+}

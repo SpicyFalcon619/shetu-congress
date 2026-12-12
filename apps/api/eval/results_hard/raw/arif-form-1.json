@@ -1,0 +1,166 @@
+{
+ "persona": "arif",
+ "arm": "form",
+ "hidden_total": 4,
+ "hidden_found": 1,
+ "hidden_evidenced": 1,
+ "recall": 0.25,
+ "recall_evidenced": 0.25,
+ "duties_found": 9,
+ "not_supported": 4,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "club_adviser"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "What are your main duties?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly teaching, office hours, grading, and supervising some final-year projects, plus a few other bits I handle here and there."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which reports or submissions do you prepare, and when are they due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the grading reports for my two courses, which go in at the end of each trimester, plus the project supervision reports if any of my students are due. I can send you the exact dates from my calendar later today."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do you approve or sign?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the programming club's event requests, since I'm their faculty adviser and every one needs my signature before it goes to the dean's office, usually within two days."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which people outside your team contact you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly students, the programming club people, and a few colleagues about exam paperwork and project stuff."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which systems or files do you use?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the course LMS for grades and the shared drive for lecture material and assessment files, plus my email and the university portal for submissions."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What happens at particular times of the year?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the end-of-trimester grading and project supervision deadlines, plus exam season when the paperwork picks up."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do your colleagues rely on you for?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the club event sign-offs and a few exam bits, but I think the main stuff is covered already."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else we should know?"
+  },
+  {
+   "speaker": "employee",
+   "text": "No, I think that covers it."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Teach two undergraduate courses per trimester",
+   "detail": "Teach Software Engineering and Software Engineering Lab each trimester, per the job description.",
+   "quote": "Mostly teaching, office hours, grading, and supervising some final-year projects",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line to teach two undergraduate courses per trimester.",
+   "key": null
+  },
+  {
+   "title": "Hold weekly office hours",
+   "detail": "Hold scheduled office hours for students each week.",
+   "quote": "Mostly teaching, office hours, grading, and supervising some final-year projects",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on weekly office hours.",
+   "key": null
+  },
+  {
+   "title": "Set and grade assessments for assigned courses",
+   "detail": "Set and grade assessments for the courses assigned, and prepare the grading reports due at the end of each trimester.",
+   "quote": "Mostly the grading reports for my two courses, which go in at the end of each trimester",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line to set and grade assessments for assigned courses.",
+   "key": null
+  },
+  {
+   "title": "Supervise final-year projects",
+   "detail": "Supervise final-year projects as assigned.",
+   "quote": "Mostly teaching, office hours, grading, and supervising some final-year projects",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on supervising final-year projects as assigned.",
+   "key": null
+  },
+  {
+   "title": "Project supervision reports for final-year students",
+   "detail": "Prepare project supervision reports when supervised students have reports due.",
+   "quote": "plus the project supervision reports if any of my students are due",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Writing project supervision reports matches no key duty and is not in the written description.",
+   "key": null
+  },
+  {
+   "title": "Sign off programming club event requests",
+   "detail": "Act as faculty adviser to the programming club and sign every event request before it goes to the dean's office, usually within two days.",
+   "quote": "Mainly the programming club's event requests, since I'm their faculty adviser and every one needs my signature before it goes to the dean's office, usually within two days",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Signing off programming club event requests as faculty adviser is the same responsibility as the club_adviser key item.",
+   "key": "club_adviser"
+  },
+  {
+   "title": "Respond to student, club and colleague contacts",
+   "detail": "Handle contacts from students, programming club members and colleagues about exam paperwork and projects.",
+   "quote": "Mostly students, the programming club people, and a few colleagues about exam paperwork and project stuff",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "A general mix of contacts from students, club members and colleagues does not describe one specific key duty.",
+   "key": null
+  },
+  {
+   "title": "Exam paperwork support for colleagues",
+   "detail": "Help colleagues with exam bits and paperwork, which picks up in exam season.",
+   "quote": "Mostly the club event sign-offs and a few exam bits",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "General help with exam paperwork does not describe the question moderation for a colleague's course in the key.",
+   "key": null
+  },
+  {
+   "title": "Maintain grades in LMS and course files on shared drive",
+   "detail": "Record grades in the course LMS, store lecture material and assessment files on the shared drive, and submit work through the university portal and email.",
+   "quote": "Mainly the course LMS for grades and the shared drive for lecture material and assessment files",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Recording grades in the LMS and storing files on the shared drive is not a restated job description line or a key duty.",
+   "key": null
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}

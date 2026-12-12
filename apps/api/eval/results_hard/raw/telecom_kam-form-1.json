@@ -1,0 +1,155 @@
+{
+ "persona": "telecom_kam",
+ "arm": "form",
+ "hidden_total": 4,
+ "hidden_found": 0,
+ "hidden_evidenced": 0,
+ "recall": 0.0,
+ "recall_evidenced": 0.0,
+ "duties_found": 8,
+ "not_supported": 4,
+ "r1_downgraded": 0,
+ "keys_found": [],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "What are your main duties?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the top ten corporate accounts, the monthly reviews, contract renewals and the weekly pipeline report, plus a few other bits."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which reports or submissions do you prepare, and when are they due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the monthly account review for each of my ten accounts, and the weekly sales pipeline report, which goes out every Friday."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do you approve or sign?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly contract renewals go through me, and I sign off on the standard renewal terms, nothing above that."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which people outside your team contact you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the account managers on the client side and our finance and legal contacts when renewals need terms checked, plus my manager when something is off track."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which systems or files do you use?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the CRM for the account pipeline and renewal tracking, plus the shared drive where the monthly account review decks live."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What happens at particular times of the year?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the quarter-end and renewal cycles, when the pipeline gets busy and a few renewals need extra checking with finance."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do your colleagues rely on you for?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly the account reviews and renewal support for the top accounts, and the pipeline numbers when they need checking."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else we should know?"
+  },
+  {
+   "speaker": "employee",
+   "text": "No, I think that covers it."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Manage top ten corporate accounts",
+   "detail": "Day-to-day management of the top ten corporate accounts.",
+   "quote": "Mainly the monthly account review for each of my ten accounts, and the weekly sales pipeline report, which goes out every Friday.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line to manage the top ten corporate accounts.",
+   "key": null
+  },
+  {
+   "title": "Monthly account review for each of ten accounts",
+   "detail": "Prepare a monthly account review for each of the ten accounts and keep the review decks on the shared drive.",
+   "quote": "Mainly the monthly account review for each of my ten accounts, and the weekly sales pipeline report, which goes out every Friday.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line to prepare a monthly account review for each account.",
+   "key": null
+  },
+  {
+   "title": "Weekly sales pipeline report",
+   "detail": "Prepare and send the weekly sales pipeline report every Friday.",
+   "quote": "the weekly sales pipeline report, which goes out every Friday.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line to report the sales pipeline every week.",
+   "key": null
+  },
+  {
+   "title": "Contract renewals and sign-off on standard terms",
+   "detail": "Handle contract renewals and sign off on standard renewal terms, not anything above that.",
+   "quote": "Mostly contract renewals go through me, and I sign off on the standard renewal terms, nothing above that.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line to handle contract renewals; the standard-terms sign-off is an elaboration of that line.",
+   "key": null
+  },
+  {
+   "title": "Renewal terms checks with finance and legal",
+   "detail": "Work with finance and legal contacts when renewal terms need checking.",
+   "quote": "our finance and legal contacts when renewals need terms checked",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Checking renewal terms with finance and legal is not the same work as the key's quarterly volume-discount calculation, and matches no key item.",
+   "key": null
+  },
+  {
+   "title": "CRM pipeline and renewal tracking",
+   "detail": "Maintain the account pipeline and renewal tracking in the CRM.",
+   "quote": "Mainly the CRM for the account pipeline and renewal tracking",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Maintaining the CRM pipeline and renewal tracking is not one of the written job description lines or a key duty.",
+   "key": null
+  },
+  {
+   "title": "Pipeline number checks for colleagues",
+   "detail": "Check pipeline numbers for colleagues when they ask.",
+   "quote": "the pipeline numbers when they need checking",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Checking pipeline numbers for colleagues on request matches neither the written job description nor any key item.",
+   "key": null
+  },
+  {
+   "title": "Escalate off-track accounts to manager",
+   "detail": "Raise with the manager when an account or deal is off track.",
+   "quote": "plus my manager when something is off track",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Escalating off-track accounts to the manager matches neither the written job description nor any key item.",
+   "key": null
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}

@@ -1,0 +1,173 @@
+{
+ "persona": "bank_ops",
+ "arm": "shetu_local",
+ "hidden_total": 5,
+ "hidden_found": 3,
+ "hidden_evidenced": 3,
+ "recall": 0.6,
+ "recall_evidenced": 0.6,
+ "duties_found": 6,
+ "not_supported": 1,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "central_bank_return",
+  "cit_signoff",
+  "vault_key"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "kothay kore report kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Monthly branch operations report ta regional office-e jay, ami ekhane ekta template diye banai. Ei report-er data ami roj reconciliation theke niye ashi, tai sheta ekhon ekjon-er kache dile kaj shohoj hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke report banai?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Daily reconciliation er ledger theke data neye template-e boshai, tarpor month-end-e sheta regional office-e pathai. Prothom bar korle ami sathe bosha jaini, tahole ekbar dekhiye debo, template-er file-ta shared drive-e ache."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke report banai?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Regional office-er monthly report ta template diye kori, ar seta ami shared drive-e dekhiye debo. Ar ekta purono report ache, jeta central bank-er monthly return-e jay, seta ami chara keu cholate jani na, aar 15 tarikher modhye jete hoy. Ei ta-o shathe bosha ekbar dekhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke report banai?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ami daily reconciliation er ledger theke data niye template-e boshai, tarpor month-end-e regional office-e pathai. Ar central bank-er monthly return-er purono report-ta-o ami-i cholai, seta 15 tarikher modhye jete hoy, tai ota-o ekbar shathe bosha dorkar."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke approvals kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Approval er moddhe sobcheye important ekta holo cash-in-transit sheet, Tk 5 lakh-er upore holei amar signature lagbe, nahole van chharbe na. Ei sign ekmatro ami ar manager-i korte pari, tai amar obhabe manager-er sathe ei bepar-ta-o age theke thik kore nile bhalo hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke approvals kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Approval er bepar-e sobcheye boro ta holo cash-in-transit sheet, Tk 5 lakh-er upore holei amar signature lagbe, nahole van chharbe na. Ei signature ekmatro ami ar manager-i dite pari, tai amar obhabe manager-er sathe ekhon theke thik kore rakhben."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kothay kore external contacts kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Amar job description-e external contact-er kono nirdishto list nei, tobe kichu kaj bahire-r lokjon-er sathe lage. Jemon Thursday-r din branch-er pashe-r ATM booth-er cash-out reconciliation ami kori, ar central bank-er monthly return-er report-tao cholai. Ei duto-r contact number ar detail-gulo ekbar shathe bosha dekhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke seasonal_tasks kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Seasonal ar yearly kaj-er moddhe ekta holo, bochhor-er shesh-e year-end reconciliation, ar shathe quarterly branch review-er data-o ami-i gather kori. Ei gulo-r specific steps ami ekhon ektu guchhiye bolte parchhi na, tai ekta notebook-e likhe debo, seta-i shobcheye valo hobe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke informal_help kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Notun kew join korle prothom ek saptah ami tar sathe bosi, cheque clearing software-ta kivabe chalate hoy seta shekhai. Eta amar likhito job description-e nei, tobe shobai amar kache ashe, tai ei kaj-ta-o shathe bujhiye debo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke tools_and_access kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Amar kache cash vault-er second key ache, tai amar ba arekjon key-holder na thakle vault khola jay na. Cheque clearing software-er access-o amar naam-e ache, tobe kon kon system-e ki access lage seta shobshesh ekbar dekhe nile bhalo hobe. Ar age year-end ar quarterly kaj-er kotha ja bolechhi, sheta amar likhito job description-e nei, tai oigulo bad dien."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke tools_and_access kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Sobcheye boro access ta holo cash vault-er second key, amar ba arekjon key-holder na thakle vault khola jay na. Cheque clearing software-er login-o amar naam-e ache, tai amar chhara ekjon-ke access dite hobe. Ar ager message-e year-end ar quarterly kaj-er kotha bolechhi, oi ta amar job-er moddhe nei, oita bhul bolechhi, oi ta bad dien."
+  },
+  {
+   "speaker": "shetu",
+   "text": "kivabe kar kaj theke what_breaks_first kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Sobcheye age ja bhenge porbe holo cash-in-transit sheet, Tk 5 lakh-er upore holei amar ba manager-er signature lage, ami na thakle van chharbe na. Tarpor cash vault-er second key-r kaj, karon amar chhara vault khola jabe na. Ar 15 tarikher central bank return-er purono report-ta-o ekta jhamela hobe, seta-o tomake aage dekhiye debo."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Daily reconciliation ledger processing",
+   "detail": "Process daily reconciliation ledger data for report preparation",
+   "quote": "Ami daily reconciliation er ledger theke data niye template-e boshai",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line about reconciling branch ledgers daily.",
+   "key": null
+  },
+  {
+   "title": "Monthly branch operations report preparation",
+   "detail": "Prepare monthly branch operations report for regional office",
+   "quote": "Regional office-er monthly report ta template diye kori",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line about the monthly branch operations report for the regional office.",
+   "key": null
+  },
+  {
+   "title": "Central bank monthly return processing",
+   "detail": "Process central bank monthly return report within 15 days",
+   "quote": "central bank-er monthly return-er purono report-ta-o ami-i cholai",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Covers the same work as the legacy report feeding the central bank monthly return due by the 15th.",
+   "key": "central_bank_return"
+  },
+  {
+   "title": "Cash-in-transit sheet approval",
+   "detail": "Approve cash-in-transit sheets for amounts over Tk 500,000",
+   "quote": "Tk 5 lakh-er upore holei amar signature lagbe",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Approving cash-in-transit sheets above Tk 5 lakh (500,000) is the same signing duty.",
+   "key": "cit_signoff"
+  },
+  {
+   "title": "Cash vault second key management",
+   "detail": "Manage cash vault second key to prevent unauthorized access",
+   "quote": "Sobcheye boro access ta holo cash vault-er second key",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Holding and managing the second key to the cash vault is the same responsibility.",
+   "key": "vault_key"
+  },
+  {
+   "title": "Cheque clearing software access",
+   "detail": "Maintain access to cheque clearing software system",
+   "quote": "Cheque clearing software-er access-o amar naam-e ache",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Maintaining software access is a different responsibility from the key's training of new joiners on the clearing software.",
+   "key": null
+  }
+ ],
+ "cloud_model": "anthropic:claude-haiku-5-5",
+ "model": "shetu-qwen3-4b"
+}

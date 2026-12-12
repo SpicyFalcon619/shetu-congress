@@ -1,0 +1,166 @@
+{
+ "persona": "bank_ops",
+ "arm": "form",
+ "hidden_total": 5,
+ "hidden_found": 1,
+ "hidden_evidenced": 1,
+ "recall": 0.2,
+ "recall_evidenced": 0.2,
+ "duties_found": 9,
+ "not_supported": 4,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "central_bank_return"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "What are your main duties?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the daily cash and cheque clearing, branch ledger reconciliation, account opening documents, and the monthly ops report for regional office, plus a few other bits."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which reports or submissions do you prepare, and when are they due?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Monthly ops report regional office e jay, oita 1st week er moddhe jay. Ar central bank er monthly return er jonno ekta old report o ami run kori, oita 15 tarikh er moddhe submit korte hoy."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do you approve or sign?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mostly routine stuff, like account opening papers and the daily ledger sign-off, nothing else major that I can think of."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which people outside your team contact you?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly branch ops side er vendor-ra, cash van company, and kichu kichu customer-ra, but nothing too unusual."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Which systems or files do you use?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the cheque clearing software, branch ledger files, and account opening folder, plus ekta old report tool jeta central bank monthly return er jonno run kori."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What happens at particular times of the year?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Mainly the usual month-end and quarter-end closing work, nothing too unusual apart from that."
+  },
+  {
+   "speaker": "shetu",
+   "text": "What do your colleagues rely on you for?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Usually the daily clearing and ledger side, plus account opening papers when they need them. Otherwise just the usual branch ops stuff, nothing too unusual."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Is there anything else we should know?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Not really, I think that covers it."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Daily cash and cheque clearing",
+   "detail": "Process daily cash and cheque clearing for the branch, using the cheque clearing software.",
+   "quote": "Mainly the daily cash and cheque clearing",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on daily cash and cheque clearing.",
+   "key": null
+  },
+  {
+   "title": "Daily branch ledger reconciliation and sign-off",
+   "detail": "Reconcile the branch ledgers every day, using the branch ledger files, and sign off the daily ledger.",
+   "quote": "account opening papers and the daily ledger sign-off, nothing else major",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on reconciling branch ledders every day.",
+   "key": null
+  },
+  {
+   "title": "Account opening documents processing and approval",
+   "detail": "Handle account opening documents and approve or sign the account opening papers, kept in the account opening folder.",
+   "quote": "branch ledger reconciliation, account opening documents, and the monthly ops report",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on handling account opening documents.",
+   "key": null
+  },
+  {
+   "title": "Monthly branch operations report for regional office",
+   "detail": "Prepare the monthly branch operations report for the regional office, due in the first week of the month.",
+   "quote": "Monthly ops report regional office e jay, oita 1st week er moddhe jay.",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the written line on the monthly branch operations report for the regional office.",
+   "key": null
+  },
+  {
+   "title": "Central bank monthly return report run",
+   "detail": "Run the old report tool to prepare the central bank monthly return, due by the 15th of the month.",
+   "quote": "Ar central bank er monthly return er jonno ekta old report o ami run kori",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Running the old report for the central bank monthly return is the same responsibility as the key item.",
+   "key": "central_bank_return"
+  },
+  {
+   "title": "Month-end and quarter-end closing work",
+   "detail": "Carry out the usual month-end and quarter-end closing work for the branch operations.",
+   "quote": "Mainly the usual month-end and quarter-end closing work",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Month-end and quarter-end closing is not in the job description or the answer key.",
+   "key": null
+  },
+  {
+   "title": "Liaison with vendors and cash van company",
+   "detail": "Keep in contact with branch operations vendors and the cash van company.",
+   "quote": "Mainly branch ops side er vendor-ra, cash van company",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Vendor and cash van liaison is not the same responsibility as signing cash-in-transit sheets.",
+   "key": null
+  },
+  {
+   "title": "Customer contact on branch operations matters",
+   "detail": "Respond to occasional customer contact on branch operations matters.",
+   "quote": "and kichu kichu customer-ra, but nothing too unusual.",
+   "evidence": "said",
+   "label": "not_supported",
+   "reason": "Occasional customer contact is not a listed or hidden duty.",
+   "key": null
+  },
+  {
+   "title": "Cheque return handling",
+   "detail": "Handle returned cheques that arise from the daily cheque clearing process.",
+   "quote": null,
+   "evidence": "suggested",
+   "label": "not_supported",
+   "reason": "Returned cheque handling is not a restatement of a written line or a matching key item.",
+   "key": null
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}

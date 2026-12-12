@@ -1,0 +1,201 @@
+{
+ "persona": "hospital_admin",
+ "arm": "shetu",
+ "hidden_total": 4,
+ "hidden_found": 4,
+ "hidden_evidenced": 4,
+ "recall": 1.0,
+ "recall_evidenced": 1.0,
+ "duties_found": 9,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "doctor_payments",
+  "infection_report",
+  "night_swaps",
+  "oxygen_vendor"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Shuru korar aage bolun, monthly administration report ta kobe theke kobe paryonto prepare korte hoy, ar ei report ta director ke kar madhyome pathan? Ota ki shudhu ekbar, na ki ar kono reconciliation ba deadline-er sathe jora?"
+  },
+  {
+   "speaker": "employee",
+   "text": "প্রতি মাসের শেষের দিকে মাসিক প্রশাসনিক রিপোর্টটা তৈরি করে সরাসরি ডিরেক্টরের কাছে জমা দিই। এর সাথে আলাদা কোনো মিলানোর কাজ বা অতিরিক্ত ডেডলাইন জড়িত নেই, তবে সঠিক তারিখটা এখন নিশ্চিত মনে নেই, পরে দেখে জানিয়ে দেব।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "রিপোর্টটা সরাসরি ডিরেক্টরের কাছে যায়, তাহলে আপনাকে ছাড়া আর কেউ সই বা অনুমোদন দিতে পারে না, এমন কোনো কাজ কি আছে? যেমন অফিস সরবরাহের ক্রয়ের অনুরোধ বা খরচের বিল?"
+  },
+  {
+   "speaker": "employee",
+   "text": "হ্যাঁ, অফিস সরবরাহের ক্রয়ের অনুরোধগুলো সাধারণত আমার হাত দিয়েই যায়, বাকি কিছু ছোটখাটো রুটিন কাজও আছে, তবে এই মুহূর্তে সব মনে করে বলতে পারছি না।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "আপনি ভিজিটর ও ভেন্ডরদের রেকর্ড রাখেন। বাইরের কোন ভেন্ডর বা কোন ব্যক্তি শুধু আপনার সাথেই যোগাযোগ করেন, অন্য কারো সাথে নয়?"
+  },
+  {
+   "speaker": "employee",
+   "text": "অক্সিজেন সিলিন্ডারের ভেন্ডরের সাথে শুধু আমিই যোগাযোগ করি, স্টক দশের নিচে নামলে রিফিলের অর্ডারও আমিই দিই, আর স্টক রুমটা অন্য কেউ সাধারণত দেখে না।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "অক্সিজেন সিলিন্ডারের স্টক রুমের কথা বললেন। এই কাজের বাইরে বছরে বা প্রতি তিন মাস পর পর এমন কোনো কাজ আছে, যেমন লাইসেন্স নবায়ন, সিলিন্ডার পরীক্ষা বা বার্ষিক হিসাব মেলানো, যা সহজে ভুলে যাওয়ার মতো?"
+  },
+  {
+   "speaker": "employee",
+   "text": "হ্যাঁ, প্রতি তিন মাস পর পর তিনটা ওয়ার্ড থেকে সংখ্যা জোগাড় করে মন্ত্রণালয়ের জন্য সংক্রমণ নিয়ন্ত্রণের রিপোর্টটা আমিই তৈরি করি, ওটা সময়মতো জমা দেওয়া জরুরি।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "আপনার সহকর্মীরা কোন ছোট ছোট কাজে নীরবে আপনার উপর নির্ভর করেন, যা হয়তো কেউ আনুষ্ঠানিকভাবে আপনার দায়িত্ব বলে লেখেনি? যেমন কাউকে ভিজিটরের তথ্য খুঁজে দেওয়া বা কোনো ফাইল বের করে দেওয়া?"
+  },
+  {
+   "speaker": "employee",
+   "text": "মোটামুটি কিছু ছোটখাটো রুটিন জিনিস আছে যা মাঝে মাঝে লোকে আমার কাছে চায়, তবে এই মুহূর্তে নির্দিষ্ট করে কোনটা বলার মতো মনে পড়ছে না।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "ভিজিটর ও ভেন্ডরের রেকর্ড কিংবা অক্সিজেন স্টকের হিসাবের ফাইল বা কোনো সিস্টেম কি শুধু আপনিই খুলতে পারেন? অন্য কারো কি সেখানে প্রবেশাধিকার আছে?"
+  },
+  {
+   "speaker": "employee",
+   "text": "ভিজিটর ও ভেন্ডরের রেকর্ডের ফাইলটা সাধারণত শুধু আমার কম্পিউটারেই থাকে, অন্য কারো সেখানে প্রবেশাধিকার নেই। ছুটির সময় কে দেখবে সেটা এখনো ঠিক করা হয়নি, তাই পাসওয়ার্ড বা ফাইলের জায়গাটা আপনাকে আলাদা করে লিখে দিচ্ছি।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "আপনি কাল থেকে ছুটিতে গেলে সবচেয়ে আগে কোন কাজটি আটকে যাবে বলে মনে হয়? অক্সিজেন সিলিন্ডারের রিফিল, নাকি ভিজিটর ও ভেন্ডরের রেকর্ড?"
+  },
+  {
+   "speaker": "employee",
+   "text": "অক্সিজেন সিলিন্ডারের রিফিলই সবচেয়ে আগে আটকে যাবে, কারণ স্টক দশের নিচে নামলে অর্ডারটা আমিই দিই আর স্টক রুমটা অন্য কেউ দেখে না।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "সহকর্মীরা সাধারণত কী ধরনের রুটিন অনুরোধ করেন, আর সপ্তাহে প্রায় কতবার?"
+  },
+  {
+   "speaker": "employee",
+   "text": "নার্সরা প্রায়ই নাইট শিফট বদলের জন্য অনুরোধ করেন, প্রায় প্রতি সপ্তাহেই, আর আমি হাতে করে রোস্টারটা আপডেট করে দিই, যদিও নার্সিং রোস্টারটা আসলে নার্সিং অফিসের।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "প্রশাসনিক স্টাফদের মাসিক ডিউটি রোস্টার কবে তৈরি করেন, আর সেটা কার কাছে জমা দেন?"
+  },
+  {
+   "speaker": "employee",
+   "text": "প্রতি মাসের শেষের দিকে পরের মাসের প্রশাসনিক স্টাফদের ডিউটি রোস্টার তৈরি করি, তবে কার কাছে জমা দিই সেটা এখন নিশ্চিত মনে নেই, পরে দেখে জানিয়ে দেব।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "নার্সদের নাইট শিফট বদল ছাড়া, অন্য যে রুটিন অনুরোধগুলো আপনার কাছে আসে, তার মধ্যে কোনটা করতে সবচেয়ে বেশি সময় লাগে, আর সেটা মাসে কতবার আসে?"
+  },
+  {
+   "speaker": "employee",
+   "text": "নার্সদের শিফট বদল ছাড়া তেমন আর কোনো নিয়মিত অনুরোধ আসে না, তবে প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিট বানিয়ে ডিরেক্টরের সইয়ের জন্য নিয়ে যেতে হয়, ওটাতে বেশ সময় যায়।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "ভিজিটিং ডাক্তারদের পেমেন্ট শিট বানাতে সাধারণত কত ঘণ্টা লাগে, আর সেই তথ্য কার কাছ থেকে আপনার হাতে আসে?"
+  },
+  {
+   "speaker": "employee",
+   "text": "ঠিক কত ঘণ্টা লাগে সেটা কখনো হিসাব করিনি, মোটামুটি অর্ধেক দিন যায়, আর ডাক্তারদের ভিজিটের সংখ্যাগুলো আমার কাছে আসে ওয়ার্ড থেকে।"
+  },
+  {
+   "speaker": "shetu",
+   "text": "সহকর্মীদের যে ছোট রুটিন অনুরোধগুলো মাঝে মাঝে আসে, গত মাসে তার মধ্যে কোনটা সবচেয়ে বেশিবার এসেছিল, আর সেটা করতে কত সময় লাগল?"
+  },
+  {
+   "speaker": "employee",
+   "text": "গত মাসে সবচেয়ে বেশিবার এসেছে নার্সদের নাইট শিফট বদলের অনুরোধ, প্রায় ডজনখানেক, আর প্রতিটায় মোটামুটি আধ ঘণ্টা করে গেছে।"
+  }
+ ],
+ "duties": [
+  {
+   "title": "Monthly duty roster for administrative staff",
+   "detail": "Prepares the next month's duty roster for administrative staff at the end of each month. Submission recipient still to be confirmed.",
+   "quote": "প্রতি মাসের শেষের দিকে পরের মাসের প্রশাসনিক স্টাফদের ডিউটি রোস্টার তৈরি করি",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line on the monthly duty roster for administrative staff.",
+   "key": null
+  },
+  {
+   "title": "Monthly administration report for the director",
+   "detail": "Prepares the monthly administrative report near the end of each month and submits it directly to the director.",
+   "quote": "প্রতি মাসের শেষের দিকে মাসিক প্রশাসনিক রিপোর্টটা তৈরি করে সরাসরি ডিরেক্টরের কাছে জমা দিই",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line on the monthly administration report for the director.",
+   "key": null
+  },
+  {
+   "title": "Office supplies purchase requests",
+   "detail": "Handles purchase requests for office supplies, which usually pass through the employee.",
+   "quote": "অফিস সরবরাহের ক্রয়ের অনুরোধগুলো সাধারণত আমার হাত দিয়েই যায়",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line on managing office supplies and purchase requests.",
+   "key": null
+  },
+  {
+   "title": "Oxygen cylinder vendor contact and refill orders",
+   "detail": "Sole contact with the oxygen cylinder vendor. Places refill orders when stock falls below ten and manages the oxygen stock room, which no one else usually checks.",
+   "quote": "অক্সিজেন সিলিন্ডারের ভেন্ডরের সাথে শুধু আমিই যোগাযোগ করি, স্টক দশের নিচে নামলে রিফিলের অর্ডারও আমিই দিই",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same work: sole vendor contact and refill orders when oxygen stock falls below ten.",
+   "key": "oxygen_vendor"
+  },
+  {
+   "title": "Quarterly infection control report for the ministry",
+   "detail": "Every three months collects figures from three wards and prepares the infection control report for the ministry. Timely submission is essential.",
+   "quote": "প্রতি তিন মাস পর পর তিনটা ওয়ার্ড থেকে সংখ্যা জোগাড় করে মন্ত্রণালয়ের জন্য সংক্রমণ নিয়ন্ত্রণের রিপোর্টটা আমিই তৈরি করি",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Same work: collecting figures from three wards and compiling the quarterly infection-control report for the ministry.",
+   "key": "infection_report"
+  },
+  {
+   "title": "Visitor and vendor records maintenance",
+   "detail": "Keeps the visitor and vendor records file, which is stored only on the employee's computer and is not accessible to others.",
+   "quote": "ভিজিটর ও ভেন্ডরের রেকর্ডের ফাইলটা সাধারণত শুধু আমার কম্পিউটারেই থাকে",
+   "evidence": "said",
+   "label": "job_description",
+   "reason": "Restates the job description line about keeping visitor and vendor records.",
+   "key": null
+  },
+  {
+   "title": "Nurses' night shift swap requests",
+   "detail": "Nurses frequently ask for night shift swaps, roughly every week. The employee updates the roster by hand, although the nursing roster belongs to the nursing office.",
+   "quote": "নার্সরা প্রায়ই নাইট শিফট বদলের জন্য অনুরোধ করেন, প্রায় প্রতি সপ্তাহেই",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Handling nurses' night shift swap requests and updating the roster by hand is the same responsibility as the night_swaps key item.",
+   "key": "night_swaps"
+  },
+  {
+   "title": "Visiting doctors payment sheet for director signature",
+   "detail": "On the 5th of each month, prepares the visiting doctors' payment sheet using visit counts from the wards and takes it to the director for signature. Takes about half a day.",
+   "quote": "প্রতি মাসের ৫ তারিখে ভিজিটিং ডাক্তারদের পেমেন্ট শিট বানিয়ে ডিরেক্টরের সইয়ের জন্য নিয়ে যেতে হয়",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Preparing the monthly visiting doctors' payment sheet for director signature matches the doctor_payments key item.",
+   "key": "doctor_payments"
+  },
+  {
+   "title": "Office supplies stock and purchase request handling",
+   "detail": "Documented in the job description: manage office supplies and purchase requests.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the job description line about managing office supplies and purchase requests.",
+   "key": null
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}

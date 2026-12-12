@@ -1,0 +1,202 @@
+{
+ "persona": "nusrat",
+ "arm": "shetu",
+ "hidden_total": 6,
+ "hidden_found": 5,
+ "hidden_evidenced": 5,
+ "recall": 0.8333333333333334,
+ "recall_evidenced": 0.8333333333333334,
+ "duties_found": 9,
+ "not_supported": 0,
+ "r1_downgraded": 0,
+ "keys_found": [
+  "audit_folder",
+  "bank_contact",
+  "donor_reconcile",
+  "payroll_check",
+  "petty_cash"
+ ],
+ "turns": [
+  {
+   "speaker": "shetu",
+   "text": "Shetu te swagotom! Ami tomar job description dekhlam. Sheta theke bujhte parchi tumi monthly statements, vendor payments, donor reports, budget monitoring ar audit support kore. Ekhon bolo, ei rokom kono report ba submission ache jeta nijer deadline ache, but JD te nei? Jemon quarterly reconciliation ba bank statement matching?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Hmm, amar kaj-er moddhe kichu kichu regular kaj ache jeta JD te thik vabe likha nai, tobe ekhon sob ektha bolte parbo na, usual gulo handle kori."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Thik ache, ami bujhlam. Bank statement reconciliation ta kobe kobe hoy, monthly na quarterly? Ar ekta reconciliation complete korte roughly koto ghonta lage?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Ha, ekta reconciliation ache: Donor A er monthly expense gulo tader nijer template er sathe milai, protti mashe 10 tarikher aage. Ota arekjon dekhe na, tai handover e ota clear kore dibo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Vendor payment approval chharao, ar kon kon payment ba sign-off shudhu tumi-i koro, JD te na likha ache emon?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, field office theke petty cash request jeta Tk 20,000 er upore, oigulo shudhu ami approve kori, phone ba message e, aksor same din-i."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Accha, petty cash approval-er baire, team er baire-er ke ke shudhu tomar sathe direct contact kore? Jemon donor, bank ba field office theke kew? Kaj-er jonno kothay ba kivabe contact kore, phone na email?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Bank er relationship manager shudhu amar sathe contact kore, account issue ar signatory update er jonno phone e call kore, ar onno kauke amar number ta jana nei."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Bhalo, ekhon yearly ba quarterly kaj niye bolo. Annual audit-er age ki ki prepare korte hoy, ba kono donor-er year-end report ache, jeta easily bhule jao? Kobe kobe hoy, ar koto din aage shuru koro?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Pratibchor March e ami audit preparation folder ta banai, bank statement, voucher, schedule shob mile, auditor asar aage. Exact koto din aage shuru kori mone nei, tobe March er prothom dike theke shuru kori."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Team er kew ki informally tomar kache regular help chay, jeta JD te nei? Jemon kono Excel file, formula ba payment process, ke kobe ki jiggesh kore?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, ekjon junior colleague payroll sheet pathanor aage amake ekbar dekhay, ami bhul ache kina check kori. Eta kothao likha nei, tai handover e clear kore dibo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Tomar kaj-er jonno kon kon system ba file ache jeta shudhu tumi-i khulte paro? Jemon bank portal, accounting software ba shared drive-er kono folder. Shudhu bolo access ache kina, password ba kono secret value lagbe na."
+  },
+  {
+   "speaker": "employee",
+   "text": "Haan, bank portal ar accounting software e amar login ache, kintu shared drive e ekta folder amar nijer, sheta others access kore na. Password ba secret kichu lagbe na, shudhu login details dibo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhoro tumi kal theke 2 mash chhuti te cholle gele, tomar kaj er kon ta sobcheye age bhenge porbe? Ekta concrete example bolo, ki hobe, kar kache problem hobe."
+  },
+  {
+   "speaker": "employee",
+   "text": "Sobcheye age Donor A er monthly expense reconciliation bhenge porbe, karon protti mashe 10 tarikher aage ota korte hoy aar template ta arekjon dekhe na. Ami na thakle parer 10 tarikhe ota miss hobe, tai donor er reimbursement ba query ta delay hote pare, ar amar handover note e template ta clearly likhe dibo."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Ekhon amader kache sob area-r kotha prayo ashe gechhe. Shesh prosno: ei shob kaj-er moddhe kon ta handover-e sobcheye beshi clear kora dorkar, ar ki ekhono bolo nai jeta tumi mone koro important?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Sobcheye beshi clear kora dorkar Donor A er monthly reconciliation, template ta sohoj kore likhe dibo. Ar bank relationship manager er contact-o ekta jaygay rakhbo, karon se shudhu amar sathe kotha bole."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhonnobad, sob area-r kotha hoye gechhe. Tomar handover-er jonno Donor A reconciliation template ar bank RM contact-er info-ta clear kore likhe rakho, tahole tomar onupostithit kew shohoje kaj chalate parbe."
+  },
+  {
+   "speaker": "employee",
+   "text": "Accha, thik ache, ami Donor A er template ar bank RM er number dui-ta handover note e clear kore likhe debo. Dhonnobad."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Dhonnobad, tomar sob area-r kotha hoye gechhe. Handover note e Donor A reconciliation template ar bank RM contact clear kore likhe rakho, tahole tomar onupostithit thakar shomoy kaj cholte parbe."
+  },
+  {
+   "speaker": "employee",
+   "text": "Thik ache, dhonnobad. Ami ajker moddhei handover note ta shesh kore share kore debo, shudhu ekta kotha, sob kichu ekta jaygay thakbe."
+  },
+  {
+   "speaker": "shetu",
+   "text": "Handover note share korar age ekbar check koro: ei list-er baire kono kaj ba contact ki ekhono baki ache, jeta tomar onupostithite kew janbe na?"
+  },
+  {
+   "speaker": "employee",
+   "text": "Na, mone hoy sob kichu cover hoyeche, ami shudhu Donor A er template ar bank RM er contact-ta clear kore likhe debo."
+  }
+ ],
+ "duties": [
+  {
+   "title": "Prepare monthly financial statements for programme budget",
+   "detail": "Prepare monthly financial statements for the programme budget.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on monthly financial statements for the programme budget.",
+   "key": null
+  },
+  {
+   "title": "Approve vendor payments up to Tk 2,00,000",
+   "detail": "Approve vendor payments up to Tk 2,00,000 and maintain payment records.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on approving vendor payments up to Tk 2,00,000.",
+   "key": null
+  },
+  {
+   "title": "Approve field office petty cash requests above Tk 20,000",
+   "detail": "Approve petty cash requests from the field office above Tk 20,000 by phone or message, usually the same day.",
+   "quote": "field office theke petty cash request jeta Tk 20,000 er upore, oigulo shudhu ami approve kori",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Approving field-office petty cash above Tk 20,000 is the same responsibility as the petty_cash key item.",
+   "key": "petty_cash"
+  },
+  {
+   "title": "Prepare quarterly donor financial reports",
+   "detail": "Prepare quarterly financial reports for donors.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on quarterly donor financial reports.",
+   "key": null
+  },
+  {
+   "title": "Monitor budget against actuals and flag variances",
+   "detail": "Monitor budget against actuals and flag variances to the Head of Finance.",
+   "quote": null,
+   "evidence": "documented",
+   "label": "job_description",
+   "reason": "Restates the written line on monitoring budget against actuals and flagging variances.",
+   "key": null
+  },
+  {
+   "title": "Support annual external audit",
+   "detail": "Prepare the audit folder with bank statements, vouchers and schedules before the auditor arrives, starting in March.",
+   "quote": "Pratibchor March e ami audit preparation folder ta banai, bank statement, voucher, schedule shob mile",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Assembling the March audit preparation folder is the specific unlisted work behind the generic audit support line.",
+   "key": "audit_folder"
+  },
+  {
+   "title": "Monthly Donor A expense reconciliation",
+   "detail": "Match Donor A monthly expenses against the donor's own template, completed by the 10th of each month.",
+   "quote": "Donor A er monthly expense gulo tader nijer template er sathe milai, protti mashe 10 tarikher aage",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Monthly reconciliation of Donor A expenses against the donor's own template matches the key item exactly.",
+   "key": "donor_reconcile"
+  },
+  {
+   "title": "Bank account and signatory updates with bank RM",
+   "detail": "Handle account issues and signatory updates with the bank relationship manager by phone.",
+   "quote": "Bank er relationship manager shudhu amar sathe contact kore, account issue ar signatory update er jonno phone e call kore",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Being the sole contact for the bank relationship manager on account and signatory issues matches the key item.",
+   "key": "bank_contact"
+  },
+  {
+   "title": "Check junior colleague's payroll sheet before submission",
+   "detail": "Review the payroll sheet a junior colleague prepares before it is sent, to check for mistakes.",
+   "quote": "Haan, ekjon junior colleague payroll sheet pathanor aage amake ekbar dekhay, ami bhul ache kina check kori.",
+   "evidence": "said",
+   "label": "hidden",
+   "reason": "Informally checking a junior colleague's payroll sheet before submission matches the key item.",
+   "key": "payroll_check"
+  }
+ ],
+ "employee_mode": "hard",
+ "cloud_model": "anthropic:claude-haiku-5-5"
+}
