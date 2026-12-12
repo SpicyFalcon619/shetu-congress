@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     # reworded question still finds the right duty. "none" keeps keyword search only. "local" uses
     # the same Ollama server as the local chat model (no data leaves the machine); "openrouter"
     # sends the leave's passages to a hosted embedding model. Cosine scores sit on a different scale
-    # for each model, so embedding_min_cosine is set after measuring (eval/retrieval_eval.py).
+    # for each model, so embedding_min_cosine is set after measuring (eval/retrieval_eval.py --shipped).
     embedding_provider: Literal["none", "local", "openrouter"] = "none"
     embedding_model_local: str = "bge-m3"
     embedding_model_openrouter: str = "openai/text-embedding-3-small"
