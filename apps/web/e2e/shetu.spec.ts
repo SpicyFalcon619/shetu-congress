@@ -28,6 +28,8 @@ test("sign-in rejects a wrong password and accepts the demo password", async ({ 
 
   await signIn(page, "rafiq");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Rafiq");
+  const sidebar = page.getByRole("complementary", { name: "Shetu sidebar" });
+  await expect(sidebar.getByRole("navigation", { name: "Workspace" })).toBeVisible();
 });
 
 test("signed-out visitors are sent to sign-in", async ({ page }) => {

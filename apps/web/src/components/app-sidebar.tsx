@@ -68,7 +68,7 @@ export function AppSidebar() {
   const { me } = usePersona();
   const org = me?.organization.replace(" (synthetic)", "") ?? "";
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" role="complementary" aria-label="Shetu sidebar">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -90,7 +90,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel className="text-sidebar-foreground">Workspace</SidebarGroupLabel>
-          <SidebarGroupContent>
+          <SidebarGroupContent role="navigation" aria-label="Workspace">
             <Suspense fallback={<Nav pathname={null} />}>
               <CurrentNav />
             </Suspense>
