@@ -208,7 +208,7 @@ test("a cover colleague opens their signed link with no account and asks the han
   await expect(phone.getByText(/Role Map · Bank reconciliation/)).toBeVisible();
 
   await phone.goto("/cover/forged.link.1.x");
-  await expect(phone.getByText("This link is no longer active")).toBeVisible();
+  await expect(phone.getByRole("heading", { level: 1, name: "This link is no longer active" })).toBeVisible();
   await fresh.close();
 });
 

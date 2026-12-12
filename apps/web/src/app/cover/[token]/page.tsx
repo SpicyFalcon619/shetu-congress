@@ -51,7 +51,7 @@ function CoverView() {
         ) : !b ? (
           <Panel>
             <div className="px-5 py-10 text-center">
-              <p className="font-medium">This link is no longer active</p>
+              <h1 className="font-medium">This link is no longer active</h1>
               <p className="mx-auto mt-1 max-w-sm text-[13px] text-muted-foreground">
                 The cover may have ended or the plan changed. Your manager can send you the current link.
               </p>
