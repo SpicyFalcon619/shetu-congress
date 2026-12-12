@@ -68,7 +68,10 @@ border-top:1px solid var(--line)}
 .chip.bad{background:var(--blush);color:var(--crimson-ink)}
 .chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .ms{color:var(--muted);font-weight:500;font-size:12px;margin-right:8px}
-.links{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:16px}
+.links{display:grid;gap:10px;grid-template-columns:repeat(6,1fr);margin-top:16px}
+.links a{grid-column:span 1}.links a.primary{grid-column:span 2}
+@media (max-width:900px){.links{grid-template-columns:repeat(2,1fr)}.links a.primary{grid-column:1/-1}}
+@media (max-width:520px){.links{grid-template-columns:1fr}}
 .links a{display:block;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);
 text-decoration:none;transition:border-color .15s,transform .15s}
 .links a:hover{border-color:var(--crimson);transform:translateY(-1px)}
@@ -156,7 +159,7 @@ return guard.</p>
 <a class="primary" href="{escape(app_url)}"><b>Open the Shetu app</b><span>Sign in with a demo account</span></a>
 <a href="/docs"><b>API reference</b><span>Every endpoint, with examples</span></a>
 <a href="/healthz"><b>Health</b><span>Live checks, also as JSON</span></a>
-<a href="{escape(app_url.rstrip("/"))}/docs"><b>How Shetu works</b><span>The public documentation page</span></a>
+<a href="{escape(app_url.rstrip("/"))}/docs"><b>How Shetu works</b><span>Public documentation</span></a>
 <a href="https://github.com/team-anomaly-ai/shetu-congress"><b>Source code</b><span>Open on GitHub</span></a>
 </div>"""
     return _shell("Status", "status", body)
