@@ -190,3 +190,12 @@ Write an entry at the end of every working session, even a short one. Keep it fa
 - **Broken or risky:** Never merge the vague-employee table into the cooperative-employee table.
 - **Next person, start here:** `apps/api/eval/results_hard/RUN-NOTES.md`.
 - **Setup to refresh:** Ollama must be running for local runs, and the GPU must have about 3 GB free.
+
+### 2026-12-12: Ahmad Maruf Hossain : the portal update (P1 to P3)
+
+- **Did:** With the leader's go, updated the competition portal and verified the saved copy tab by tab after reloading. Story: public summary, problem statement (with the bank circular) and solution description rewritten (twelve rules, separate approver, privacy first, After the Congress). Proof: repository link moved to the organization address, the docs page added, the demo access note rewritten (no password typed into the portal). AI-Native Build, Data Lifecycle and Prompt Library: stale text replaced (rules, tests, models, retrieval, guardrails, evaluation results with their limits) and only true options ticked. Scores after saving: pre-judgment 290/425, AI detail 150/232, submission 177/215.
+- **Left unfinished:** P4 (each member's own line) has no field on the portal's Team tab, so nothing to enter. The pilot team is written as "to be agreed". Data Lifecycle is still 7/25: its score does not move with text, only with fields we did not identify. The submission closes on the 14th; later results go on `/docs`.
+- **Stubbed or fake:** Nothing.
+- **Broken or risky:** The portal's access note and `/docs` must stay true to the live app. If the sign-in page changes, update the note (the note says to click a suggested demo account).
+- **Next person, start here:** `PORTAL_UPDATE_DRAFT.md` (outside the repository) holds the texts that were entered.
+- **Setup to refresh:** none.
